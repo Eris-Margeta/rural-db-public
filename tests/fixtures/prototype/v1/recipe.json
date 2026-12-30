@@ -1,0 +1,24 @@
+{
+  "fixture": "rural.prototype/1",
+  "kind": "synthetic-only",
+  "seed": "rural-prototype-v1-fixture-seed",
+  "islands": ["island-a", "island-b"],
+  "main_floor": {
+    "records": ["project-river", "task-survey", "note-field", "governance-v1"],
+    "shared_project": "project-river"
+  },
+  "branches": [
+    {"id": "main", "parent": null, "head": "12"},
+    {"id": "survey", "parent": "main", "base_head": "12", "head": "4"},
+    {"id": "survey-followup", "parent": "survey", "base_head": "4", "head": "2"}
+  ],
+  "compasses": ["compass-ana-v1", "compass-bruno-v1"],
+  "mandate": {"id": "mandate-river-v1", "participants": ["ana", "bruno"], "accepted_compass_revisions": ["1", "1"]},
+  "ledger": {"asset": "TEST_CREDIT", "scale": 2, "cash_redemption": false, "reserve_units": "800", "capture_units": "250", "release_units": "550"},
+  "analytics": {
+    "canonical_event_count": 20000,
+    "generated_regular_count": 19990,
+    "regular_rule": "event i is a signup when i mod 5 is 0, otherwise a purchase of 100 units; even i belongs to island-a",
+    "special_cases": ["duplicate-retry", "late-arrival", "report-100", "report-correction-103", "reversal-250", "delete-175", "out-of-order-rejected", "deployment-change", "purchase-400", "late-signup"]
+  }
+}

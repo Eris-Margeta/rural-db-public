@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a Rural bug you tested and reproduced on your own machine.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check for an existing report before filing a new one. Use synthetic data and
+        remove credentials, private paths and personal data from your report.
+        For sensitive findings, follow the [security policy](https://github.com/Eris-Margeta/rural-db-public/blob/main/SECURITY.md).
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: Reproduction confirmation
+      options:
+        - label: I tested Rural on my own machine and reproduced the behavior described below.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Rural version
+      description: Give the exact release tag or commit hash you tested.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment
+      description: Include your OS version and architecture. For a source build, include the Zig version and build command.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact commands or actions you ran, the inputs and any setup needed to reproduce the bug.
+    validations:
+      required: true
+  - type: input
+    id: repeats
+    attributes:
+      label: Reproduction rate
+      description: Repeat the test on your own machine and give the number of failures and attempts.
+      placeholder: "3 failures in 3 runs"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected when you ran those steps.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Describe what happened on your machine and include sanitized output or error messages where available.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and additional context
+      description: If data integrity is affected, preserve the original store privately. Mention whether a fresh disposable profile reproduces the problem.

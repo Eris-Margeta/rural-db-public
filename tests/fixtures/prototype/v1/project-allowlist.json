@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "project_id": "universe-25",
+  "island_id": "universe",
+  "main_floor_id": "main-floor",
+  "files": ["README.md", "package.json"]
+}

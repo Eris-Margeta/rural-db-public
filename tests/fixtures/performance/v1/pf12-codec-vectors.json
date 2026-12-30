@@ -1,0 +1,147 @@
+{
+  "schema": "rural-pf12-codec-vectors/v1",
+  "status": "independent_oracle_freeze",
+  "notes": [
+    "Vectors are hand-authored with an independent Python struct/hashlib builder, not a Zig encoder under test.",
+    "Multi-byte integers are little-endian per analytics-segments.md.",
+    "kind=segment includes trailing SHA-256; kind=segment_header is header-only and must not be fed to full-segment all-or-nothing decode.",
+    "No throughput or live warehouse claim.",
+    "Allocation/OOM is a harness limit case; codec must fail closed before partial rows."
+  ],
+  "hex_helpers": {
+    "magic_seg": "525552414c534547",
+    "magic_man": "525552414c4d414e"
+  },
+  "cases": [
+    {
+      "id": "seg-accept-empty-payload",
+      "kind": "segment",
+      "input_hex": "525552414c5345470100600000000000000102030405060708090a0b0c0d0e0f010000000000000002000000000000000000000000000000e8030000000000000000000000000000000000000000000000000000000000000000000000000000255862a31adf4ca8ef40e0dba344eb9010a607bdfae9dac0dd935a2cdd80a949",
+      "expect": "accept",
+      "expect_fields": {
+        "version": 1,
+        "row_count": 0,
+        "payload_length": 0,
+        "generation": 1
+      }
+    },
+    {
+      "id": "seg-checksum-mismatch",
+      "kind": "segment",
+      "input_hex": "525552414c5345470100600000000000000102030405060708090a0b0c0d0e0f010000000000000002000000000000000000000000000000e8030000000000000000000000000000000000000000000000000000000000000000000000000000255862a31adf4ca8ef40e0dba344eb9010a607bdfae9dac0dd935a2cdd80a9b6",
+      "expect": "refuse_checksum"
+    },
+    {
+      "id": "seg-unsupported-version",
+      "kind": "segment_header",
+      "input_hex": "525552414c5345470200600000000000000102030405060708090a0b0c0d0e0f01000000000000000200000000000000000000000000000064000000000000006400000000000000650000000000000001000000000000000000000000000000",
+      "expect": "refuse_unsupported_version"
+    },
+    {
+      "id": "seg-truncated-before-checksum",
+      "kind": "segment",
+      "input_hex": "525552414c53454701006000",
+      "expect": "refuse_truncated"
+    },
+    {
+      "id": "seg-header-length-mismatch",
+      "kind": "segment_header",
+      "input_hex": "525552414c5345470100400000000000000102030405060708090a0b0c0d0e0f01000000000000000200000000000000000000000000000064000000000000006400000000000000650000000000000001000000000000000000000000000000",
+      "expect": "refuse_header_length"
+    },
+    {
+      "id": "seg-payload-length-overflow",
+      "kind": "segment_header",
+      "note": "payload_length=0xffffffff with zero following payload bytes",
+      "input_hex": "525552414c5345470100600000000000000102030405060708090a0b0c0d0e0f01000000000000000200000000000000000000000000000064000000000000006400000000000000650000000000000001000000ffffffff0000000000000000",
+      "expect": "refuse_length_overflow"
+    },
+    {
+      "id": "seg-row-count-corruption",
+      "kind": "segment",
+      "note": "row_count=5 with payload_length=0",
+      "input_hex": "525552414c5345470100600000000000000102030405060708090a0b0c0d0e0f01000000000000000200000000000000000000000000000001000000000000000000000000000000010000000000000005000000000000000000000000000000157340f318f7dc3d3566e24f3adb5a75077cf31f4ed714140bd6c60992ebd41f",
+      "expect": "refuse_count_mismatch"
+    },
+    {
+      "id": "seg-asymmetric-generation-endian",
+      "kind": "segment_header",
+      "note": "generation 0x0102030405060708 encoded little-endian",
+      "input_hex": "525552414c5345470100600000000000000102030405060708090a0b0c0d0e0f08070605040302010200000000000000000000000000000064000000000000006400000000000000650000000000000001000000000000000000000000000000",
+      "expect": "decode_generation_0x0102030405060708"
+    },
+    {
+      "id": "man-duplicate-sequence-coverage",
+      "kind": "manifest",
+      "note": "two entries claim overlapping sequence [10,20)",
+      "entries": [
+        {
+          "sequence_start": 10,
+          "sequence_end_exclusive": 20,
+          "event_time_start_ms": 0,
+          "event_time_end_ms": 1000
+        },
+        {
+          "sequence_start": 15,
+          "sequence_end_exclusive": 25,
+          "event_time_start_ms": 1000,
+          "event_time_end_ms": 2000
+        }
+      ],
+      "expect": "refuse_overlap"
+    },
+    {
+      "id": "man-gap-coverage",
+      "kind": "manifest",
+      "note": "generation claims contiguous coverage but entries leave a sequence gap",
+      "entries": [
+        {
+          "sequence_start": 0,
+          "sequence_end_exclusive": 10,
+          "event_time_start_ms": 0,
+          "event_time_end_ms": 1000
+        },
+        {
+          "sequence_start": 20,
+          "sequence_end_exclusive": 30,
+          "event_time_start_ms": 1000,
+          "event_time_end_ms": 2000
+        }
+      ],
+      "claimed_sequence_end_exclusive": 30,
+      "expect": "refuse_coverage_gap"
+    },
+    {
+      "id": "route-per-user-forbidden",
+      "kind": "routing",
+      "input": {
+        "event_time_ms": 1700000000000,
+        "window_ms": 3600000,
+        "user_id": "u1",
+        "open_partitions": 16
+      },
+      "expect": "ignore_user_id_use_time_window_only"
+    },
+    {
+      "id": "route-refuse-unbounded-open",
+      "kind": "routing",
+      "input": {
+        "event_time_ms": 0,
+        "window_ms": 1,
+        "open_partitions": 17,
+        "max_open": 16
+      },
+      "expect": "refuse_open_partition_cap"
+    },
+    {
+      "id": "alloc-oom-segment-cap",
+      "kind": "allocation",
+      "note": "harness must refuse allocating beyond max segment payload 4MiB without partial decode",
+      "input": {
+        "requested_payload_length": 4194305,
+        "max_segment_payload": 4194304
+      },
+      "expect": "refuse_oom_or_limit"
+    }
+  ]
+}

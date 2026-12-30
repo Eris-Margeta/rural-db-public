@@ -1,0 +1,149 @@
+{
+  "fixture_version": 1,
+  "scope": "typed companion profile and existing value owners; no descriptor JSON decoder",
+  "cases": [
+    {
+      "id": "native",
+      "expected": "journal_synced"
+    },
+    {
+      "id": "ram",
+      "expected": "ephemeral"
+    },
+    {
+      "id": "browser",
+      "expected": "ephemeral"
+    },
+    {
+      "id": "unknown_version",
+      "expected": "UnsupportedDescriptorVersion"
+    },
+    {
+      "id": "zero_identity",
+      "expected": "InvalidCellIdentity"
+    },
+    {
+      "id": "different_identity",
+      "expected": "RuntimeMismatch"
+    },
+    {
+      "id": "zero_authority_epoch",
+      "expected": "InvalidEpoch"
+    },
+    {
+      "id": "different_catalog",
+      "expected": "RuntimeMismatch"
+    },
+    {
+      "id": "replicated",
+      "expected": "UnsupportedProfile"
+    },
+    {
+      "id": "offline",
+      "expected": "UnsupportedProfile"
+    },
+    {
+      "id": "group_scope",
+      "expected": "UnsupportedPublicationScope"
+    },
+    {
+      "id": "native_ephemeral",
+      "expected": "RuntimeMismatch"
+    },
+    {
+      "id": "ram_journal",
+      "expected": "RuntimeMismatch"
+    },
+    {
+      "id": "below_native_receipt_min",
+      "expected": "InvalidLimits"
+    },
+    {
+      "id": "zero_budget",
+      "expected": "InvalidLimits"
+    },
+    {
+      "id": "above_runtime_budget",
+      "expected": "InvalidLimits"
+    },
+    {
+      "id": "above_native_receipt_cap",
+      "expected": "InvalidLimits"
+    },
+    {
+      "id": "future_decimal",
+      "tag": "exact_decimal",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_wide",
+      "tag": "wide_integer",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_float",
+      "tag": "float_metric",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_time",
+      "tag": "timestamp",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_duration",
+      "tag": "duration",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_collation",
+      "tag": "collation",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "future_path",
+      "tag": "nested_query_path",
+      "expected": "UnsupportedValueContract"
+    },
+    {
+      "id": "missing_required",
+      "body": "{}",
+      "expected": "MissingRequired"
+    },
+    {
+      "id": "null_forbidden",
+      "body": "{\"value\":null}",
+      "expected": "NullNotAllowed"
+    },
+    {
+      "id": "null_allowed",
+      "body": "{\"value\":null}",
+      "expected": "present_null"
+    },
+    {
+      "id": "i64_min",
+      "token": "-9223372036854775808",
+      "expected": "i64_min"
+    },
+    {
+      "id": "i64_max",
+      "token": "9223372036854775807",
+      "expected": "i64_max"
+    },
+    {
+      "id": "i64_overflow",
+      "token": "9223372036854775808",
+      "expected": "InvalidDecimal"
+    },
+    {
+      "id": "u64_max_distinct",
+      "expected": "unsigned_exact_signed_distinct"
+    },
+    {
+      "id": "bytewise_no_normalization",
+      "left": "é",
+      "right": "é",
+      "expected": "left_greater_distinct"
+    }
+  ]
+}

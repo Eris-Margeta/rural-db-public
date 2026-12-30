@@ -1,0 +1,18 @@
+{
+  "protocol": "rural.prototype/1",
+  "request_id": "0123456789abcdef0123456789abcdef",
+  "branch_id": "1",
+  "expected_head": "0",
+  "operation": "create",
+  "arguments": {
+    "collection": "projects",
+    "id": "example-workspace"
+  },
+  "invalid_cases": [
+    "duplicate_json_key",
+    "invalid_utf8",
+    "noncanonical_decimal",
+    "stale_head",
+    "unknown_critical_semantics"
+  ]
+}

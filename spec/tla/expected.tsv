@@ -1,0 +1,303 @@
+# module	config	expected (green | cex:<Invariant>)   see spec/README.md
+# H-01/H-02 fixed (rows green); *_NoResume / *_NoRewrite = negative controls (old code);
+# SubSector = documented violation of the slot-write sector-atomicity requirement (H-03 fixed by requirement).
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_Steady.cfg	green
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash.cfg	green
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_NoResume.cfg	cex:OpensWithoutRepair
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_FsyncLies.cfg	green
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_FsyncLies_NoRewrite.cfg	cex:ServedNeverLost
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_SubSector.cfg	cex:FsckNeverCorrupt
+commit/RuralCommitCrash.tla	commit/RuralCommitCrash_BrokenOrder.cfg	cex:SelectedDataDurable
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Heads_Steady.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Heads_BrokenFoldOrder.cfg	cex:OpensWithoutCorrupt
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_Fold.cfg	cex:ReaderNeverCorrupt
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_FoldRetry.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_Unwind.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_Unwind_NoLimit.cfg	cex:ReaderSeesOnlyStable
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_Crash.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Readers_Crash_NoLimit.cfg	cex:ReaderSeesOnlyStable
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Notify_Steady.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Notify_BrokenOrder.cfg	cex:ReaderNotStale
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Notify_BumpFail.cfg	green
+heads/RuralHeadsJournal.tla	heads/RuralHeadsJournal_Notify_BumpFail_Gap.cfg	cex:ReaderNotStale
+# Round 3 (ABI 1.7): RS-05 reclaim, RS-06 snapshot, RS-09 upgrade-copy. *_Revoke / *_SyncLedger = fix shapes for H-10 / H-11.
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_Steady.cfg	green
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_RePut.cfg	cex:AckedNeverCollected
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_RePut_Revoke.cfg	green
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_PosixDirs.cfg	cex:CollectedAnswered
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_PosixDirs_SyncLedger.cfg	green
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_BrokenOrder.cfg	cex:CollectedAnswered
+# RuralReclaim_Code* = the code switches after the fixes (H-10 PutRevokes; H-11 SyncLedgerDir).
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_Code.cfg	green
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_Code_PosixDirs.cfg	green
+reclaim/RuralReclaim.tla	reclaim/RuralReclaim_Code_PosixDirs_FailUnfixed.cfg	cex:CollectedAnswered
+snapshot/RuralSnapshot.tla	snapshot/RuralSnapshot_Steady.cfg	green
+snapshot/RuralSnapshot.tla	snapshot/RuralSnapshot_BrokenCounter.cfg	cex:SnapshotComplete
+snapshot/RuralSnapshot.tla	snapshot/RuralSnapshot_BrokenManifest.cfg	cex:SnapshotComplete
+upgrade/RuralUpgradeCopy.tla	upgrade/RuralUpgradeCopy_Steady.cfg	green
+upgrade/RuralUpgradeCopy.tla	upgrade/RuralUpgradeCopy_BrokenNoLock.cfg	cex:OpensOnlyComplete
+upgrade/RuralUpgradeCopy.tla	upgrade/RuralUpgradeCopy_BrokenFormatFirst.cfg	cex:OpensOnlyComplete
+# Round 4: RS-08 open report. *_LiveReport / *_ReaderRepairs = negative controls (OR-2, RS-03).
+openreport/RuralOpenReport.tla	openreport/RuralOpenReport_Steady.cfg	green
+openreport/RuralOpenReport.tla	openreport/RuralOpenReport_LiveReport.cfg	cex:WriterReportExact
+openreport/RuralOpenReport.tla	openreport/RuralOpenReport_ReaderRepairs.cfg	cex:ReaderNoRepair
+# (REPL-0 / ABI 1.8 3.2-3.3): replication with the follower guard and rebind. TwoWritersNoGuard = negative control (1.7 kernel).
+repl/RuralRepl.tla	repl/Base.cfg	green
+repl/RuralRepl.tla	repl/TwoWritersGuard.cfg	green
+repl/RuralRepl.tla	repl/TwoWritersNoGuard.cfg	cex:FollowersAgree
+repl/RuralRepl.tla	repl/Rebind.cfg	green
+repl/RuralRepl.tla	repl/Restore.cfg	cex:FollowerIsPrefix
+# the map of node states moves when it grows. BrokenKeepPointer = root-2.5 (crash at 204 nodes).
+logappend/RuralMapMove.tla	logappend/RuralMapMove_Steady.cfg	green
+logappend/RuralMapMove.tla	logappend/RuralMapMove_BrokenKeepPointer.cfg	cex:NoReadFromOldBlock
+# Large objects, reader custody, durable local admission
+streams/RuralClosure.tla	streams/RuralClosure.cfg	green
+streams/RuralClosure.tla	streams/RuralClosure_Early.cfg	cex:Complete
+streams/RuralClosure.tla	streams/RuralClosure_Unpin.cfg	cex:Pinned
+streams/RuralClosure.tla	streams/RuralClosure_Act.cfg	cex:Recorded
+# Finite local delegation and settlement, with stale expected cuts
+grants/RuralGrants.tla	grants/RuralGrants_Steady.cfg	green
+grants/RuralGrants.tla	grants/RuralGrants_EarlyIssue.cfg	cex:DurableBeforeIssue
+grants/RuralGrants.tla	grants/RuralGrants_DoubleSettlement.cfg	cex:SettleOnce
+grants/RuralGrants.tla	grants/RuralGrants_IgnoreBase.cfg	cex:ReserveUsesCurrentBase
+# Atomic transaction publication, recovery, retirement and exact replay
+transactions/RuralTransactions.tla	transactions/RuralTransactions_Steady.cfg	green
+transactions/RuralTransactions.tla	transactions/RuralTransactions_SplitPublication.cfg	cex:CutIsAtomic
+transactions/RuralTransactions.tla	transactions/RuralTransactions_EarlyAcknowledgment.cfg	cex:AcknowledgedDurable
+transactions/RuralTransactions.tla	transactions/RuralTransactions_RepeatedDebit.cfg	cex:AtMostOneDebit
+transactions/RuralTransactions.tla	transactions/RuralTransactions_DigestOnlyReplay.cfg	cex:ExactReplay
+# Multipart completion slots and independent reader release.
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow.cfg	green
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow_MissingPartReserve.cfg	cex:AdmittedCanDrain
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow_MissingPinReserve.cfg	cex:AdmittedCanDrain
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow_ReopenDropsDebt.cfg	cex:AdmittedCanDrain
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow_RetryConsumesAgain.cfg	cex:DebtMatchesCut
+transactions/RuralReplyWindow.tla	transactions/RuralReplyWindow_UnrelatedStealsCredit.cfg	cex:AdmittedCanDrain
+# A copied directory requires both certified dependencies and exclusive authority.
+writer/WriterFence.tla	writer/WriterFence_Steady.cfg	green
+writer/WriterFence.tla	writer/WriterFence_UncheckedBoot.cfg	cex:VerifiedActivation
+writer/WriterFence.tla	writer/WriterFence_StaleBoot.cfg	cex:VerifiedActivation
+writer/WriterFence.tla	writer/WriterFence_EarlyAck.cfg	cex:AcknowledgedHistory
+writer/WriterFence.tla	writer/WriterFence_RepeatedDebit.cfg	cex:OneChargePerSerial
+writer/WriterFence.tla	writer/WriterFence_NoPredecessor.cfg	cex:AcknowledgedHistory
+writer/WriterFence.tla	writer/WriterFence_StaleRelease.cfg	cex:LiveOwner
+writer/WriterFence.tla	writer/WriterFence_StaleMutation.cfg	cex:CurrentLifeMutation
+# Cooperative register movement across independently assigned writer lives.
+writer/CooperativeHandover.tla	writer/CooperativeHandover_Steady.cfg	green
+writer/CooperativeHandover.tla	writer/CooperativeHandover_IgnoreSeal.cfg	cex:SealIsFinal
+writer/CooperativeHandover.tla	writer/CooperativeHandover_WrongRecipient.cfg	cex:AcceptanceBound
+writer/CooperativeHandover.tla	writer/CooperativeHandover_WrongPredecessor.cfg	cex:AcceptanceBound
+writer/CooperativeHandover.tla	writer/CooperativeHandover_WrongValue.cfg	cex:PreservedCut
+writer/CooperativeHandover.tla	writer/CooperativeHandover_UncheckedReassign.cfg	cex:ReassignmentVerified
+writer/CooperativeHandover.tla	writer/CooperativeHandover_StaleWriter.cfg	cex:HomeAuthority
+writer/CooperativeHandover.tla	writer/CooperativeHandover_EarlyReply.cfg	cex:AcknowledgedInstalled
+writer/CooperativeHandover.tla	writer/CooperativeHandover_WrongReplay.cfg	cex:ExactReplay
+# Writer format readiness, durable cutover and suffix-preserving restarts.
+upgrade/Readiness.tla	upgrade/Readiness_Steady.cfg	green
+upgrade/Readiness.tla	upgrade/Readiness_MissingReport.cfg	cex:AllReportsAtCutover
+upgrade/Readiness.tla	upgrade/Readiness_StaleDevice.cfg	cex:CurrentDevicesAtCutover
+upgrade/Readiness.tla	upgrade/Readiness_StaleDataCut.cfg	cex:CutoverMatchesWitness
+upgrade/Readiness.tla	upgrade/Readiness_SkipFloorCAS.cfg	cex:FloorCAS
+upgrade/Readiness.tla	upgrade/Readiness_HandshakeOnly.cfg	cex:PublicationUsesCurrentFloor
+upgrade/Readiness.tla	upgrade/Readiness_DestructiveRollback.cfg	cex:CertifiedSuffixPreserved
+upgrade/Readiness.tla	upgrade/Readiness_RollbackAcknowledged.cfg	cex:AcknowledgedSuffixPreserved
+# Bounded quorum projection and vote controls. No production log selected.
+majority/RuralMajority.tla	majority/RuralMajority_Steady.cfg	green
+majority/RuralMajority.tla	majority/RuralMajority_MissingPersistentVote.cfg	cex:UniqueTermLeader
+majority/RuralMajority.tla	majority/RuralMajority_LocalOnlyAck.cfg	cex:NoLostAcknowledgedWrite
+majority/RuralMajority.tla	majority/RuralMajority_UnilateralConfiguration.cfg	cex:JointConfigurationCommit
+majority/RuralMajority.tla	majority/RuralMajority_ExpiredTimeTakeover.cfg	cex:PublicationUsesVerifiedCut
+# Rotation of an active copy and its required recovery backup.
+rotation/KeyRotation.tla	rotation/KeyRotation.cfg	green
+rotation/KeyRotation.tla	rotation/KeyRotation_MissingBackup.cfg	cex:PromotionCoversRequired
+rotation/KeyRotation.tla	rotation/KeyRotation_SameEndpoint.cfg	cex:IndependentPromotion
+rotation/KeyRotation.tla	rotation/KeyRotation_StaleRestore.cfg	cex:CurrentPolicyDelivery
+rotation/KeyRotation.tla	rotation/KeyRotation_EarlyRetirement.cfg	cex:RetirementCoversSuccessors
+rotation/KeyRotation.tla	rotation/KeyRotation_CompromiseRewrap.cfg	cex:FreshAfterCompromise
+# Guarded offline collection of one loose object, including interrupted decisions.
+collection/CollectOne.tla	collection/CollectOne.cfg	green
+collection/CollectOne.tla	collection/CollectOne_StaleIdentity.cfg	cex:UnlinkMatchesTicket
+collection/CollectOne.tla	collection/CollectOne_AdmitDecided.cfg	cex:OrdinaryOpenCannotCrossDecision
+collection/CollectOne.tla	collection/CollectOne_EarlyUnlink.cfg	cex:UnlinkRequiresDurableDecision
+collection/CollectOne.tla	collection/CollectOne_CreditWithoutBarrier.cfg	cex:CreditRequiresBarriers
+collection/CollectOne.tla	collection/CollectOne_LastCopy.cfg	cex:UnlinkKeepsSurvivor
+collection/CollectOne.tla	collection/CollectOne_LivePin.cfg	cex:UnlinkRespectsPins
+# Guarded capacity preflight with independent allocation and metadata budgets.
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity.cfg	green
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_BeforeOnly.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_AfterOnly.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_WholeDebt.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_SkipFiles.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_SkipDirectories.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_SpendRecovery.cfg	cex:SafePreflight
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_ForgetOrphans.cfg	cex:OrphansCharged
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_ForgetUnanswered.cfg	cex:DurableOutcome
+capacity/GuardedCapacity.tla	capacity/GuardedCapacity_RetryDebits.cfg	cex:NoDuplicateDebit
+pipe/PipeTickets.tla	pipe/PipeTickets.cfg	green
+pipe/PipeTickets.tla	pipe/PipeTickets_ForgetCounter.cfg	cex:PersistentIncoming
+pipe/PipeTickets.tla	pipe/PipeTickets_DuplicateArrival.cfg	cex:NoAdmissionReuse
+pipe/PipeTickets.tla	pipe/PipeTickets_BypassLive.cfg	cex:NoOldTicketRelease
+pipe/PipeTickets.tla	pipe/PipeTickets_EarlyReply.cfg	cex:ReplyIsDurable
+pipe/PipeMeter.tla	pipe/PipeMeter.cfg	green
+pipe/PipeMeter.tla	pipe/PipeMeter_StaleCompare.cfg	cex:Conservation
+pipe/PipeMeter.tla	pipe/PipeMeter_ReplayCredit.cfg	cex:Conservation
+pipe/PipeMeter.tla	pipe/PipeMeter_ForgetReserved.cfg	cex:Conservation
+# Certified checkpoint archive custody, exact ancestry and bounded tail opens.
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper.cfg	green
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_DigestOnly.cfg	cex:CompleteKeeper
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_LostClosure.cfg	cex:CompleteKeeper
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_SameGenerationFork.cfg	cex:ExactBranch
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_OverlongTail.cfg	cex:TailBound
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_OverBudgetTail.cfg	cex:WorkBound
+keeper/CheckpointKeeper.tla	keeper/CheckpointKeeper_ServeAfterWithdrawal.cfg	cex:ServingNeedsBacking
+# Read-only checkpoint handoff across worker restart. ColdRecovery and FinalRelease are positive reachability witnesses.
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff.cfg	green
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_IssueIncomplete.cfg	cex:VerifiedGrant
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_IssueLinked.cfg	cex:VerifiedGrant
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_IssueWritable.cfg	cex:VerifiedGrant
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_AcceptSubstitute.cfg	cex:BoundDescriptor
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_IgnoreTicket.cfg	cex:ExactTicket
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_IgnoreTransport.cfg	cex:ExactTicket
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_NeedOriginal.cfg	cex:DuplicateAdoptable
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_SkipOpenBranch.cfg	cex:ExactOpen
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_SkipServeBranch.cfg	cex:ServingNeedsBranch
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_SkipArchiveCustody.cfg	cex:ServingNeedsCustody
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_SkipEscrowCustody.cfg	cex:ServingNeedsCustody
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_CorruptFallback.cfg	cex:FallbackOnlyOnMiss
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_ColdRecovery.cfg	cex:NoColdRecovery
+handoff/CheckpointHandoff.tla	handoff/CheckpointHandoff_FinalRelease.cfg	cex:NoFinalRelease
+# Cold handoff issuance from a saved pin. RetryWithoutLoose witnesses progress after discarding a partial copy.
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore.cfg	green
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore_FallbackToLoose.cfg	cex:CompleteArchivedPrefix
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore_AllowExtra.cfg	cex:OnlyReachableRecords
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore_IssuePartial.cfg	cex:SealedBeforeIssuance
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore_TrustArchivePin.cfg	cex:PinnedIssuance
+handoff/CheckpointHandoffRestore.tla	handoff/CheckpointHandoffRestore_RetryWithoutLoose.cfg	cex:NoRetryWithoutLoose
+# Joint-roster range projection. JointRecovery, LostReplyRetry, StoppedPrefix and LiveRead are positive traversal controls.
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix.cfg	green
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_MissingHistory.cfg	cex:ValidBeforeWrite
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_OldOnlyJoint.cfg	cex:ValidBeforeWrite
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_NewOnlyFinish.cfg	cex:ValidBeforeWrite
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_UnauthenticatedHistory.cfg	cex:ValidBeforeWrite
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_UnauthenticatedTip.cfg	cex:ValidBeforeWrite
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_NoHistoryRecheck.cfg	cex:WritesUseFullApproval
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_StaleInstall.cfg	cex:WritesUseFullApproval
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_StaleReply.cfg	cex:SuccessIsCurrent
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_StaleRead.cfg	cex:ReadIsCurrent
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_SkipData.cfg	cex:ExactRetry
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_SkipPredecessor.cfg	cex:ExactRetry
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_JointRecovery.cfg	cex:NoJointRecovery
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_LostReplyRetry.cfg	cex:NoLostReplyRetry
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_StoppedPrefix.cfg	cex:NoStoppedPrefix
+jointprefix/RuralJointPrefix.tla	jointprefix/RuralJointPrefix_LiveRead.cfg	cex:NoLiveRead
+# Bounded historical pages and private receipt recycling. RecycledRecovery is a positive traversal control.
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage.cfg	green
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_UncertifiedEndpoint.cfg	cex:ExactAdmission
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_UnverifiedAncestry.cfg	cex:ExactAdmission
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_UncheckedPublish.cfg	cex:PublicationRechecked
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_UncheckedReply.cfg	cex:ReplyRechecked
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_RetirePastHead.cfg	cex:PrivateRetirement
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_RecycleApplicationReply.cfg	cex:ApplicationRepliesKept
+jointprefix/RuralHistoricalPage.tla	jointprefix/RuralHistoricalPage_RecycledRecovery.cfg	cex:NoRecycledRecovery
+# RU-17 fixed-roster voter log. Transfer, MinorityStop, HistoricalAppendReplay, RestartReplay and LiveRead are positive traversal controls.
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog.cfg	green
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_TimeoutElection.cfg	cex:ElectionHasMajority
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_LocalAck.cfg	cex:CommitHasExactMajority
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_MissingAppendCAS.cfg	cex:AppendUsedCurrentRecord
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_IndexOnly.cfg	cex:CommitHasExactMajority
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_StaleRead.cfg	cex:ReadHasCurrentMajority
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_Transfer.cfg	cex:NoTransferAfterCommit
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_MinorityStop.cfg	cex:NoMinorityStop
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_HistoricalAppendReplay.cfg	cex:NoHistoricalAppendReplay
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_RestartReplay.cfg	cex:NoRestartReplay
+voterlog/RuralVoterLog.tla	voterlog/RuralVoterLog_LiveRead.cfg	cex:NoLiveRead
+# Verified remote custody. InactiveStage, RecoveredTransfer, LostReplyReplay and WithdrawalAfterStage are positive traversal controls.
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody.cfg	green
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_IgnoreWithdrawal.cfg	cex:NoUnauthorizedTransfer
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_TrustCorrupt.cfg	cex:VerifiedData
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_TrustPartial.cfg	cex:VerifiedData
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_EarlyAppend.cfg	cex:DurableBeforeAccept
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_AppendAfterWithdrawal.cfg	cex:AcceptUsesGrant
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_StalePrior.cfg	cex:AcceptUsesCurrentPrior
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_SelectOnStage.cfg	cex:StageLeavesSlotUnselected
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_TrustHistorical.cfg	cex:FollowerRequiresCurrentData
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_SkipFollowerData.cfg	cex:FollowerRequiresCurrentData
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_WrongReplay.cfg	cex:ExactReplay
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_RepeatAppend.cfg	cex:ExactReplay
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_InactiveStage.cfg	cex:NoInactiveStage
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_RecoveredTransfer.cfg	cex:NoRecoveredTransfer
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_LostReplyReplay.cfg	cex:NoLostReplyReplay
+remotecustody/RuralRemoteCustody.tla	remotecustody/RuralRemoteCustody_WithdrawalAfterStage.cfg	cex:NoWithdrawalAfterStage
+# RU-17 independent follower floor. Retry configurations witness recovery under the good rules.
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor.cfg	green
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_LostFloor.cfg	cex:KeeperRetainsPublication
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_StaleLocalGrant.cfg	cex:KeeperHasGrant
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_IndexOnly.cfg	cex:OpenRequiresFloor
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_StaleSession.cfg	cex:NoStaleSession
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_UncheckedTransfer.cfg	cex:HandleUsesLiveFence
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_RetryBeforePublication.cfg	cex:NoRetryBeforePublication
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_RetryAfterPublication.cfg	cex:NoRetryAfterPublication
+projectionfloor/RuralProjectionFloor.tla	projectionfloor/RuralProjectionFloor_RetryAfterTransfer.cfg	cex:NoRetryAfterTransfer
+# RU-17 fixed-roster voter repair. The final four cases witness repair under the good rules.
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair.cfg	green
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_CountLearnedAsAcceptance.cfg	cex:OriginalProofHasRealAcceptance
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_InventVote.cfg	cex:ChoiceIsRealVote
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_LowerTermTip.cfg	cex:TermNeverRegresses
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_SkipPosition.cfg	cex:HistoryIsContiguous
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReplaceDivergent.cfg	cex:KeepsDurablePrefix
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_SingleSource.cfg	cex:LearnUsesSourceMajority
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_PublishAfterWithdrawal.cfg	cex:LearnUsesLivePin
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReuseOldSession.cfg	cex:LearnUsesLivePin
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReplyAfterWithdrawal.cfg	cex:LearnUsesLivePin
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_SkipHeadCompare.cfg	cex:LearnComparesDurableHead
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_LoseDurableLearn.cfg	cex:LearnSurvivesCut
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReadOnLearnedTip.cfg	cex:ReadNeedsFreshBarrier
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReadAfterEarlyCut.cfg	cex:NoReadAfterEarlyCut
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_LostLearnReplyReplay.cfg	cex:NoLostLearnReplyReplay
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReadAfterWithdrawal.cfg	cex:NoReadAfterWithdrawal
+voterrepair/RuralVoterRepair.tla	voterrepair/RuralVoterRepair_ReadWithPreservedVote.cfg	cex:NoReadWithPreservedVote
+# RU-17 exclusive voter source access and pin handoff. The final five cases witness progress under the good rules.
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight.cfg	green
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_OverlapCampaign.cfg	cex:ExclusiveFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_OverlapReplicate.cfg	cex:ExclusiveFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_OverlapPin.cfg	cex:ExclusiveFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_OverlapRead.cfg	cex:ExclusiveFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_PolicyDuringRead.cfg	cex:PolicyOutsideFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_LeakOnError.cfg	cex:ReservationTracksFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_LeakOnRevocation.cfg	cex:ReservationTracksFlight
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_IgnorePendingRelease.cfg	cex:PinSurvivesOnlyWithoutRelease
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_UseCachedGrant.cfg	cex:PinUsesCurrentGrant
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReplicateUsesCachedGrant.cfg	cex:ReplicateUsesCurrentGrant
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_IgnoreReadRelease.cfg	cex:ReadUsesLivePin
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReleaseByTip.cfg	cex:StaleReleaseKeepsPin
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReadAfterFailedPin.cfg	cex:NoReadAfterFailedPin
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReadAfterReleasedPendingPin.cfg	cex:NoReadAfterReleasedPendingPin
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReadAfterReleasedRead.cfg	cex:NoReadAfterReleasedRead
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_ReadAfterGrantWithdrawal.cfg	cex:NoReadAfterGrantWithdrawal
+voterflight/RuralVoterFlight.tla	voterflight/RuralVoterFlight_RestoredHandoff.cfg	cex:NoRestoredHandoff
+# RU-17 privately prepared decisions. Final three cases witness recovery under the normal rules.
+prepared/RuralPrepared.tla	prepared/RuralPrepared.cfg	green
+prepared/RuralPrepared.tla	prepared/RuralPrepared_WrongBase.cfg	cex:ExactPreparedBase
+prepared/RuralPrepared.tla	prepared/RuralPrepared_VoteBeforeCopy.cfg	cex:AcceptedOnlyWithCopy
+prepared/RuralPrepared.tla	prepared/RuralPrepared_ConflictingRetry.cfg	cex:OneValueAtIndex
+prepared/RuralPrepared.tla	prepared/RuralPrepared_SkipReverify.cfg	cex:RetryFirstReverifies
+prepared/RuralPrepared.tla	prepared/RuralPrepared_DuplicateAcceptance.cfg	cex:NoDuplicateAcceptance
+prepared/RuralPrepared.tla	prepared/RuralPrepared_ReplyFromStage.cfg	cex:RepliesUseFollower
+prepared/RuralPrepared.tla	prepared/RuralPrepared_ReadMinority.cfg	cex:RepliesNeedQuorum
+prepared/RuralPrepared.tla	prepared/RuralPrepared_ResolveByIndex.cfg	cex:RepliesMatchRequest
+prepared/RuralPrepared.tla	prepared/RuralPrepared_ReplyAfterWithdraw.cfg	cex:RepliesUseLivePin
+prepared/RuralPrepared.tla	prepared/RuralPrepared_MinorityRecovery.cfg	cex:NoMinorityRecovery
+prepared/RuralPrepared.tla	prepared/RuralPrepared_LostQuorumRecovery.cfg	cex:NoLostQuorumRecovery
+prepared/RuralPrepared.tla	prepared/RuralPrepared_RepinRecovery.cfg	cex:NoRepinRecovery
+# RU-04 one exclusive open. Last two cases require a real hit and a refresh after a stamp change.
+reuse/RuralReuse.tla	reuse/RuralReuse.cfg	green
+reuse/RuralReuse.tla	reuse/RuralReuse_SkipOptIn.cfg	cex:OptIn
+reuse/RuralReuse.tla	reuse/RuralReuse_Partial.cfg	cex:FullOnly
+reuse/RuralReuse.tla	reuse/RuralReuse_BucketOnly.cfg	cex:ExactObject
+reuse/RuralReuse.tla	reuse/RuralReuse_StaleStamp.cfg	cex:ExactObject
+reuse/RuralReuse.tla	reuse/RuralReuse_NoAdmission.cfg	cex:StillAdmitted
+reuse/RuralReuse.tla	reuse/RuralReuse_NoConfirm.cfg	cex:StillConfirmed
+reuse/RuralReuse.tla	reuse/RuralReuse_NoCharge.cfg	cex:FullCost
+reuse/RuralReuse.tla	reuse/RuralReuse_Retain.cfg	cex:Scoped
+reuse/RuralReuse.tla	reuse/RuralReuse_Reuse.cfg	cex:NoReuse
+reuse/RuralReuse.tla	reuse/RuralReuse_Refresh.cfg	cex:NoRefresh

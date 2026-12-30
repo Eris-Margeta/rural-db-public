@@ -1,0 +1,13 @@
+{
+  "format": "rural-performance-fixture/1",
+  "rows": [
+    {"id": "a", "body": {}},
+    {"id": "b", "body": {"rank": null}},
+    {"id": "c", "body": {"rank": false}},
+    {"id": "d", "body": {"rank": 2}},
+    {"id": "e", "body": {"rank": 2.0}},
+    {"id": "f", "body": {"rank": "two"}}
+  ],
+  "ascending": ["a", "b", "c", "d", "e", "f"],
+  "descending": ["f", "d", "e", "c", "b", "a"]
+}

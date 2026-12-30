@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "deadline": 20,
+  "value": 7,
+  "reads": [
+    {
+      "now": 19,
+      "outcome": "live"
+    },
+    {
+      "now": 20,
+      "outcome": "expired"
+    },
+    {
+      "now": 21,
+      "outcome": "expired"
+    }
+  ]
+}

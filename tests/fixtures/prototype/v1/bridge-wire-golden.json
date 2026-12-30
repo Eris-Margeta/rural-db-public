@@ -1,0 +1,101 @@
+{
+  "schema": "rural-bridge-wire-golden/v1",
+  "source_contract": "docs/README.md",
+  "protocol": "rural.prototype/1",
+  "receipt_fields": [
+    "committed_head",
+    "branch_id",
+    "request_id",
+    "store_id",
+    "logical_request_hash",
+    "engine_command_hash",
+    "durable_position"
+  ],
+  "decimal_boundaries": {
+    "max_u64_decimal": "18446744073709551615",
+    "js_safe_max": "9007199254740991",
+    "js_safe_max_plus_one": "9007199254740992",
+    "js_safe_max_plus_two": "9007199254740993",
+    "zero": "0",
+    "one": "1",
+    "negative_zero": "-0"
+  },
+  "cases": [
+    {
+      "id": "create_ordinary_document",
+      "operation": "create",
+      "expect": "ok_with_seven_field_receipt",
+      "executable": true
+    },
+    {
+      "id": "leased_read_release",
+      "operations": ["pin_snapshot", "get", "release"],
+      "expect": "leased_get_then_release",
+      "executable": true
+    },
+    {
+      "id": "identical_retry",
+      "expect": "replayed_same_receipt",
+      "executable": true
+    },
+    {
+      "id": "changed_payload_same_request_id",
+      "expect": "idempotency_conflict_zero_second_effect",
+      "executable": true
+    },
+    {
+      "id": "member_order_identical_retry",
+      "expect": "replayed_same_receipt_under_reordered_object_keys",
+      "executable": true
+    },
+    {
+      "id": "wrong_store",
+      "expect": "fail_closed_before_mutation",
+      "executable": true
+    },
+    {
+      "id": "wrong_session",
+      "expect": "fail_closed_before_mutation",
+      "executable": true
+    },
+    {
+      "id": "duplicate_json_key",
+      "expect": "reject_noncanonical_request",
+      "executable": true
+    },
+    {
+      "id": "unknown_critical_semantics",
+      "expect": "unsupported_critical_semantics_zero_mutation",
+      "executable": true
+    },
+    {
+      "id": "decimal_boundaries_round_trip",
+      "expect": "parseDecimal_exact_u64_and_js_safe_edges",
+      "executable": true
+    },
+    {
+      "id": "stale_incarnation_lease",
+      "expect": "lease_expired_on_unknown_token",
+      "executable": true,
+      "limitation": "snapshot_leases.borrow reports lease_expired for unknown tokens (not a distinct unknown_lease code)"
+    },
+    {
+      "id": "wrong_logical_hash_producer_seam",
+      "expect": "InvalidReceipt_on_tampered_logical_request_hash",
+      "executable": true,
+      "evidence": "tests/prototype/producer.zig validateReceipt wrong-hash case"
+    },
+    {
+      "id": "colliding_numeric_lease_reuse",
+      "expect": "replacement_token_with_same_numeric_id",
+      "executable": false,
+      "limitation": "Store.next_token never reuses IDs; colliding reincarnation is a future bridge requirement, not inventable here"
+    }
+  ],
+  "limitations": [
+    "Companion pairing and browser Origin checks are deferred",
+    "This fixture proves existing Application/wire contracts, not a future bridge feature",
+    "Colliding numeric lease reincarnation is not executable until the lease store can allocate a replacement with the same token",
+    "JSON -0 is accepted by parseSignedInteger as 0; lexical -0 is not a separate u64 decimal success path"
+  ]
+}

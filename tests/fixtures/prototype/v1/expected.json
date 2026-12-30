@@ -1,0 +1,19 @@
+{
+  "fixture": "rural.prototype/1",
+  "model": "fixture_gen.zig independent arithmetic reference model",
+  "canonical_event_count": 20000,
+  "accepted_event_count": 19999,
+  "duplicate_delivery_attempts": 1,
+  "rejected_out_of_order": 1,
+  "active_purchase_counts": {"island-a": 7998, "island-b": 7998},
+  "signups": {"island-a": 2001, "island-b": 1999},
+  "revenue_TEST_CREDIT_units": {"island-a": 799578, "island-b": 800100},
+  "oracle_answers": {
+    "island_signups_purchases": {"island-a": {"signups": 2001, "purchases": 7998}, "island-b": {"signups": 1999, "purchases": 7998}},
+    "compatible_conversion_per_million": {"island-a": 3997001, "island-b": 4001000},
+    "changes_around_deployment": ["deployment-change"],
+    "projects_on_older_governance": ["project-river"],
+    "revenue_after_refunds_by_asset": {"asset": "TEST_CREDIT", "scale": 2, "island-a_units": 799578, "island-b_units": 800100}
+  },
+  "ledger_TEST_CREDIT_units": {"issuer_balance": 999750, "shared_balance": 250, "shared_held": 0, "shared_available": 250}
+}

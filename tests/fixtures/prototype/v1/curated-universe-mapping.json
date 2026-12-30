@@ -1,0 +1,89 @@
+{
+  "schema": "rural-curated-universe-mapping-fixtures/v1",
+  "contract": "ubi-data-mvp/1",
+  "freeze_ref": {
+    "sequence": "215",
+    "snapshotHash": "49855f0c7c6e4cee20e571b9204d1fbb763745fb3245dc831fb15d2b6deaaf25",
+    "record_count": 687,
+    "link_count": 1227
+  },
+  "notes": [
+    "Hand-authored synthetic oracles for D17. No private UNIVERSE bodies.",
+    "authority/sensitivity fields are inert historical data."
+  ],
+  "cases": [
+    {
+      "id": "entity-envelope-map",
+      "input": {
+        "kind": "entity",
+        "id": "synth-entity-1",
+        "title": "Home",
+        "revision": "3",
+        "authority": {"role": "owner"},
+        "sensitivity": "private"
+      },
+      "expect": {
+        "collection": "universe_entities",
+        "schema_id": "universe.entity/1",
+        "object_id": "synth-entity-1",
+        "revision": "3",
+        "authority_inert": true,
+        "same_title_distinct_id": true
+      }
+    },
+    {
+      "id": "same-title-different-id",
+      "input": {
+        "a": {"kind": "entity", "id": "e-1", "title": "Home"},
+        "b": {"kind": "entity", "id": "e-2", "title": "Home"}
+      },
+      "expect": {"same_identity": false}
+    },
+    {
+      "id": "unknown-facet-preserved",
+      "input": {
+        "kind": "document",
+        "id": "doc-1",
+        "title": "Note",
+        "revision": "1",
+        "facets": {"future_ns": {"x": 1}}
+      },
+      "expect": {
+        "status": "ok",
+        "preserve_unknown_facets": true,
+        "drop_unknown": false
+      }
+    },
+    {
+      "id": "exact-integer-revision",
+      "input": {"revision": "9007199254740993"},
+      "expect": {
+        "status": "ok",
+        "codec": "decimal_string",
+        "note": "no Number coercion above 2^53"
+      }
+    },
+    {
+      "id": "unicode-title",
+      "input": {"title": "Διάστημα-α"},
+      "expect": {"status": "ok"}
+    },
+    {
+      "id": "all-seven-kinds-routed",
+      "input": {
+        "kinds": ["entity", "project", "task", "document", "decision", "source", "event"]
+      },
+      "expect": {
+        "collections": [
+          "universe_entities",
+          "universe_projects",
+          "universe_tasks",
+          "universe_documents",
+          "universe_decisions",
+          "universe_sources",
+          "universe_events"
+        ]
+      }
+    }
+  ]
+}
