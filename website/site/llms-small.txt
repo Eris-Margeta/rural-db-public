@@ -3,17 +3,19 @@
 > RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.
 
 Version: 0.0.44 (development channel)
-Build ID: b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e
-Revision: b20f92b731aa
+Build ID: c7fbb09e9a2c1101cda69651c55ea54a36d81ed2965d66ecf1fa1cfcac085da3
+Revision: c7fbb09e9a2c
 Creator: Eris Margeta Kurdali
 Publisher: TEJL - tvornica elektroničkih jedinica i logike
 
-The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items.
+[Signed source release v0.0.44](https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44)
+
+Download the signed Rural v0.0.44 source, verify both signatures and run the C example. Compare the public release with earlier local builds.
 
 ## Start here
 
-- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage. (updated 2026-12-30)
-- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items. (updated 2026-12-30)
+- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig. (updated 2026-12-30)
+- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): Download the signed Rural v0.0.44 source, verify both signatures and run the C example. Compare the public release with earlier local builds. (updated 2026-12-30)
 - [Evidence and release status](https://www.rural.internet.technology/evidence/): Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB. (updated 2026-12-30)
 - [Documentation](https://www.rural.internet.technology/docs/): Read the Rural build guide, compare kernel versions and review local transactions, large objects, recovery tests and open release requirements. (updated 2026-12-30)
 - [Holy Trinity testing](https://www.rural.internet.technology/docs/holy-trinity/): How TLA+, Lean 4 and Bend 2 check recovery rules against native behavior. (updated 2026-12-30)

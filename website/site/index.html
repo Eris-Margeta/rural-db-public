@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RURAL — A storage engine for data and its history</title>
-<meta name="description" content="Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage.">
+<meta name="description" content="Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig.">
 <meta name="author" content="Eris Margeta Kurdali">
 <meta name="dcterms.modified" content="2026-12-30">
 <meta name="robots" content="index,follow">
-<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
-<meta name="rural-revision" content="b20f92b731aa">
+<meta name="rural-build" content="c7fbb09e9a2c1101cda69651c55ea54a36d81ed2965d66ecf1fa1cfcac085da3">
+<meta name="rural-revision" content="c7fbb09e9a2c">
 <link rel="canonical" href="https://www.rural.internet.technology/">
 <meta name="theme-color" content="#f4f3ed">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RURAL">
 <meta property="og:locale" content="en">
 <meta property="og:title" content="RURAL — A storage engine for data and its history">
-<meta property="og:description" content="Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage.">
+<meta property="og:description" content="Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig.">
 <meta property="og:url" content="https://www.rural.internet.technology/">
 <meta property="og:image" content="https://www.rural.internet.technology/assets/img/rural-og.gif?v=02807a88ecff90a0">
 <meta property="og:image:type" content="image/gif">
@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/rural-twitter.png?v=00492b84a5231493">
 <meta name="twitter:image:alt" content="RURAL · Store the data. Keep the history.">
 <meta name="twitter:title" content="RURAL — A storage engine for data and its history">
-<meta name="twitter:description" content="Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage.">
+<meta name="twitter:description" content="Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/rural.css">
 <link rel="stylesheet" href="/assets/pages/home.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/#webpage","url":"https://www.rural.internet.technology/","name":"RURAL \u2014 A storage engine for data and its history","description":"Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/#breadcrumb"},"dateModified":"2026-12-30","mainEntity":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","downloadUrl":"https://github.com/Eris-Margeta/rural-db-public/releases/download/v0.0.44/rural-0.0.44-source.tar.gz","releaseNotes":"https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/#webpage","url":"https://www.rural.internet.technology/","name":"RURAL \u2014 A storage engine for data and its history","description":"Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/#breadcrumb"},"dateModified":"2026-12-30","mainEntity":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
     <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
     <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
     <div class="nav-right">
-      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="chip" href="https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44"><span class="dot" aria-hidden="true"></span>v0.0.44 · Signed</a>
       <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
@@ -56,7 +56,7 @@
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
-    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44">Signed v0.0.44</a></div>
   </div>
 </header>
 <main id="main">
@@ -66,12 +66,12 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Signed locally · 30 Dec 2026</span>
+      <span class="eyebrow">v0.0.44 · Signed 30 Dec 2026</span>
       <h1 id="hero-title">Store the data.<br>Keep the <span class="hl">history.</span></h1>
       <p class="lede">RURAL is an experimental storage engine written in Zig. Commit an upload in one step, read an earlier version of a video or recover a receipt after a crash.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#what-works">See what works <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
-        <a class="btn btn-ghost" href="/docs/current-build/#distributed-milestone">Verify the build</a>
+        <a class="btn btn-primary" href="https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44">Get the source <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        <a class="btn btn-ghost" href="#what-works">See what works</a>
         <a class="textlink" href="#roadmap">Roadmap <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M6 1v10M1 6l5 5 5-5"/></svg></a>
       </div>
       <ul class="hero-meta mono" aria-label="Foundations">
@@ -177,9 +177,9 @@
 
 <div class="status" role="note">
   <div class="wrap">
-    <span class="mono tag">Release status</span>
-    <p><b>Distributed development build c15b3ee2</b> passed both signature checks. All 45 files verified. For the standalone kernel, use the signed root-2.6 fix. We withdrew root-2.5 after a crash.</p>
-    <a href="/docs/current-build/#distributed-milestone">See builds and limits</a>
+    <span class="mono tag">Signed &amp; verified</span>
+    <p><b>Rural v0.0.44</b> ships as source for development and evaluation. Build with Zig 0.16.0 and try the C ABI 1.9 example.</p>
+    <a href="/docs/current-build/#verify-the-release">Verify the release</a>
   </div>
 </div>
 
@@ -492,9 +492,9 @@
   <div class="wrap reveal">
     <span class="eyebrow">Get started</span>
     <h2 id="cl-title">Try a local store.</h2>
-    <p class="lede">Start with a disposable store. The build guide walks through compatibility, verification and the tests you can run yourself.</p>
+    <p class="lede">The C example writes a greeting, closes the database and reads it back. Try it in a temporary store with the signed source.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="/docs/">Read the docs</a>
+      <a class="btn btn-primary" href="/docs/current-build/#try-the-c-example">Run the example</a>
       <a class="btn btn-ghost" href="#roadmap">View the roadmap</a>
     </div>
   </div>
@@ -517,7 +517,7 @@
       <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
       <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
       <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
-      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44">Signed release on GitHub</a></li><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
     </div>
     <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
     <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>

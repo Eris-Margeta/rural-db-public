@@ -14,6 +14,7 @@
 }
 .prose .table-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .prose code { overflow-wrap: anywhere; }
+.prose pre:has(> .copy-btn) { padding-top: 46px; }
 .prose pre code { overflow-wrap: normal; }
 .prose ul ul, .prose ol ol, .prose ul ol, .prose ol ul { margin: .4em 0 .4em; }
 .doc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 3.5em; padding-top: 24px; border-top: 1px solid var(--line); }

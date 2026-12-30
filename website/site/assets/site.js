@@ -219,7 +219,10 @@
     b.textContent = "Copy";
     b.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(pre.innerText.replace(/\nCopy$/, ""));
+        // The visible button label changes after each click and is part of the pre.
+        const content = pre.cloneNode(true);
+        content.querySelector(".copy-btn")?.remove();
+        await navigator.clipboard.writeText(content.textContent.trimEnd());
         b.textContent = "Copied";
       } catch {
         b.textContent = "Copy failed";

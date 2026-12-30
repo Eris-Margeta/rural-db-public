@@ -3,24 +3,26 @@
 > RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.
 
 Version: 0.0.44 (development channel)
-Build ID: b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e
-Revision: b20f92b731aa
+Build ID: c7fbb09e9a2c1101cda69651c55ea54a36d81ed2965d66ecf1fa1cfcac085da3
+Revision: c7fbb09e9a2c
 Creator: Eris Margeta Kurdali
 Publisher: TEJL - tvornica elektroničkih jedinica i logike
 
-The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items.
+[Signed source release v0.0.44](https://github.com/Eris-Margeta/rural-db-public/releases/tag/v0.0.44)
+
+Download the signed Rural v0.0.44 source, verify both signatures and run the C example. Compare the public release with earlier local builds.
 
 ## Public pages
 
 - [Architecture](https://www.rural.internet.technology/architecture/): See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit. (updated 2026-12-30)
 - [Documentation](https://www.rural.internet.technology/docs/): Read the Rural build guide, compare kernel versions and review local transactions, large objects, recovery tests and open release requirements. (updated 2026-12-30)
 - [Evidence and release status](https://www.rural.internet.technology/evidence/): Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB. (updated 2026-12-30)
-- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage. (updated 2026-12-30)
+- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Get the signed Rural source, verify the release and try local transactions, pinned video reads and crash recovery with Zig. (updated 2026-12-30)
 - [Ledger — exact to the last unit](https://www.rural.internet.technology/ledger/): See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal. (updated 2026-12-30)
 - [Network](https://www.rural.internet.technology/network/): RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal. (updated 2026-12-30)
 - [Platform: every shape of data, one living engine](https://www.rural.internet.technology/platform/): Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals. (updated 2026-12-30)
 - [API playground](https://www.rural.internet.technology/playground/): A browser-only simulation of RURAL's proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database. (updated 2026-11-14)
-- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items. (updated 2026-12-30)
+- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): Download the signed Rural v0.0.44 source, verify both signatures and run the C example. Compare the public release with earlier local builds. (updated 2026-12-30)
 - [Introduction](https://www.rural.internet.technology/docs/introduction/): Local prototype entry points, evidence records and the scope of each profile. (updated 2026-12-30)
 - [Why RURAL](https://www.rural.internet.technology/docs/why-rural/): The visible-world whitepaper: philosophy, proposed architecture and explicit delivery boundaries. (updated 2026-09-23)
 - [Development setup](https://www.rural.internet.technology/docs/development-setup/): The repository developer workflow, compiler, guarded build and verification commands. (updated 2026-09-28)
