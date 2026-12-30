@@ -28,8 +28,10 @@ test-transactions:
 
 # Run the native regressions and the Zig consumers of the Bend 2 predictions.
 trinity-native: test-transactions
-    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-abi16 test-trinity-abi17 test-trinity-rs08 -j1 --summary all
-    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-native -j1 --summary all
+    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-abi16 -Doptimize=Debug -j1 --summary all
+    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-abi17 -Doptimize=Debug -j1 --summary all
+    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-rs08 -Doptimize=Debug -j1 --summary all
+    python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-trinity-native -Doptimize=Debug -j1 --summary all
 
 # An optional installation prefix adds the native disk-image replay.
 trinity candidate="": (trinity-models candidate) trinity-native

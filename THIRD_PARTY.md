@@ -1,6 +1,6 @@
 # Third-party materials and notices
 
-The [MIT notice](LICENSE-MDAAI) covers inherited repository template material.
+The [MIT notice](docs/notices/template-MIT.txt) covers inherited repository template material.
 Rural itself uses the [Apache License 2.0](LICENSE).
 
 Rural has no external Zig packages. See [the package manifest](build.zig.zon). The Zig compiler, its standard

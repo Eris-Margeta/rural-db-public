@@ -9,10 +9,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = ("tla", "lean", "controls", "bend2", "process", "abi", "predictions")
+STAGES = ("tla", "lean", "controls", "bend2", "process", "abi16", "abi17", "open-report", "predictions")
 
-# The native build driver receives three distinct commands. Verify the selected
-# targets, including the prediction filter that once omitted several tests.
+# Require the dedicated Zig targets for the ABI and prediction consumers.
 DRIVER = """\
 import os
 import sys
@@ -20,8 +19,12 @@ import sys
 args = set(sys.argv[1:])
 if "scripts/test_transactions.zsh" in args:
     stage = "process"
-elif {"test-trinity-abi16", "test-trinity-abi17", "test-trinity-rs08"} <= args:
-    stage = "abi"
+elif "test-trinity-abi16" in args:
+    stage = "abi16"
+elif "test-trinity-abi17" in args:
+    stage = "abi17"
+elif "test-trinity-rs08" in args:
+    stage = "open-report"
 elif "test-trinity-native" in args:
     stage = "predictions"
 else:
