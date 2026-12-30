@@ -1,0 +1,63 @@
+# RURAL
+
+> RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.
+
+Version: 0.0.44 (development channel)
+Build ID: b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e
+Revision: b20f92b731aa
+Creator: Eris Margeta Kurdali
+Publisher: TEJL - tvornica elektroničkih jedinica i logike
+
+The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items.
+
+## Public pages
+
+- [Architecture](https://www.rural.internet.technology/architecture/): See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit. (updated 2026-12-30)
+- [Documentation](https://www.rural.internet.technology/docs/): Read the Rural build guide, compare kernel versions and review local transactions, large objects, recovery tests and open release requirements. (updated 2026-12-30)
+- [Evidence and release status](https://www.rural.internet.technology/evidence/): Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB. (updated 2026-12-30)
+- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage. (updated 2026-12-30)
+- [Ledger — exact to the last unit](https://www.rural.internet.technology/ledger/): See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal. (updated 2026-12-30)
+- [Network](https://www.rural.internet.technology/network/): RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal. (updated 2026-12-30)
+- [Platform: every shape of data, one living engine](https://www.rural.internet.technology/platform/): Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals. (updated 2026-12-30)
+- [API playground](https://www.rural.internet.technology/playground/): A browser-only simulation of RURAL's proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database. (updated 2026-11-14)
+- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items. (updated 2026-12-30)
+- [Introduction](https://www.rural.internet.technology/docs/introduction/): Local prototype entry points, evidence records and the scope of each profile. (updated 2026-12-30)
+- [Why RURAL](https://www.rural.internet.technology/docs/why-rural/): The visible-world whitepaper: philosophy, proposed architecture and explicit delivery boundaries. (updated 2026-09-23)
+- [Development setup](https://www.rural.internet.technology/docs/development-setup/): The repository developer workflow, compiler, guarded build and verification commands. (updated 2026-09-28)
+- [Project status and limits](https://www.rural.internet.technology/docs/project-status/): Dated prototype results and limitations. See Current build for the latest storage experiments. (updated 2026-12-30)
+- [Roadmap](https://www.rural.internet.technology/docs/roadmap/): What Rural and Grove must prove before Omnicle can use them together, plus the earlier native prototype checklist. (updated 2026-12-30)
+- [Documents, models and CRUD](https://www.rural.internet.technology/docs/documents-and-crud/): Ordinary records and optional schemas are the starting point for every RURAL workload. (updated 2026-10-03)
+- [SQL, typed queries and graph views](https://www.rural.internet.technology/docs/queries-and-graphs/): Typed query evaluation, graph relations, retained snapshots, cursors and bounded COUNT. (updated 2026-10-03)
+- [Numeric values and RAM](https://www.rural.internet.technology/docs/numeric-and-ram/): Exact integer key-values, expiry, ownership and the ephemeral RAM boundary. (updated 2026-10-03)
+- [Embedding and application workflows](https://www.rural.internet.technology/docs/embedding-and-workflows/): The embedded directory API, owned outcomes and current evidence boundaries. (updated 2026-10-12)
+- [Snapshots and branches](https://www.rural.internet.technology/docs/worlds-and-branches/): Explore independent branches while sharing unchanged state and preserving current authority. (updated 2026-09-21)
+- [Analytics and warehouse](https://www.rural.internet.technology/docs/analytics-and-warehouse/): Current analytics facts, typed metrics and explicit source coverage. (updated 2026-09-21)
+- [Oracle and MCP](https://www.rural.internet.technology/docs/oracle-and-mcp/): The local MCP query and replacement-view polling subset, with unsupported Oracle operations. (updated 2026-12-07)
+- [Durability and recovery](https://www.rural.internet.technology/docs/durability-and-recovery/): The single-owner local journal, append and sync semantics, and bounded tail recovery. (updated 2026-10-24)
+- [Security model](https://www.rural.internet.technology/docs/security/): Scoped read-only grants, current authority and revocation boundaries. (updated 2026-09-28)
+- [Backup and portability](https://www.rural.internet.technology/docs/backup-and-portability/): Define what a complete database backup must preserve and what remains outside it. (updated 2026-10-06)
+- [Architecture overview](https://www.rural.internet.technology/docs/architecture/): The proposed branching-world architecture, concurrent readers, intake and explicit security and performance limits. (updated 2026-10-01)
+- [Persistent map](https://www.rural.internet.technology/docs/persistent-map/): How immutable AVL roots share nodes and values across snapshots without parent-chain reads. (updated 2026-09-21)
+- [Prepared state engine](https://www.rural.internet.technology/docs/state-engine/): Atomic byte-record batches, branch heads, scoped receipts and allocation-free publication. (updated 2026-11-23)
+- [Journal and framing](https://www.rural.internet.technology/docs/journal-and-framing/): The local journal's ownership, sequence and integrity rules, with clear format boundaries. (updated 2026-09-21)
+- [Local development protocol](https://www.rural.internet.technology/docs/local-development-protocol/): Authenticated local HTTP admission and the shared document service contract. (updated 2026-09-28)
+- [Dependency contract](https://www.rural.internet.technology/docs/dependency-contract/): The current runtime dependency boundary and historical adoption record. (updated 2026-10-04)
+- [Root 2.1 kernel API](https://www.rural.internet.technology/docs/kernel-api-2-1/): The frozen 34-symbol ABI 1.4 caller contract, refusal codes and process-crash durability limits. (updated 2026-12-03)
+- [Changelog](https://www.rural.internet.technology/docs/changelog/): Current repository changes and dated development checkpoints. (updated 2026-12-30)
+- [Holy Trinity testing](https://www.rural.internet.technology/docs/holy-trinity/): How TLA+, Lean 4 and Bend 2 check recovery rules against native behavior. (updated 2026-12-30)
+- [Mathematical foundations](https://www.rural.internet.technology/docs/mathematical-foundations/): The local transition, durable receipts, immutable readers and boundaries of the proof. (updated 2026-09-23)
+- [Real-project import exercise](https://www.rural.internet.technology/docs/prototype-import-evidence/): A verified local import and readback of 687 records and 1,227 links, with its limits. (updated 2026-09-23)
+- [Storage, execution and distribution for a visible world](https://www.rural.internet.technology/docs/whitepaper-storage/): Storage, transactions, recursive branches, capacity, recovery and upgrades. (updated 2026-09-21)
+- [Privacy, identity and the loom](https://www.rural.internet.technology/docs/whitepaper-privacy/): Post-quantum design, private discovery, messaging, keys and the limits of authority. (updated 2026-10-01)
+- [The visible world: crystals, computation and earned value](https://www.rural.internet.technology/docs/whitepaper/): Geometry, language understanding, an operational observatory and typed economic contracts. (updated 2026-09-23)
+- [RURAL that keeps running](https://www.rural.internet.technology/docs/whitepaper-continuity/): Morpheus research and how RURAL could keep serving across independent operators. (updated 2026-09-21)
+- [Agent wallets and accountable settlement](https://www.rural.internet.technology/docs/whitepaper-wallets/): Agent budgets, funded credits, real-money claims and accountable batching of external settlement. (updated 2026-09-21)
+- [BEMBE](https://www.rural.internet.technology/bembe/): A tiny civilization whose entire world is a record store in the RURAL database engine. (updated 2026-12-30)
+- [BEMBE wiki](https://www.rural.internet.technology/bembe/wiki/): Enter a shore of small lives and possible worlds: meet the bembe, follow their recorded words, and explore dreams, distant islands and the space left for your hand. (updated 2026-10-13)
+- [BEMBE guide](https://www.rural.internet.technology/bembe/wiki/bembe/): An invitation into a bemba's small life, pairing a recorded world's growth with proposed accounts of needs, memory, language and inheritance, and naming the evidence still needed for individual histories. (updated 2026-10-13)
+- [Synthetic performance report](https://www.rural.internet.technology/research/performance/): Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory. (updated 2026-12-30)
+
+## Text editions
+
+- [Short guide](https://www.rural.internet.technology/llms-small.txt)
+- [Full page content](https://www.rural.internet.technology/llms-full.txt)

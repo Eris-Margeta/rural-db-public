@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peoples · BEMBE wiki</title><meta name="description" content="Two recorded worlds open a guide to peoples, their differences and their imagined reconciliation, with proposed accounts of councils, conserved goods, inventions, voyages and the unfinished dream of becoming ONE."><link rel="stylesheet" href="/bembe/wiki/assets/wiki.css"><script defer src="/bembe/wiki/assets/wiki.js"></script></head>
+<body class="wiki-page"><a class="wiki-skip" href="#content">Skip to content</a><header class="wiki-header"><a class="wiki-brand" href="/bembe/wiki/">BEMBE</a><nav aria-label="Wiki sections"><a href="/bembe/wiki/">Home</a>
+<a href="/bembe/wiki/world/">The world</a>
+<a href="/bembe/wiki/bembe/">The bembe</a>
+<a href="/bembe/wiki/peoples/" aria-current="page">Peoples</a>
+<a href="/bembe/wiki/god/">God</a>
+<a href="/bembe/wiki/realities/">Realities</a>
+<a href="/bembe/wiki/nodes/">Nodes</a>
+<a href="/bembe/wiki/chronicle/">The chronicle</a>
+<a href="/bembe/wiki/laws/">The laws</a>
+<a href="/bembe/wiki/makers/">The makers</a></nav></header>
+<main id="content" class="wiki-layout"><article class="wiki-content"><span class="wiki-status">Status: mixed</span><h1 id="peoples">Peoples</h1>
+<h2 id="lore">Lore</h2>
+<blockquote><p>Dawnfolk finished a garden.</p></blockquote>
+<p>[run: seed=&quot;reed&quot;; tick=206; log=&quot;.zig-cache/wiki/chronicle-reed.jsonl&quot;; locator=&quot;line 238; chronicle/20600.text&quot;]</p>
+<p>The chronicle names a people and something built together. This record does
+not establish a second people, a treaty or a voyage.
+<a href="/bembe/wiki/chronicle/#reproducing-these-windows">Recording method and revision</a>.</p>
+<h3 id="a-people-is-more-than-a-colour">A people is more than a colour</h3>
+<p>Proposal: picture a shore where a bemba carries supper
+home, while another wonders what lies beyond the water.
+A people is the difficult word between those lives:
+something shared, something disputed. This invitation
+comes from expanded seed P5/P8; it is not their speech.</p>
+<p>Seed <code>peoples-shore</code> held six living bembe and no words
+at its first tick. At tick 1200 it held 37 living bembe
+and 19 word records. These counts give this particular
+shore a history, without telling us what anyone believed.
+[run: seed=&quot;peoples-shore&quot;; tick=1; log=&quot;.zig-cache/wiki/peoples-peoples-shore.jsonl&quot;; locator=&quot;line 1&quot;]
+[run: seed=&quot;peoples-shore&quot;; tick=1200; log=&quot;.zig-cache/wiki/peoples-peoples-shore.jsonl&quot;; locator=&quot;line 1200&quot;]</p>
+<p>Proposal: a tribe can be a home for disagreement rather
+than a single mind. Civilization-space §7–7.1 supplies
+that ambition: shared beliefs, individual leanings,
+councils, and the possibility of leaving. Population
+counts alone establish no split or founding.</p>
+<h3 id="the-dream-of-becoming-one">The dream of becoming ONE</h3>
+<p>Proposal: ONE is the horizon of a world learning to
+belong together. Expanded seed P20 asks for a state
+that can be reached and lost; Civilization-space §9–9.1
+gives it a sustained unity threshold. A crowded
+settlement alone does not fulfill that design.</p>
+<p>The council seed recorded unity 0.717 and era 3 at
+tick 1000, then unity 0.928 and era 5 at tick 2000.
+These are world summaries, not proof that councils
+reconciled or that a voyage returned.
+[run: seed=&quot;peoples-council&quot;; tick=1000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 1000&quot;]
+[run: seed=&quot;peoples-council&quot;; tick=2000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 2000&quot;]</p>
+<h2 id="mechanism">Mechanism</h2>
+<h3 id="tribes-and-belief-axes">Tribes and belief axes</h3>
+<p>Proposal: this is an unobserved mechanism guide to
+Civilization-space §7–7.1, checked against
+<code>demos/bembe/web/minds/factions.mjs</code>. Individual positions
+combine shared beliefs with four leanings, clamped
+from −100 to 100. Faction membership excludes eggs
+and bones (<code>members</code>, <code>position</code>).</p>
+<p>Proposal: axes are concepts, not permanent parties
+named by the narrator. Council refresh orders known
+concepts by salience, breaking ties by spelling,
+and selects up to four. Missing beliefs contribute
+zero to intertribal comparison. Source: §7–7.1;
+code <code>axes</code>, <code>council</code>, <code>tribeDistance</code>.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed term (§7–7.1)</th><th scope="col" class="wiki-align-left">Meaning in the code guide</th></tr></thead><tbody><tr><td class="wiki-align-left">Shared belief</td><td class="wiki-align-left">A tribe&#39;s position on a concept.</td></tr><tr><td class="wiki-align-left">Lean</td><td class="wiki-align-left">A bemba&#39;s offset from that position.</td></tr><tr><td class="wiki-align-left">Axis</td><td class="wiki-align-left">One of up to four salient concepts.</td></tr><tr><td class="wiki-align-left">Dispersion</td><td class="wiki-align-left">Mean distance from the member centre.</td></tr><tr><td class="wiki-align-left">Cluster gap</td><td class="wiki-align-left">Distance between two group means.</td></tr><tr><td class="wiki-align-left">Elder</td><td class="wiki-align-left">A named member with extra vote weight.</td></tr></tbody></table>
+<h3 id="councils-close-enough-to-speak">Councils: close enough to speak</h3>
+<p>Proposal: §7.1 places a daily council at a shrine
+or hub. <code>attendees</code> selects members within three
+tiles on each coordinate of the first completed
+tribal shrine, falling back to the hub. <code>ready</code>
+gives each tribe a hashed phase in the 200-tick day.
+Absent members are not counted as attendees.</p>
+<p>Proposal: vote weight is 100, plus age divided by
+20 and rounded down, plus 100 for the elder.
+Faith adds weight when the axis contains <code>sky_act</code>.
+<code>vote</code> requires nonzero total weight and a sufficient
+signed tally. Unity lowers the quorum parameter,
+never below 500. Source: §7–7.1; <code>weight</code>, <code>vote</code>.</p>
+<p>Proposal: successful reconciliation selects the
+attendees&#39; weighted median on the most variable axis
+and halves members&#39; leanings there. Axis refresh is
+separate. Building choices use <code>projectVote</code>, traits,
+random preference and axis positions. This does not
+establish a treaty assembly. Source: §7.1; <code>council</code>.</p>
+<h3 id="splits-the-difficulty-of-leaving">Splits: the difficulty of leaving</h3>
+<p>Proposal: a split needs more than population growth.
+These gates summarize §7.1 and <code>splitStep</code>;
+<code>council</code> attempts departure after reconciliation fails.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed split gate</th><th scope="col" class="wiki-align-left">Code condition</th></tr></thead><tbody><tr><td class="wiki-align-left">Another place in the world</td><td class="wiki-align-left">Fewer than four tribes.</td></tr><tr><td class="wiki-align-left">Time to settle</td><td class="wiki-align-left">Two days since founding/reset.</td></tr><tr><td class="wiki-align-left">Internal difference</td><td class="wiki-align-left">Dispersion ≥ half the split threshold.</td></tr><tr><td class="wiki-align-left">Separated centres</td><td class="wiki-align-left">Cluster gap ≥ the threshold.</td></tr><tr><td class="wiki-align-left">Two viable groups</td><td class="wiki-align-left">At least ten members in each.</td></tr><tr><td class="wiki-align-left">Failed reconciliation</td><td class="wiki-align-left">Council vote fails first.</td></tr><tr><td class="wiki-align-left">Capacity and pacing</td><td class="wiki-align-left">Budget, busy-state and pacing guards pass.</td></tr></tbody></table>
+<p>Proposal: the smaller cluster departs; a size tie
+selects the minus group. Proportional shares of seven
+resources and lore move by transfer. Technology follows;
+parameters mutate. The new id includes its founding
+tick, although the physical slot can be reused.
+Words follow with adapted forms. Source: §7.1;
+code <code>splitStep</code>, <code>followWords</code>.</p>
+<h3 id="merges-the-difficulty-of-joining">Merges: the difficulty of joining</h3>
+<p>Proposal: <code>mergeStep</code> requires close enough beliefs,
+reciprocal trade links, a tie counter at least three,
+two days of peace and passing votes in both councils.
+The larger faction membership survives; a size tie
+favours the first argument. Shared beliefs become
+population-weighted values. Source: §7–7.1.</p>
+<p>Proposal: <code>continueMerge</code> moves at most 60 records
+per call across bembe, structures and petitions.
+Eligible counters and stores transfer, words follow,
+trade edges redirect, and the losing tribe is eventually
+deleted. This is a mechanism, not an observed vanishing
+people. Source: §7–7.1; <code>continueMerge</code>.</p>
+<h3 id="stocks-and-flows-things-in-places">Stocks and flows: things in places</h3>
+<p>Proposal: imagine wealth as things in places.
+Civilization-space §6–6.1 counts goods still in nodes,
+carried by bembe, and stored by tribes in one total.
+<code>economy.mjs:stocks</code> also includes offerings and cargo;
+accounting for cargo does not establish an actual ship.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed resource (§6.1)</th><th scope="col" class="wiki-align-left">Source or role</th></tr></thead><tbody><tr><td class="wiki-align-left">Food</td><td class="wiki-align-left">Bush yield and an edible store.</td></tr><tr><td class="wiki-align-left">Wood</td><td class="wiki-align-left">Tree yield; stored wood can rot.</td></tr><tr><td class="wiki-align-left">Stone</td><td class="wiki-align-left">Rock yield; construction material.</td></tr><tr><td class="wiki-align-left">Crystal</td><td class="wiki-align-left">Crystal nodes and alternating veins.</td></tr><tr><td class="wiki-align-left">Ore</td><td class="wiki-align-left">Underground deposits and veins.</td></tr><tr><td class="wiki-align-left">Fish</td><td class="wiki-align-left">Sea nodes and an edible store.</td></tr><tr><td class="wiki-align-left">Salt</td><td class="wiki-align-left">Coastal nodes; preservation consumes it.</td></tr></tbody></table>
+<p>Proposal: gathering and depositing move goods.
+Eating removes one unit from the larger food or fish
+store, with food winning ties. Daily salting consumes
+salt according to edible stocks; protection reduces
+food and fish spoilage, not wood rot. Source: §6.1;
+<code>gather</code>, <code>deposit</code>, <code>eatStep</code>, <code>saltStep</code>, <code>decayStep</code>.</p>
+<p>Proposal: conservation in §6.1 is a ledger of causes.
+<code>conserve</code> subtracts named flows from total stock change.
+A zero remainder is the desired accounting result;
+these runs do not log the balances needed to measure it.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed flow</th><th scope="col" class="wiki-align-left">Sign in the stock identity</th></tr></thead><tbody><tr><td class="wiki-align-left"><code>Regrow</code></td><td class="wiki-align-left">Adds replenished goods.</td></tr><tr><td class="wiki-align-left"><code>Gamma</code></td><td class="wiki-align-left">Adds gifts.</td></tr><tr><td class="wiki-align-left"><code>Terra</code></td><td class="wiki-align-left">Adds/removes deposits through world changes.</td></tr><tr><td class="wiki-align-left"><code>Eat</code></td><td class="wiki-align-left">Subtracts eaten food or fish.</td></tr><tr><td class="wiki-align-left"><code>Build</code></td><td class="wiki-align-left">Subtracts construction costs.</td></tr><tr><td class="wiki-align-left"><code>Decay</code></td><td class="wiki-align-left">Subtracts spoiled or rotten stores.</td></tr><tr><td class="wiki-align-left"><code>Salt</code></td><td class="wiki-align-left">Subtracts preservation salt.</td></tr><tr><td class="wiki-align-left"><code>Lost</code></td><td class="wiki-align-left">Subtracts disaster/death losses.</td></tr></tbody></table>
+<h3 id="trade-what-the-other-shore-needs">Trade: what the other shore needs</h3>
+<p>Proposal: §6–6.1 values goods relative to need and
+stock. <code>tradeStep</code> checks hub distance against both
+tribes&#39; ranges and establishes reciprocal contact.
+Exchange then needs distinct surplus resources,
+positive covered quantities, and both sides valuing
+the received kind more than the given kind.
+A contact link alone proves no exchange.</p>
+<p>Proposal: paired transfers increment the tie counter.
+Each daily pass first reduces an existing tie by its
+rounded-up half. <code>alignTrade</code> can draw beliefs together
+after qualifying transfers along trade links.
+Standing near a hub is insufficient. Source: §6.1/§7;
+code <code>tradeStep</code>, <code>alignTrade</code>.</p>
+<p>Proposal: scarcity can also lead toward raids.
+<code>raidStep</code> checks distance in belief space, range,
+food below half the attacker&#39;s faction member count,
+and a daily hazard reduced by unity. Transfer takes
+one fifth of the target&#39;s food and resets pair peace.
+This differs from §7&#39;s half-of-food-need wording.
+Neither summary log establishes a raid.</p>
+<h3 id="technology-ideas-with-a-past">Technology: ideas with a past</h3>
+<p>Proposal: §5–5.1 makes practice and born concepts
+materials for invention. <code>tech.mjs:generatedTree</code>
+pairs eleven practiced jobs with vocabulary concepts.
+Existing inventions supply dependencies; skill must
+reach candidate depth. Early eras retain a <code>TECHS</code>
+weighting, so the graph is not wholly free of priors.</p>
+<p>Proposal: <code>invent</code> allows at most one attempt per
+tribe per day, gated by lore, vocabulary, unity,
+randomness and capacity, with at most 32 inventions.
+Names are coined for records; none is quoted here
+because these logs do not expose them. Source: §5.1;
+code <code>inventionRate</code>, <code>generatedTree</code>, <code>invent</code>.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed structure gate (§5; <code>structureUnlocked</code>)</th><th scope="col" class="wiki-align-left">Requirement</th></tr></thead><tbody><tr><td class="wiki-align-left">Hut</td><td class="wiki-align-left">Build level 2.</td></tr><tr><td class="wiki-align-left">Garden</td><td class="wiki-align-left">Farm level 1 or gather level 2.</td></tr><tr><td class="wiki-align-left">Granary</td><td class="wiki-align-left">Gather level 2 and plenty concept.</td></tr><tr><td class="wiki-align-left">Well</td><td class="wiki-align-left">Gather level 1 and rain concept.</td></tr><tr><td class="wiki-align-left">Shrine</td><td class="wiki-align-left">Pray level 1 and sky-act concept.</td></tr><tr><td class="wiki-align-left">Library/workshop</td><td class="wiki-align-left">Think level 3 and unmet concept.</td></tr><tr><td class="wiki-align-left">Bridge/dock</td><td class="wiki-align-left">Build level 4 and horizon concept.</td></tr><tr><td class="wiki-align-left">Tower</td><td class="wiki-align-left">Build level 5; dark/sky-act in a known concept.</td></tr><tr><td class="wiki-align-left">Mirror</td><td class="wiki-align-left">Think level 6; horizon/sky-act in a known concept.</td></tr></tbody></table>
+<p>Proposal: eligibility does not establish completion.
+The garden rule is a code clarification beyond §5&#39;s
+list. Technology diffusion needs libraries at both
+ends of directional trade contact and a concept
+already known to the recipient. Source: §5–5.1;
+code <code>structureUnlocked</code>, <code>techStep</code>.</p>
+<h3 id="eras-an-index-rather-than-a-calendar">Eras: an index rather than a calendar</h3>
+<p>Proposal: era is bounded from 0 to 6, without named
+stone or bronze ages. <code>ctx.mjs:eraOf</code> combines skill
+levels and half the invention count, divides by six,
+rounds down, and retains the larger stored era.
+<code>index.mjs</code> reports the maximum tribal era for the
+world. Source: §5; a world summary therefore does
+not establish every tribe&#39;s attainment.</p>
+<h3 id="ships-the-proposed-horizon">Ships: the proposed horizon</h3>
+<p>Proposal: expanded seed P2/P5 imagines crews carrying
+language and goods across water. Civilization-space
+§5.1/§10 refines access toward sea technology and a
+dock. Its proposed manifest holds at most 24 bembe,
+16 words and four cargo cells of at most 200 each.
+There is no observed passenger list in this entry.</p>
+<p>Proposal: §10 asks for source departure and debit
+matched to target arrival, preserving goods across
+islands. <code>V1-NODES.md</code>&#39;s opening scope table leaves
+SHIP and HANDOFF outside V1. A remote projection
+is an island view, not a migration receipt.
+Voyage, arrival and cross-island merger remain proposed.</p>
+<h3 id="unity-five-kinds-of-closeness">Unity: five kinds of closeness</h3>
+<p>Proposal: §9.1 replaces §9&#39;s four-term formula.
+<code>unity.mjs:unityRaw</code> averages five milli-integer terms.
+Daily <code>unityStep</code> adds the rounded-down quarter of
+the gap between raw and stored unity. A single event
+does not immediately replace the stored value.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed component (§9.1)</th><th scope="col" class="wiki-align-left">Contribution</th></tr></thead><tbody><tr><td class="wiki-align-left">Concentration</td><td class="wiki-align-left">Squared population shares.</td></tr><tr><td class="wiki-align-left">Trade</td><td class="wiki-align-left">Pairs with a positive tie counter.</td></tr><tr><td class="wiki-align-left">Lexicon</td><td class="wiki-align-left">Shared concept leaf sets, not spellings.</td></tr><tr><td class="wiki-align-left">Belief closeness</td><td class="wiki-align-left">Low dispersion or intertribal distance.</td></tr><tr><td class="wiki-align-left">Peace</td><td class="wiki-align-left">Time since raid/smite, capped at five days.</td></tr></tbody></table>
+<p>Proposal: one tribe receives full trade and lexicon
+terms by convention; dispersion and hurt still matter.
+<code>unityRewards</code> describes higher joy targets, lore and
+birth multipliers, easier quorum and lower raid hazard.
+Source: §9.1; <code>unityRaw</code>, <code>unityRewards</code>, <code>unityLife</code>.
+An observed U alone cannot identify its changing terms.</p>
+<p>Proposal: ONE asks for unity at least 950 milli-units
+for ten days, with connected-island unification in
+§9&#39;s larger design. Expanded seed P20 requests
+reversibility and named obstacles. The inspected
+<code>unity.mjs</code> computes unity and rewards, but does not
+implement the specified <code>one_days</code> counter. High U
+is not an observed ONE declaration. Source: §9–9.1.</p>
+<h2 id="evidence">Evidence</h2>
+<h3 id="two-shores-exact-records">Two shores, exact records</h3>
+<p>Reproduction commands, with no acts file or peers:</p>
+<p><code>node demos/bembe/headless/run.mjs --seed peoples-shore --ticks 1200 --tick-ms 0 --log .zig-cache/wiki/peoples-peoples-shore.jsonl</code></p>
+<p><code>node demos/bembe/headless/run.mjs --seed peoples-council --ticks 3000 --tick-ms 0 --log .zig-cache/wiki/peoples-peoples-council.jsonl</code></p>
+<p>The simple single-world runner starts with branch 1
+and adopts the opened branch; no node identity was
+configured. It calls <code>minds.think(view, pending, 24)</code>.
+The initial covenant grants powers; no acts were supplied.</p>
+<p>Revision: <code>54f1d6d1a704228a1e55552e70c48a358e281582</code>,
+with pre-existing working-tree changes including the
+runner. The existing WASM engine was used without rebuild.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Artifact</th><th scope="col" class="wiki-align-left">SHA-256</th></tr></thead><tbody><tr><td class="wiki-align-left"><code>demos/bembe/web/bembe.wasm</code></td><td class="wiki-align-left"><code>e3107b99bfa950e24f0c23ac936462612c2ba92a428e66c1c347ec8d0a6995d4</code></td></tr><tr><td class="wiki-align-left"><code>demos/bembe/headless/run.mjs</code></td><td class="wiki-align-left"><code>499f484e849fd8607e8616a6c29e9c2a198e0902ad7b41c8ec342c313fee05c8</code></td></tr></tbody></table>
+<p>These are exact log lines, not creature speech or
+chronicle prose. Locators count physical lines from one.</p>
+<blockquote><p>{&quot;U&quot;:0,&quot;tick&quot;:1,&quot;head&quot;:12,&quot;alive&quot;:6,&quot;words&quot;:0,&quot;petitions&quot;:0,&quot;era&quot;:0}</p></blockquote>
+<p>[run: seed=&quot;peoples-shore&quot;; tick=1; log=&quot;.zig-cache/wiki/peoples-peoples-shore.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<blockquote><p>{&quot;U&quot;:0.782,&quot;tick&quot;:1200,&quot;head&quot;:1215,&quot;alive&quot;:37,&quot;words&quot;:19,&quot;petitions&quot;:0,&quot;era&quot;:2}</p></blockquote>
+<p>[run: seed=&quot;peoples-shore&quot;; tick=1200; log=&quot;.zig-cache/wiki/peoples-peoples-shore.jsonl&quot;; locator=&quot;line 1200&quot;]</p>
+<blockquote><p>{&quot;U&quot;:0.717,&quot;tick&quot;:1000,&quot;head&quot;:1013,&quot;alive&quot;:23,&quot;words&quot;:18,&quot;petitions&quot;:1,&quot;era&quot;:3}</p></blockquote>
+<p>[run: seed=&quot;peoples-council&quot;; tick=1000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 1000&quot;]</p>
+<blockquote><p>{&quot;U&quot;:0.928,&quot;tick&quot;:2000,&quot;head&quot;:2017,&quot;alive&quot;:83,&quot;words&quot;:20,&quot;petitions&quot;:1,&quot;era&quot;:5}</p></blockquote>
+<p>[run: seed=&quot;peoples-council&quot;; tick=2000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 2000&quot;]</p>
+<blockquote><p>{&quot;U&quot;:0.979,&quot;tick&quot;:3000,&quot;head&quot;:3021,&quot;alive&quot;:162,&quot;words&quot;:20,&quot;petitions&quot;:3,&quot;era&quot;:6}</p></blockquote>
+<p>[run: seed=&quot;peoples-council&quot;; tick=3000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 3000&quot;]</p>
+<p>At tick 3000 the council seed&#39;s U was above 0.950;
+the line contains no ONE declaration or duration counter.
+[run: seed=&quot;peoples-council&quot;; tick=3000; log=&quot;.zig-cache/wiki/peoples-peoples-council.jsonl&quot;; locator=&quot;line 3000&quot;]</p>
+<p>The records expose counts and indices, not tribe counts,
+axes, votes, exchange quantities, balances, invention
+names or manifests. <code>peoples-council</code> is a seed label,
+not evidence of a council. Cache logs are retained for
+local review and are not public download links.</p>
+<h2 id="proposals-and-gaps">Proposals and gaps</h2>
+<h3 id="chronicle-and-public-evidence">Chronicle and public evidence</h3>
+<p>The <code>reed</code> garden excerpt supplies a verified chronicle quotation.
+The two summary runs do not serialize chronicles or resource flows.</p>
+<p>Proposal: retrieve resource-flow evidence under §6.1 and preserve
+the complete evidence for public review.
+Source: expanded seed P7/P34, Civilization-space §6.1.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Chronicle and public evidence"><button type="button" class="wiki-copy" aria-label="Copy prompt for Chronicle and public evidence" aria-controls="peoples-prompt-1">Copy prompt</button><details><summary>Preview prompt for Chronicle and public evidence</summary><pre id="peoples-prompt-1" data-prompt-text tabindex="0">Write verified chronicle evidence and a public evidence handoff for the BEMBE peoples wiki, without treating summary counts as councils, exchanges or ONE. Read docs/bembe/WIKI/README.md, docs/bembe/WIKI/CONTRIBUTING.md and docs/bembe/WIKI/peoples.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md P7/P34, docs/bembe/CIVILIZATION-SPACE.md §6.1/§7/§9.1, docs/bembe/V1-NODES.md and demos/bembe/SPEC.md. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (50), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Record commands, revision, interventions and branch/node identity; obtain authorized retrievable chronicle and flow evidence and propose public packaging without serving cache paths implicitly. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-chronicle-evidence.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="continue-the-atlas">Continue the atlas</h3>
+<p>Proposal: continue with retrievable histories and identified actors.
+Contribution prompts use the ordinary 400–700-word contract.
+Source: expanded seed P34.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Continue the atlas"><button type="button" class="wiki-copy" aria-label="Copy prompt for Continue the atlas" aria-controls="peoples-prompt-2">Copy prompt</button><details><summary>Preview prompt for Continue the atlas</summary><pre id="peoples-prompt-2" data-prompt-text tabindex="0">Write the peoples section overview for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (3), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-overview.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="tribes-and-factions">Tribes and factions</h3>
+<p>Proposal: Explain founding, splits, belief clusters, names and leaders without inventing a successful split. Source: docs/bembe/CIVILIZATION-SPACE.md §7; docs/bembe/SPEC/00-SEED-EXPANDED.md P5. Planned sub-page: <code>peoples/tribes-and-factions.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Tribes and factions"><button type="button" class="wiki-copy" aria-label="Copy prompt for Tribes and factions" aria-controls="peoples-prompt-3">Copy prompt</button><details><summary>Preview prompt for Tribes and factions</summary><pre id="peoples-prompt-3" data-prompt-text tabindex="0">Explain founding, splits, belief clusters, names and leaders without inventing a successful split. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (10), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-tribes-and-factions.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="economies-and-technologies">Economies and technologies</h3>
+<p>Proposal: Trace conserved resources, trade, practice, inventions and generated technology names. Source: docs/bembe/CIVILIZATION-SPACE.md §5–6; docs/bembe/SPEC/00-SEED-EXPANDED.md P8, P19. Planned sub-page: <code>peoples/economies-and-technologies.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Economies and technologies"><button type="button" class="wiki-copy" aria-label="Copy prompt for Economies and technologies" aria-controls="peoples-prompt-4">Copy prompt</button><details><summary>Preview prompt for Economies and technologies</summary><pre id="peoples-prompt-4" data-prompt-text tabindex="0">Trace conserved resources, trade, practice, inventions and generated technology names. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (20), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-economies-and-technologies.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="ships-and-migration">Ships and migration</h3>
+<p>Proposal: Explain crews, voyages and migration receipts; distinguish desired SHIP behaviour from V1 projections. Source: docs/bembe/SPEC/00-SEED-EXPANDED.md P2, P5; docs/bembe/V1-NODES.md opening scope table. Planned sub-page: <code>peoples/ships-and-migration.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Ships and migration"><button type="button" class="wiki-copy" aria-label="Copy prompt for Ships and migration" aria-controls="peoples-prompt-5">Copy prompt</button><details><summary>Preview prompt for Ships and migration</summary><pre id="peoples-prompt-5" data-prompt-text tabindex="0">Explain crews, voyages and migration receipts; distinguish desired SHIP behaviour from V1 projections. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (30), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-ships-and-migration.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="war-treaties-and-unity">War, treaties and unity</h3>
+<p>Proposal: Cover scarcity, raids, treaties, inequality, shared language and the reversible ONE state. Source: docs/bembe/CIVILIZATION-SPACE.md §7, §9; docs/bembe/SPEC/00-SEED-EXPANDED.md P20. Planned sub-page: <code>peoples/war-treaties-and-unity.md</code>.</p>
+<p>Proposal: a treaty needs an actual shared mandate or
+other agreement record; a peace counter is not treaty
+text. The code guide uses §9.1&#39;s five components,
+not P20&#39;s wider resource-inequality ambition. Neither
+run supplies evidence of a treaty or an endgame event.
+Source: expanded seed P5/P20, Civilization-space §7/§9.1.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="War, treaties and unity"><button type="button" class="wiki-copy" aria-label="Copy prompt for War, treaties and unity" aria-controls="peoples-prompt-6">Copy prompt</button><details><summary>Preview prompt for War, treaties and unity</summary><pre id="peoples-prompt-6" data-prompt-text tabindex="0">Cover scarcity, raids, treaties, inequality, shared language and the reversible ONE state. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;peoples&quot;), order (40), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/peoples-war-treaties-and-unity.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div></article><nav class="wiki-toc" aria-label="On this page"><a href="#lore">Lore</a><a href="#mechanism">Mechanism</a><a href="#evidence">Evidence</a><a href="#proposals-and-gaps">Proposals and gaps</a></nav></main>
+<footer class="wiki-footer"><h2>Sources and runs</h2><p>Repository source paths:</p><ul><li><code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code></li><li><code>docs/bembe/CIVILIZATION-SPACE.md</code></li><li><code>docs/bembe/V1-NODES.md</code></li><li><code>demos/bembe/SPEC.md</code></li></ul><ul><li>Seed <code>peoples-shore</code> · last recorded tick 1200 · log <code>.zig-cache/wiki/peoples-peoples-shore.jsonl</code></li><li>Seed <code>peoples-council</code> · last recorded tick 3000 · log <code>.zig-cache/wiki/peoples-peoples-council.jsonl</code></li><li>Seed <code>reed</code> · last recorded tick 3000 · log <code>.zig-cache/wiki/chronicle-reed.jsonl</code></li></ul><p>Local log paths are evidence references; their contents are not published by this renderer.</p><nav aria-label="Adjacent pages"><a href="/bembe/wiki/bembe/">The bembe</a> · <a href="/bembe/wiki/god/">God</a></nav></footer></body></html>

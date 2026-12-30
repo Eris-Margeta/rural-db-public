@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numeric values and RAM · RURAL</title>
+<meta name="description" content="Exact integer key-values, expiry, ownership and the ephemeral RAM boundary.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-10-03">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/docs/numeric-and-ram/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Numeric values and RAM · RURAL">
+<meta property="og:description" content="Exact integer key-values, expiry, ownership and the ephemeral RAM boundary.">
+<meta property="og:url" content="https://www.rural.internet.technology/docs/numeric-and-ram/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.gif?v=64c908023ed3d9a6">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.png?v=670ae66a779be094">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/docs-twitter.png?v=0537886ac5e296f4">
+<meta name="twitter:image:alt" content="RURAL · Documentation">
+<meta name="twitter:title" content="Numeric values and RAM · RURAL">
+<meta name="twitter:description" content="Exact integer key-values, expiry, ownership and the ephemeral RAM boundary.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/docs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/docs/numeric-and-ram/#webpage","url":"https://www.rural.internet.technology/docs/numeric-and-ram/","name":"Numeric values and RAM \u00b7 RURAL","description":"Exact integer key-values, expiry, ownership and the ephemeral RAM boundary.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/docs/numeric-and-ram/#breadcrumb"},"dateModified":"2026-10-03"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/docs/numeric-and-ram/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://www.rural.internet.technology/docs/"},{"@type":"ListItem","position":3,"name":"Numeric values and RAM","item":"https://www.rural.internet.technology/docs/numeric-and-ram/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+<!-- Generated from docs/prototype/features/numeric-kv.md; sha256=da598beb763b3e3df4957eb059f52e461d4a214eec0a5ab9e628fde24e5dfee1. Do not edit. -->
+<div class="wrap docs"><nav class="docs-side" aria-label="Documentation"><ul><li><a href="/docs/">All documentation</a></li></ul><h4>Start here</h4><ul><li><a href="/docs/current-build/">Current build and release status</a></li><li><a href="/docs/introduction/">Introduction</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/docs/development-setup/">Development setup</a></li><li><a href="/docs/project-status/">Project status and limits</a></li><li><a href="/docs/roadmap/">Roadmap</a></li></ul><h4>Data and workspaces</h4><ul><li><a href="/docs/documents-and-crud/">Documents, models and CRUD</a></li><li><a href="/docs/queries-and-graphs/">SQL, typed queries and graph views</a></li><li><a href="/docs/numeric-and-ram/" aria-current="page">Numeric values and RAM</a></li><li><a href="/docs/embedding-and-workflows/">Embedding and application workflows</a></li><li><a href="/docs/worlds-and-branches/">Snapshots and branches</a></li><li><a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><a href="/docs/oracle-and-mcp/">Oracle and MCP</a></li></ul><h4>Operations</h4><ul><li><a href="/docs/durability-and-recovery/">Durability and recovery</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/backup-and-portability/">Backup and portability</a></li></ul><h4>Internals</h4><ul><li><a href="/docs/architecture/">Architecture overview</a></li><li><a href="/docs/persistent-map/">Persistent map</a></li><li><a href="/docs/state-engine/">Prepared state engine</a></li><li><a href="/docs/journal-and-framing/">Journal and framing</a></li></ul><h4>Reference</h4><ul><li><a href="/docs/local-development-protocol/">Local development protocol</a></li><li><a href="/docs/dependency-contract/">Dependency contract</a></li><li><a href="/docs/kernel-api-2-1/">Root 2.1 kernel API</a></li><li><a href="/docs/changelog/">Changelog</a></li></ul><h4>Research and evidence</h4><ul><li><a href="/docs/holy-trinity/">Holy Trinity testing</a></li><li><a href="/docs/mathematical-foundations/">Mathematical foundations</a></li><li><a href="/docs/prototype-import-evidence/">Real-project import exercise</a></li></ul><h4>Whitepaper</h4><ul><li><a href="/docs/whitepaper-storage/">Storage, execution and distribution for a visible world</a></li><li><a href="/docs/whitepaper-privacy/">Privacy, identity and the loom</a></li><li><a href="/docs/whitepaper/">The visible world: crystals, computation and earned value</a></li><li><a href="/docs/whitepaper-continuity/">RURAL that keeps running</a></li><li><a href="/docs/whitepaper-wallets/">Agent wallets and accountable settlement</a></li></ul></nav><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Data and workspaces</span></nav><div class="doc-status"><span class="badge badge-dev">In development</span></div><h1>Numeric values and RAM</h1><p class="lede">Exact integer key-values, expiry, ownership and the ephemeral RAM boundary.</p>
+<p><code>rural.numeric_kv</code> reads and lowers signed <code>i64</code> and unsigned <code>u64</code> values over the existing Engine. It adds no engine, authentication, journal, query language or performance guarantee. Counts above 2^53 and both integer extrema remain exact; do not convert them through floating point or JSON numbers in consumers.</p>
+<p><code>encode(Value)</code> returns ten bytes: version 1, signed tag 1 or unsigned tag 2, then eight little-endian payload bytes. Signed payloads preserve their two&#x27;s-complement bits. <code>decode(bytes)</code> rejects wrong lengths, unknown versions and tags. Signed and unsigned values are distinct even when their magnitudes match.</p>
+<p><code>get(&amp;snapshot, literal_key)</code> returns an optional Value. <code>lower(allocator, &amp;snapshot, expected_head, operations, state_limits)</code> returns an owned Plan with an Engine command and its hash. Keys are literal byte strings, including slashes and zero bytes; they are not paths or schema field names. The namespace <code>__rural/numeric-kv/1/</code> is separate from document, catalog and index records. Branch 1 and ordinary branches &gt;=3 are admitted; branches 0 and 2 refuse. Raw Engine writers can overwrite this namespace. Malformed raw values refuse typed reads and decisions; this facade provides no raw-writer protection or authorization.</p>
+<p>Each batch has at most 32 distinct keys, each 1–256 bytes. Duplicate keys refuse instead of introducing ordered overlays. Create requires absence. Replace and delete require an exact typed expected value. Add additionally requires a delta of the same kind and checked arithmetic; overflow refuses the entire plan. Unsigned decrement is not an add operation; use an explicit compare-and-replace or a signed quantity. Replacement can explicitly change kinds. Every decision reads the same immutable root, and expected head must match it.</p>
+<p>The emitted mutation keys and values total at most 16 KiB. Supplied Engine mutation, key, value and request limits further restrict admission. This payload bound excludes arena metadata and allocator overhead. The existing publisher independently checks full encoded request, records, receipts, branch limits, current context and applicable authorization; passing lowering does not grant publication rights.</p>
+<p>The Plan owns all command bytes, so source keys and the snapshot may be released after lowering. Treat Plan as move-only and immutable. Its backing allocator must outlive Plan.deinit. Snapshot ownership follows the existing Engine contract. A serialized owner publishes <code>session.transact(original_id, plan.command, null)</code> for owner-local RAM, or submits the command/hash through the existing trusted Database request interface for durable storage. Durable consumers must retain their existing admission and authorization checks.</p>
+<p>Retry the identical retained command with the original request ID. Never re-lower an add after commit: doing so changes the root or command and cannot express the original retry. The Engine receipt catalog alone decides replay/conflict. <code>Plan.hash</code> identifies the Engine command payload, not logical operation intent or authority: add zero and replace with the existing value can emit identical commands and hashes.</p>
+<p>Errors include ForbiddenBranch, HeadConflict, MutationLimit, KeyTooLarge, ValueTooLarge, RequestTooLarge, DuplicateKey, RecordExists, NotFound, CompareConflict, KindMismatch, Overflow, InvalidNumericValue, UnsupportedVersion and allocation failure. Lowering failures publish nothing. Publisher failures and receipt lifetimes remain the existing Engine contracts.</p>
+<p>The consumer fixture covers independent byte vectors, immutable plan lifetimes, exact add replay, typed CAS and arithmetic refusal, raw corruption, exact 32-key/256-byte boundaries, allocation rollback, durable reopen and receipt parity, and fork/image preservation of full unsigned values and signed extrema. Qualification is local prototype evidence; no economic, cryptographic or deployment acceptance is implied.</p>
+<p>A minimal owner-local consumer:</p>
+<pre><code class="language-zig">var root = try session.snapshot(1);
+defer root.deinit();
+var plan = try rural.numeric_kv.lower(allocator, &amp;root, root.head, &amp;.{
+    .{ .create = .{ .key = &quot;contribution_count&quot;, .value = .{ .unsigned = 0 } } },
+}, .{});
+defer plan.deinit();
+const result = try session.transact(original_request_id, plan.command, null);
+// Retain the same plan and ID if delivery requires a retry.
+</code></pre>
+<p>This records a synthetic exact count; it grants no contribution approval or reward.</p>
+<h2 id="expiring-owner-local-ram-quantities">Expiring owner-local RAM quantities<a class="anchor" href="#expiring-owner-local-ram-quantities" aria-label="Link to Expiring owner-local RAM quantities">#</a></h2>
+<p>The same numeric owner also provides <code>ClockStamp</code>, <code>ExpiringRecord</code>, <code>getExpiring</code> and <code>lowerExpiring</code>. This subset is for a serialized owner-local RAM Session. It does not admit a native durable TTL profile, public service, WASM ABI, background clock or automatic sweep.</p>
+<p>The caller owns and serializes accepted clock state. <code>admitClock(prior, next)</code> is pure: nonzero 16-byte domain, unchanged domain and nondecreasing logical milliseconds are required. Reads and lowering do not advance that state implicitly. A read combines one retained snapshot with one admitted stamp, returning missing, expired or live. Expiration is inclusive: live means <code>now_ms &lt; expires_at_ms</code>. Expired does not mean absent, zero or reclaimed memory.</p>
+<p>The separate namespace <code>__rural/numeric-kv-expiring/1/</code> stores exactly 35 bytes: version 1, clock domain, little-endian absolute deadline and the unchanged ten-byte numeric codec. Wrong lengths, versions, domains or numeric tags refuse without fallback. Ordinary numeric APIs address their original namespace. A foreign/imported clock domain refuses typed expiry access; no automatic rebasing or import qualification is provided.</p>
+<p><code>lowerExpiring(allocator, snapshot, expected_head, prior_clock, next_clock, operations, limits)</code> returns the existing owned Plan. Create requires physical absence and a future deadline; an expired record must first be explicitly collected. Add requires a live full expected record and preserves its deadline. Replace requires a live full expected record and an explicit future replacement deadline. Delete accepts an exact live or expired record. Collect accepts only an exact expired record. Domain, deadline, numeric kind and value all participate in CAS; expected head fences publication against replacements.</p>
+<p>At most 32 operations and 16 explicit collection candidates are admitted; existing key, value, payload and Engine limits still apply. There is no unbounded scan. Collection consumes an ordinary receipt slot and refuses at capacity. Retain the original immutable Plan and ID for retries, including after time advances; do not lower again to refresh TTL. Old roots remain readable at explicit times after collection or Session close, so expiration promises no immediate memory refund or secure deletion.</p>
+<p>Five local tests qualified actual RAM create/add/renew/collect, expiry cutoffs, unchanged-deadline replay, stale-head/full-record refusal, retained-root lifetime, independent codec bytes, hostile envelopes, collection-cap refusal, deterministic allocation failure and full receipt-capacity conservation. A successful 16-key create/expired-collect batch and exact receipt replay also qualified. Exhaustive allocation-failure coverage is limited to one-collect lowering over a borrowed root; it does not qualify every operation or Engine allocation path. Fresh composition of the nine ordinary numeric tests also passed, preserving their native reopen, codec, CAS, allocation and RAM/image oracles. These are separate checks from the five RAM expiry tests. These results do not establish native durability, image migration, hardware performance or Redis/Valkey compatibility.</p><nav class="doc-pager" aria-label="Previous and next"><a class="prev" href="/docs/queries-and-graphs/"><span>Previous</span>SQL, typed queries and graph views</a><a class="next" href="/docs/embedding-and-workflows/"><span>Next</span>Embedding and application workflows</a></nav></article><aside class="toc" aria-label="On this page"><h4>On this page</h4><ul><li><a href="#expiring-owner-local-ram-quantities">Expiring owner-local RAM quantities</a></li></ul></aside></div>
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-10-03">2026-10-03</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/docs.js" defer></script>
+</body>
+</html>

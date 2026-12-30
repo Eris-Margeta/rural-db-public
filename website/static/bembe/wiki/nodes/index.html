@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nodes · BEMBE wiki</title><meta name="description" content="A guide to the proposed network of islands, its keepers and care, anchored by a short local observation and explicit boundaries between V1 projections, the tiny laptop, and future shared memory."><link rel="stylesheet" href="/bembe/wiki/assets/wiki.css"><script defer src="/bembe/wiki/assets/wiki.js"></script></head>
+<body class="wiki-page"><a class="wiki-skip" href="#content">Skip to content</a><header class="wiki-header"><a class="wiki-brand" href="/bembe/wiki/">BEMBE</a><nav aria-label="Wiki sections"><a href="/bembe/wiki/">Home</a>
+<a href="/bembe/wiki/world/">The world</a>
+<a href="/bembe/wiki/bembe/">The bembe</a>
+<a href="/bembe/wiki/peoples/">Peoples</a>
+<a href="/bembe/wiki/god/">God</a>
+<a href="/bembe/wiki/realities/">Realities</a>
+<a href="/bembe/wiki/nodes/" aria-current="page">Nodes</a>
+<a href="/bembe/wiki/chronicle/">The chronicle</a>
+<a href="/bembe/wiki/laws/">The laws</a>
+<a href="/bembe/wiki/makers/">The makers</a></nav></header>
+<main id="content" class="wiki-layout"><article class="wiki-content"><span class="wiki-status">Status: mixed</span><h1 id="nodes">Nodes</h1>
+<h2 id="lore">Lore</h2>
+<blockquote><p>An egg stirred in the grass. Then another.</p></blockquote>
+<p>[run: seed=&quot;reed&quot;; tick=0; log=&quot;.zig-cache/wiki/chronicle-reed.jsonl&quot;; locator=&quot;line 2; chronicle/0.text&quot;]</p>
+<p>This genesis record comes from the local <code>reed</code> run on branch 1. It gives the
+proposed network a concrete life to preserve; it supplies no remote-node or
+migration evidence. <a href="/bembe/wiki/chronicle/#reproducing-these-windows">Recording method and revision</a>.</p>
+<p>Proposal: imagine a horizon with more than one morning behind it.
+The near shore is only the place from which Eris looks.
+Other islands have their own clocks and unfinished histories.
+P2 of <code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> asks for this
+network of separately running worlds. The horizon here is
+an illustration of that intention, not an observed crossing.</p>
+<p>In seed <code>nodes-015</code>, the first sample recorded six living bembe
+and no words. That is one local world&#39;s first recorded tick.
+[run: seed=&quot;nodes-015&quot;; tick=1; log=&quot;.zig-cache/wiki/nodes-nodes-015.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p>Proposal: a node is the keeper behind an island: a process
+responsible for its clock and saved state. An island is the
+world it keeps; a projection is the view another keeper receives.
+A bemba belongs in the world, not in a hardware diagram.
+This distinction comes from <code>docs/bembe/NODES.md</code> §1,
+narrowed for V1 by <code>docs/bembe/V1-NODES.md</code> §1.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Lore"><button type="button" class="wiki-copy" aria-label="Copy prompt for Lore" aria-controls="nodes-prompt-1">Copy prompt</button><details><summary>Preview prompt for Lore</summary><pre id="nodes-prompt-1" data-prompt-text tabindex="0">Write the nodes section overview for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;nodes&quot;), order (6), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/nodes-overview.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="islands-on-the-horizon">Islands on the horizon</h3>
+<p>Proposal: P2 asks connected nodes to reveal their islands.
+V1 makes the meeting modest: a greeting names the keeper
+and its worlds; a projection supplies one island&#39;s view.
+A distant shore should carry an age as well as a name.
+A last sighting is not proof of its present condition
+(<code>docs/bembe/V1-NODES.md</code> §1.2–1.5).</p>
+<p>Proposal: seeing is different from sailing.
+<code>docs/bembe/NODES.md</code> §5 designs transfers of bembe, words,
+beliefs, and cargo. V1&#39;s opening comparison excludes ship frames.
+A projected bemba has not thereby migrated into Eris&#39;s island.
+The planned sub-page is <code>nodes/islands-on-the-horizon.md</code>;
+its path is a contribution target, not a live destination.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Islands on the horizon"><button type="button" class="wiki-copy" aria-label="Copy prompt for Islands on the horizon" aria-controls="nodes-prompt-2">Copy prompt</button><details><summary>Preview prompt for Islands on the horizon</summary><pre id="nodes-prompt-2" data-prompt-text tabindex="0">Explain ownership, HELLO, PROJ, peer loss and remote god acts; distinguish projections from migration. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;nodes&quot;), order (10), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/nodes-islands-on-the-horizon.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="what-lives-on-when-eris-is-off">What lives on when Eris is off</h3>
+<p>Proposal: P30 imagines the desktop as a window onto independent
+node processes. Closing that window should leave remote islands
+advancing on their owners&#39; clocks. Turning the laptop off stops
+its local computation. Continuity depends on other machines
+remaining powered, their services running, and their stores
+recoverable (<code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> P30;
+<code>docs/bembe/NODES.md</code> §7).</p>
+<p>Proposal: “lives on” describes separate keepers, not immortality.
+A disconnected projection cannot certify the unseen island&#39;s
+next dawn. A checkpoint preserves a past state without producing
+another tick. P32 requests replicas and recovery elsewhere;
+this page&#39;s local observation demonstrates neither
+(<code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> P29–32).</p>
+<h2 id="mechanism">Mechanism</h2>
+<h3 id="server-small-and-micro">Server, small and micro</h3>
+<p>Proposal: P3 distributes work among one server, several small
+nodes, and several micro nodes. These V1 defaults come from
+<code>docs/bembe/V1-NODES.md</code> §2. They are design budgets,
+not measurements or claims of deployment.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed V1 kind</th><th scope="col" class="wiki-align-right">Islands</th><th scope="col" class="wiki-align-right">Tick</th><th scope="col" class="wiki-align-right">Peer poll</th><th scope="col" class="wiki-align-right">RAM cap</th><th scope="col" class="wiki-align-right">Disk cap</th></tr></thead><tbody><tr><td class="wiki-align-left">Server</td><td class="wiki-align-right">8</td><td class="wiki-align-right">500 ms</td><td class="wiki-align-right">5000 ms</td><td class="wiki-align-right">12288 MiB</td><td class="wiki-align-right">49152 MiB</td></tr><tr><td class="wiki-align-left">Small</td><td class="wiki-align-right">3</td><td class="wiki-align-right">600 ms</td><td class="wiki-align-right">5000 ms</td><td class="wiki-align-right">3072 MiB</td><td class="wiki-align-right">12288 MiB</td></tr><tr><td class="wiki-align-left">Micro</td><td class="wiki-align-right">1</td><td class="wiki-align-right">2000 ms</td><td class="wiki-align-right">15000 ms</td><td class="wiki-align-right">768 MiB</td><td class="wiki-align-right">6144 MiB</td></tr></tbody></table>
+<p>Proposal: default island counts differ from the maximums of
+32, 4, and 1. A micro node keeps one island at a slower default
+clock; its name does not rank the worth of its inhabitants.
+Self-guards and service limits are separate layers of care
+(<code>docs/bembe/V1-NODES.md</code> §2–3; code context:
+<code>demos/bembe/headless/node.mjs</code> and <code>headless/run.mjs</code>).</p>
+<p>Proposal: V1&#39;s server collects logs and offers releases.
+P32 additionally assigns it long memory in shared storage.
+Collecting accounts of events is different from replicating
+the island records that produced them (<code>docs/bembe/V1-NODES.md</code>
+§1.3, §1.5, §6; expanded seed P32).
+Planned sub-page: <code>nodes/server-small-and-micro.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Server, small and micro"><button type="button" class="wiki-copy" aria-label="Copy prompt for Server, small and micro" aria-controls="nodes-prompt-3">Copy prompt</button><details><summary>Preview prompt for Server, small and micro</summary><pre id="nodes-prompt-3" data-prompt-text tabindex="0">Compare node kinds, long memory, storage, capacity and clocks without claiming deployment or uptime. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;nodes&quot;), order (20), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/nodes-server-small-and-micro.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="hello-and-projections">HELLO and projections</h3>
+<p>Proposal: V1 HELLO is <code>GET /hello</code>. Its response introduces
+identity, kind, version, time, islands, peers, and doctor status.
+Island summaries include head, tick, population, era, tribe count,
+and word count (<code>docs/bembe/V1-NODES.md</code> §1.2).</p>
+<p>Proposal: <code>GET /proj/&lt;node&gt;/&lt;n&gt;</code> supplies an owned island&#39;s
+view, hash, head, tick, fixed epoch 1, empty changes list,
+and latest twenty chronicle entries. The head names a committed
+version; the tick names simulation time. They are different
+coordinates (<code>docs/bembe/V1-NODES.md</code> §1.2; code context:
+<code>demos/bembe/headless/http.mjs</code>, snapshot publication).</p>
+<p>Proposal: V1 projections are bounded full views, not P31&#39;s
+future compact summaries. A view over 1 MiB is refused.
+Polling requests a projection when the remote head advances;
+an equal head with a different hash is an integrity fault
+(<code>docs/bembe/V1-NODES.md</code> §1.2, §1.5).</p>
+<p>Proposal: V1 uses plain LAN HTTP with source-address restrictions
+on writes. The older <code>NODES.md</code> §4 proposes mutually pinned
+TLS Sessions. V1&#39;s opening comparison defers TLS and keys;
+its pins are allowed IPv4 addresses. These designs must not
+be combined into an unsupported security promise
+(<code>docs/bembe/V1-NODES.md</code> §1.4; code context:
+<code>headless/http.mjs</code>, transport summary).</p>
+<p>Proposal: a remote God act is a request to the owner, not
+a local edit to a projection. V1 specifies expiry, origin,
+request identifiers, and applied or refused receipts.
+A queued response is not yet an applied act; retries reuse
+the identifier for replay (<code>docs/bembe/V1-NODES.md</code> §1.4–1.5).
+No remote act was attempted in this page&#39;s run.</p>
+<h3 id="the-laptop-s-tiny-island">The laptop’s tiny island</h3>
+<p>Proposal: P31 asks for 128 MB RAM, one CPU core, and 1 GB disk:
+at most one tiny island plus summaries of watched worlds.
+Larger islands should use network compute. This research target
+is distinct from V1&#39;s 768 MiB VM micro budget
+(<code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> P31).</p>
+<p>Proposal: the tiny home should let the laptop participate
+without carrying the archipelago. The older desktop sanctum
+in <code>NODES.md</code> §7 supplies that image, but its larger budget
+does not establish P31 compliance. P30 now requests a native
+GPUI window; the older Tauri-shell design is not that application
+(<code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> P30–31).</p>
+<p>Proposal: compact projections, smaller worlds, measurements,
+and archival remain P31 research requirements. P32 adds island
+migration, sharded storage, default replication factor two,
+and replica recovery. A projection file alone demonstrates
+none of these (<code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code> P31–32).
+Planned sub-page: <code>nodes/the-laptops-tiny-island.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="The laptop’s tiny island"><button type="button" class="wiki-copy" aria-label="Copy prompt for The laptop’s tiny island" aria-controls="nodes-prompt-4">Copy prompt</button><details><summary>Preview prompt for The laptop’s tiny island</summary><pre id="nodes-prompt-4" data-prompt-text tabindex="0">Explain the proposed 128 MB, one-core, 1 GB budget and remote compute, distinct from V1 VM micro caps. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;nodes&quot;), order (30), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/nodes-the-laptops-tiny-island.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="care-and-recovery">Care and recovery</h3>
+<p>Proposal: P29 gives every keeper a doctor. V1 §5 names
+the checks and four report states: healthy, repaired, degraded,
+and failing. Healthy describes one report&#39;s checks, not every
+possible future failure (<code>docs/bembe/V1-NODES.md</code> §5).</p>
+<p>Proposal: this care map condenses V1 §5. No check or repair
+below was exercised by the sampler. Code context:
+<code>demos/bembe/headless/doctor.mjs</code> and <code>headless/run.mjs</code>.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed check</th><th scope="col" class="wiki-align-left">Measurement</th><th scope="col" class="wiki-align-left">Specified remedy or limit</th></tr></thead><tbody><tr><td class="wiki-align-left">Chain</td><td class="wiki-align-left">Image name, parse, restored head and hash</td><td class="wiki-align-left">Quarantine bad image; choose older valid image; fail if none</td></tr><tr><td class="wiki-align-left">Disk</td><td class="wiki-align-left">Store, logs, filesystem space</td><td class="wiki-align-left">Archive at 90%; stop ticks at hard 97%</td></tr><tr><td class="wiki-align-left">RAM</td><td class="wiki-align-left">Resident memory against cap</td><td class="wiki-align-left">Report excess; no memory repair</td></tr><tr><td class="wiki-align-left">Peers</td><td class="wiki-align-left">Recent contacts</td><td class="wiki-align-left">Reset backoff and re-poll</td></tr><tr><td class="wiki-align-left">Clock</td><td class="wiki-align-left">Peer wall-clock skew</td><td class="wiki-align-left">Report beyond five seconds</td></tr><tr><td class="wiki-align-left">Logs</td><td class="wiki-align-left">Writable directory and retention</td><td class="wiki-align-left">Recreate, reopen, prune past retention</td></tr><tr><td class="wiki-align-left">Version</td><td class="wiki-align-left">Own version against peers</td><td class="wiki-align-left">Warning, not fatal mismatch</td></tr><tr><td class="wiki-align-left">Ticks</td><td class="wiki-align-left">Last commit and recent refusals</td><td class="wiki-align-left">Restore and restart; repeated restarts can fail</td></tr><tr><td class="wiki-align-left">Boot</td><td class="wiki-align-left">Version confirmation</td><td class="wiki-align-left">Attempt rollback on next start</td></tr></tbody></table>
+<p>Proposal: checkpoints preserve past worlds, not second live
+keepers. V1&#39;s runner normally retains eight images, while
+disk-pressure care can archive images past keep-three.
+Recovery may re-live ticks since the last image
+(<code>docs/bembe/V1-NODES.md</code> opening comparison, §5–7;
+<code>docs/bembe/NODES.md</code> §3).</p>
+<p>Proposal: at the hard disk limit V1&#39;s HTTP service should remain
+reachable while ticking stops. Reachability and an advancing
+world are different questions. Current <code>headless/run.mjs</code> has
+different stopping paths for finite runs and offline mode;
+the service scenario is not this finite sampler&#39;s result
+(<code>docs/bembe/V1-NODES.md</code> §5, §7).
+Planned sub-page: <code>nodes/care-and-recovery.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Care and recovery"><button type="button" class="wiki-copy" aria-label="Copy prompt for Care and recovery" aria-controls="nodes-prompt-5">Copy prompt</button><details><summary>Preview prompt for Care and recovery</summary><pre id="nodes-prompt-5" data-prompt-text tabindex="0">Explain logs, doctor, checkpoints, rollback and resilience limits. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;nodes&quot;), order (40), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/nodes-care-and-recovery.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="updates-without-losing-the-shore">Updates without losing the shore</h3>
+<p>Proposal: V1 §6 gives P29&#39;s frequent updates a verification
+chain: fetch metadata, check size and SHA-256, unpack a matching
+version, then swap current and previous release pointers.
+A rejected download is not an installed release
+(<code>docs/bembe/V1-NODES.md</code> §6).</p>
+<p>Proposal: a new boot remains unconfirmed until ten completed
+rounds. A subsequent start finding that version unconfirmed
+attempts rollback unless the previous release is also known bad.
+A boot confirmation shows startup progress, not an exhaustive
+world test (<code>docs/bembe/V1-NODES.md</code> §6; code context:
+<code>demos/bembe/headless/update.mjs</code>). No update was performed here.</p>
+<h2 id="evidence">Evidence</h2>
+<h3 id="exact-local-records">Exact local records</h3>
+<p>The first record reported six living bembe, no words,
+no open petitions, and era zero at tick 1.
+[run: seed=&quot;nodes-015&quot;; tick=1; log=&quot;.zig-cache/wiki/nodes-nodes-015.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p><code>{&quot;U&quot;:0,&quot;tick&quot;:1,&quot;head&quot;:12,&quot;alive&quot;:6,&quot;words&quot;:0,&quot;petitions&quot;:0,&quot;era&quot;:0}</code></p>
+<p>At tick 60 the sample reported ten words; it does not
+identify their forms or speakers.
+[run: seed=&quot;nodes-015&quot;; tick=60; log=&quot;.zig-cache/wiki/nodes-nodes-015.jsonl&quot;; locator=&quot;line 60&quot;]</p>
+<p><code>{&quot;U&quot;:0,&quot;tick&quot;:60,&quot;head&quot;:71,&quot;alive&quot;:6,&quot;words&quot;:10,&quot;petitions&quot;:0,&quot;era&quot;:0}</code></p>
+<p>The last record reported eleven words, six living bembe,
+no open petitions, and era zero. Counts at different ticks
+do not identify whether the same individuals survived.
+[run: seed=&quot;nodes-015&quot;; tick=120; log=&quot;.zig-cache/wiki/nodes-nodes-015.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<p><code>{&quot;U&quot;:0,&quot;tick&quot;:120,&quot;head&quot;:131,&quot;alive&quot;:6,&quot;words&quot;:11,&quot;petitions&quot;:0,&quot;era&quot;:0}</code></p>
+<h3 id="reproduction-and-limits">Reproduction and limits</h3>
+<p>The command exited 0; its final sample matches log line 120.
+[run: seed=&quot;nodes-015&quot;; tick=120; log=&quot;.zig-cache/wiki/nodes-nodes-015.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<pre><code class="language-sh">node demos/bembe/headless/run.mjs --seed nodes-015 --ticks 120 --tick-ms 0 --log .zig-cache/wiki/nodes-nodes-015.jsonl</code></pre>
+<pre><code class="language-json">{&quot;game&quot;:&quot;BEMBE&quot;,&quot;ticks&quot;:120,&quot;U&quot;:0,&quot;tick&quot;:120,&quot;head&quot;:131,&quot;alive&quot;:6,&quot;words&quot;:11,&quot;petitions&quot;:0,&quot;era&quot;:0,&quot;interrupted&quot;:false}</code></pre>
+<p>Evidence context: revision
+<code>54f1d6d1a704228a1e55552e70c48a358e281582</code>, with pre-existing
+working-tree modifications including headless code.
+The revision alone does not identify those changes.
+The command used the single-world sampler, branch 1,
+with no acts, peers, listener, node configuration,
+or persistent store directory. Zero timer delay was an
+experiment parameter, not a measured service rate.</p>
+<p>Evidence artifact: <code>.zig-cache/wiki/nodes-nodes-015.jsonl</code>,
+120 sample records. Locators are one-based exact lines
+containing the cited tick. This local cache is review evidence,
+not a public download. Code context is
+<code>demos/bembe/headless/run.mjs</code>, <code>run()</code> and <code>sample()</code>.</p>
+<p>The <code>nodes-015</code> quotations are numerical samples. The separate
+<code>reed</code> genesis excerpt above is a verified local chronicle record.</p>
+<p>Proposal: obtain a remote island&#39;s chronicle with node identity and
+receipts before presenting any network event as witnessed.</p>
+<h2 id="proposals-and-gaps">Proposals and gaps</h2>
+<h3 id="continuation">Continuation</h3>
+<p>Proposal: greeting, seeing, acting, migrating, and surviving
+failure each need distinct traces. The preserved overview block
+serves as the continuation prompt. Other preserved blocks cover
+the four planned sub-pages, which remain contribution targets,
+not live links (wiki README, Information architecture).</p>
+<p>The additional gaps below have their own prompts, preserved in the
+editorial catalogue.</p>
+<h3 id="update-and-rollback-evidence">Update and rollback evidence</h3>
+<p>Proposal: obtain exact verification, swap, boot, and rollback
+records before describing a successful upgrade (V1 §6).
+Seed <code>nodes-015</code> provides no update trace.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Update and rollback evidence"><button type="button" class="wiki-copy" aria-label="Copy prompt for Update and rollback evidence" aria-controls="nodes-prompt-6">Copy prompt</button><details><summary>Preview prompt for Update and rollback evidence</summary><pre id="nodes-prompt-6" data-prompt-text tabindex="0">Write update and rollback evidence for the BEMBE wiki, using docs/bembe/V1-NODES.md §6 and docs/bembe/SPEC/00-SEED-EXPANDED.md P29. Read docs/bembe/WIKI/README.md, docs/bembe/WIKI/CONTRIBUTING.md and docs/bembe/WIKI/nodes.md. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string matching H1), section (&quot;nodes&quot;), order (50), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted plain-text 20–40 word string). Then # &lt;title&gt; followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent runs, quotes or receipts; separate specification, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Record reproduction command, revision, parameters, interventions and island identity; preserve retrievable evidence. Use a bemba for one, bembe for many, BEMBE for the game. Include a continuation prompt and one per remaining gap repeating this complete output contract with concrete paths. Submit docs/bembe/WIKI/contrib/nodes-updates-and-rollback.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="continuity-and-replicas">Continuity and replicas</h3>
+<p>Proposal: observe remote ticks across desktop shutdown for P30;
+separately demonstrate migration and replica recovery for P32.
+A cached projection is not evidence of either.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Continuity and replicas"><button type="button" class="wiki-copy" aria-label="Copy prompt for Continuity and replicas" aria-controls="nodes-prompt-7">Copy prompt</button><details><summary>Preview prompt for Continuity and replicas</summary><pre id="nodes-prompt-7" data-prompt-text tabindex="0">Write evidence of what continues while Eris is off for the BEMBE wiki. Read docs/bembe/WIKI/README.md, docs/bembe/WIKI/CONTRIBUTING.md, docs/bembe/WIKI/nodes.md, docs/bembe/NODES.md §7, docs/bembe/V1-NODES.md §7 and docs/bembe/SPEC/00-SEED-EXPANDED.md P30–32. Distinguish remote ticks, local shutdown, migration and replica recovery. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string matching H1), section (&quot;nodes&quot;), order (60), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted plain-text 20–40 word string). Then # &lt;title&gt; followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent runs, quotes or receipts; separate specification, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Record reproduction command, revision, parameters, interventions and island identity; preserve retrievable evidence. Use a bemba for one, bembe for many, BEMBE for the game. Include a continuation prompt and one per remaining gap repeating this complete output contract with concrete paths. Submit docs/bembe/WIKI/contrib/nodes-continuity-and-replicas.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="chronicle-and-public-evidence">Chronicle and public evidence</h3>
+<p>Proposal: obtain a verbatim node chronicle entry with island,
+seed, tick, and record locator, then preserve a retrievable
+public review artifact under an authorized scope
+(wiki README, Evidence rule). Sample counts are not creature
+speech. Extend the local genesis excerpt with a witnessed remote event.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Chronicle and public evidence"><button type="button" class="wiki-copy" aria-label="Copy prompt for Chronicle and public evidence" aria-controls="nodes-prompt-8">Copy prompt</button><details><summary>Preview prompt for Chronicle and public evidence</summary><pre id="nodes-prompt-8" data-prompt-text tabindex="0">Write the missing node chronicle excerpt and public evidence handoff for the BEMBE wiki. Read docs/bembe/WIKI/README.md, docs/bembe/WIKI/CONTRIBUTING.md, docs/bembe/WIKI/nodes.md, docs/bembe/V1-NODES.md §1.2 and docs/bembe/NODES.md §9. Distinguish exact chronicle text from sample counts; do not invent a speaker or translate unrecorded words. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string matching H1), section (&quot;nodes&quot;), order (70), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted plain-text 20–40 word string). Then # &lt;title&gt; followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent runs, quotes or receipts; separate specification, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Record reproduction command, revision, parameters, interventions and island identity; preserve retrievable evidence. Use a bemba for one, bembe for many, BEMBE for the game. Include a continuation prompt and one per remaining gap repeating this complete output contract with concrete paths. Submit docs/bembe/WIKI/contrib/nodes-chronicle-evidence.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div></article><nav class="wiki-toc" aria-label="On this page"><a href="#lore">Lore</a><a href="#mechanism">Mechanism</a><a href="#evidence">Evidence</a><a href="#proposals-and-gaps">Proposals and gaps</a></nav></main>
+<footer class="wiki-footer"><h2>Sources and runs</h2><p>Repository source paths:</p><ul><li><code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code></li><li><code>docs/bembe/CIVILIZATION-SPACE.md</code></li><li><code>docs/bembe/V1-NODES.md</code></li><li><code>demos/bembe/SPEC.md</code></li><li><code>docs/bembe/NODES.md</code></li></ul><ul><li>Seed <code>nodes-015</code> · last recorded tick 120 · log <code>.zig-cache/wiki/nodes-nodes-015.jsonl</code></li><li>Seed <code>reed</code> · last recorded tick 3000 · log <code>.zig-cache/wiki/chronicle-reed.jsonl</code></li></ul><p>Local log paths are evidence references; their contents are not published by this renderer.</p><nav aria-label="Adjacent pages"><a href="/bembe/wiki/realities/">Realities</a> · <a href="/bembe/wiki/chronicle/">The chronicle</a></nav></footer></body></html>

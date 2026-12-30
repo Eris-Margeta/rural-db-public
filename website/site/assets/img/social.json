@@ -1,0 +1,230 @@
+{
+  "/architecture/": {
+    "path": "/architecture/",
+    "label": "Architecture",
+    "headline": "Explicit, all the way down.",
+    "copy": "A single writer orders each local store.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "architecture-og.gif",
+      "sha256": "51b9cea431b55424115c040e114a2fa72562ae883ffd0e70438c557b6cd58cef"
+    },
+    "png": {
+      "file": "architecture-og.png",
+      "sha256": "f28fd81a31ef4a93d66e08ce1d5093e121ded1c65796d5dbc4afbfd41747b1d9"
+    },
+    "twitter": {
+      "file": "architecture-twitter.png",
+      "sha256": "89cb6bd0b77b8be0390d86083b50d4c7e49258a7fca9c96a49db932372573bee"
+    }
+  },
+  "/docs/": {
+    "path": "/docs/",
+    "label": "Docs",
+    "headline": "Documentation",
+    "copy": "What RURAL is, how it works and how far it has got.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "docs-og.gif",
+      "sha256": "64c908023ed3d9a6dfc2793868275a255540027fe137bf073d8112fe760c5c6c"
+    },
+    "png": {
+      "file": "docs-og.png",
+      "sha256": "670ae66a779be0947f78e99a880c52055fa4e408b2636bcc7a57c4476372126e"
+    },
+    "twitter": {
+      "file": "docs-twitter.png",
+      "sha256": "0537886ac5e296f466d4d28fe8da452b7cffe0815c4dd3433d2d349cdfe76d25"
+    }
+  },
+  "/evidence/": {
+    "path": "/evidence/",
+    "label": "Evidence",
+    "headline": "What the tests show.",
+    "copy": "The local kernel recovers acknowledged writes after a process crash.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "evidence-og.gif",
+      "sha256": "63dd0fd595ad126b75c76a00e9deea3d9fb01d69b17b93a5428d42dbc944ad25"
+    },
+    "png": {
+      "file": "evidence-og.png",
+      "sha256": "20a21aa2764957893677b018ca427201d12246e6009b35cab5db4ff3eb74c322"
+    },
+    "twitter": {
+      "file": "evidence-twitter.png",
+      "sha256": "64d5d0cc87bcba0d194589e0d8e940340cb16aeb92516927ee82726978be73cc"
+    }
+  },
+  "/": {
+    "path": "/",
+    "label": "RURAL",
+    "headline": "Store the data. Keep the history.",
+    "copy": "RURAL is an experimental storage engine written in Zig.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "rural-og.gif",
+      "sha256": "02807a88ecff90a095626d5947a036e8aec87a466645d0d87cc848777d58ae50"
+    },
+    "png": {
+      "file": "rural-og.png",
+      "sha256": "ce386523428d836fefead828ae1ebc86e3f4254d8bf62903363b57ce6beda845"
+    },
+    "twitter": {
+      "file": "rural-twitter.png",
+      "sha256": "00492b84a52314931688a5a28536d3fe53222578d12feba7c3fec7eebd624237"
+    }
+  },
+  "/ledger/": {
+    "path": "/ledger/",
+    "label": "Ledger",
+    "headline": "Exact to the last unit.",
+    "copy": "The RURAL prototype supports checked 64-bit arithmetic.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "ledger-og.gif",
+      "sha256": "f003e4b11164cc69035bf5e08e85ef2f991db0505135b5ac534a7d6c49ae2a16"
+    },
+    "png": {
+      "file": "ledger-og.png",
+      "sha256": "8a21334e480e6b2a551f02ea13d7142be421303664e318c3dde07c193f64bfce"
+    },
+    "twitter": {
+      "file": "ledger-twitter.png",
+      "sha256": "5e31ac5a15618395b16b19e659c2560039910559460a5ca68cefa7a480aa2200"
+    }
+  },
+  "/network/": {
+    "path": "/network/",
+    "label": "Network",
+    "headline": "From a phone to a field of nodes.",
+    "copy": "RURAL tests majority recovery under a local supervisor.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "network-og.gif",
+      "sha256": "206a023c88c6c1137e28cfa38521b068c6364a92d94ae07d108b69be72c28f40"
+    },
+    "png": {
+      "file": "network-og.png",
+      "sha256": "c207af403d6f5976d22191e0c1f5f3aeb1c52e91ea7a8a1acd60cdf9309e3f34"
+    },
+    "twitter": {
+      "file": "network-twitter.png",
+      "sha256": "e783182c587560b0e789a8a9e0a262439605f69ec200fd0c44e9ddf312cdf7e6"
+    }
+  },
+  "/platform/": {
+    "path": "/platform/",
+    "label": "Platform",
+    "headline": "Every shape of data. One living engine.",
+    "copy": "RURAL brings several kinds of data into one local prototype.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "platform-og.gif",
+      "sha256": "bf8a99079f18edb299f932d7e83c489836ce36fe946bbd0e5ce788ba5f6a1eac"
+    },
+    "png": {
+      "file": "platform-og.png",
+      "sha256": "6fcbc635bdcd518f44385a03dc7963e1dd769eb87c053950261bca588917747b"
+    },
+    "twitter": {
+      "file": "platform-twitter.png",
+      "sha256": "43357da335dd120791daf3f51c849e01ebe6440cefb48814af91e09441a23a1d"
+    }
+  },
+  "/playground/": {
+    "path": "/playground/",
+    "label": "Playground",
+    "headline": "Make a request. See what changes.",
+    "copy": "Change a document.",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "playground-og.gif",
+      "sha256": "41b84ec905853af1ee8d849614a8acc2109f91ba55aeb17691c18f7e3512ff02"
+    },
+    "png": {
+      "file": "playground-og.png",
+      "sha256": "3ac391a3acc979c59ecea1eb4f8522d2d1214900efa90c065b86799b6e709147"
+    },
+    "twitter": {
+      "file": "playground-twitter.png",
+      "sha256": "f8890dad250d67d28a597f59c64d1e94d4935903ca5237368317b65e55c7c41d"
+    }
+  },
+  "/bembe/": {
+    "path": "/bembe/",
+    "label": "BEMBE",
+    "headline": "BEMBE \u2014 a little world in RURAL",
+    "copy": "",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "bembe-og.gif",
+      "sha256": "201ad4e5587e492e8731f3b65b32b908103d671e51aad779f3995edb7aeff9e2"
+    },
+    "png": {
+      "file": "bembe-og.png",
+      "sha256": "49cd8205009607238dccc134f16a686cc7515cd83cfcd6a0575f7f9042a721f6"
+    },
+    "twitter": {
+      "file": "bembe-twitter.png",
+      "sha256": "69a034cc9449d2320ec6727c6d329208c9a789cbbc8188f81ca3dbebe5e1e53e"
+    }
+  },
+  "/bembe/wiki/": {
+    "path": "/bembe/wiki/",
+    "label": "BEMBE wiki",
+    "headline": "BEMBE \u2014 a shore of possible worlds",
+    "copy": "",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "bembe-wiki-og.gif",
+      "sha256": "36353dd73304da11bba71c811f49ae5999eaac8c65b7687a139de229f00a7aa2"
+    },
+    "png": {
+      "file": "bembe-wiki-og.png",
+      "sha256": "2eb3f64643053b1d21850b9569da1624da0cf916d1255c96135ff700457096ba"
+    },
+    "twitter": {
+      "file": "bembe-wiki-twitter.png",
+      "sha256": "7eabe18698d3ccecfb5c8733a3247dd423205c8c0d6490f090616355a149a816"
+    }
+  },
+  "/bembe/wiki/bembe/": {
+    "path": "/bembe/wiki/bembe/",
+    "label": "BEMBE guide",
+    "headline": "The bembe",
+    "copy": "",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "bembe-wiki-bembe-og.gif",
+      "sha256": "5a42a51966d3c278c697c1fedeacd78bfa65ab0592b0676e5fa3b52309d79f5e"
+    },
+    "png": {
+      "file": "bembe-wiki-bembe-og.png",
+      "sha256": "6383a4350fb8456dc19b13e19248e41718cef64dad44c02790e8c6147554626c"
+    },
+    "twitter": {
+      "file": "bembe-wiki-bembe-twitter.png",
+      "sha256": "1ccad48873270cca32b78778cfdaf3bceabdc167f3ba204ca8e7a2c67e5f937a"
+    }
+  },
+  "/research/performance/": {
+    "path": "/research/performance/",
+    "label": "Performance",
+    "headline": "What can this database really do?",
+    "copy": "",
+    "art_sha256": "3cfb10a9bb0903eabf7bcd2c227bf89c50f99254caa10ab951ec3575427c3d99",
+    "gif": {
+      "file": "research-performance-og.gif",
+      "sha256": "7c7dee5ffe14c5288f5f80dad9b4dc88c19b64832723f1dfe2484eb3e07fc073"
+    },
+    "png": {
+      "file": "research-performance-og.png",
+      "sha256": "91bde331eff8e8118a147c822bccf3a1cfcbbac4a85b4bcc35a694fca9f4cfa3"
+    },
+    "twitter": {
+      "file": "research-performance-twitter.png",
+      "sha256": "31a0e09ffb24a2e54fe9e9937776c185b4b6405cc66f3bac07ce44f1c1e4932b"
+    }
+  }
+}

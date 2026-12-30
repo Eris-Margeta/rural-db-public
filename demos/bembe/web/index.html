@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BEMBE — a little world in RURAL</title>
+<meta name="description" content="A tiny civilization whose entire world is a record store in the RURAL database engine.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="world" tabindex="0" aria-label="The BEMBE world. Click a bemba to select it; number keys choose a power."></canvas>
+  <header id="hud" aria-label="World status"></header>
+  <div id="stack">
+    <div id="banner" hidden><span></span><button id="banner-return" class="mini">Return</button></div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </div>
+  <div id="dock">
+    <div id="chips" aria-live="polite" aria-label="Receipts"></div>
+    <nav id="powerbar" aria-label="God powers"></nav>
+  </div>
+  <aside id="drawer" hidden aria-label="Panels"></aside>
+  <section id="onboard" aria-live="polite"></section>
+  <noscript><p class="ns">BEMBE needs JavaScript and WebAssembly.</p></noscript>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

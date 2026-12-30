@@ -1,0 +1,28 @@
+# RURAL
+
+> RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.
+
+Version: 0.0.44 (development channel)
+Build ID: b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e
+Revision: b20f92b731aa
+Creator: Eris Margeta Kurdali
+Publisher: TEJL - tvornica elektroničkih jedinica i logike
+
+The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items.
+
+## Start here
+
+- [RURAL — A storage engine for data and its history](https://www.rural.internet.technology/): Explore the local Zig storage engine, its transaction and recovery tests, and the limits of experimental replication, media streaming and model storage. (updated 2026-12-30)
+- [Current build and release status](https://www.rural.internet.technology/docs/current-build/): The distributed milestone and root-2.6 kernel are signed locally. Review three builds, two native checks and five open items. (updated 2026-12-30)
+- [Evidence and release status](https://www.rural.internet.technology/evidence/): Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB. (updated 2026-12-30)
+- [Documentation](https://www.rural.internet.technology/docs/): Read the Rural build guide, compare kernel versions and review local transactions, large objects, recovery tests and open release requirements. (updated 2026-12-30)
+- [Holy Trinity testing](https://www.rural.internet.technology/docs/holy-trinity/): How TLA+, Lean 4 and Bend 2 check recovery rules against native behavior. (updated 2026-12-30)
+- [BEMBE](https://www.rural.internet.technology/bembe/): A tiny civilization whose entire world is a record store in the RURAL database engine. (updated 2026-12-30)
+- [BEMBE wiki](https://www.rural.internet.technology/bembe/wiki/): Enter a shore of small lives and possible worlds: meet the bembe, follow their recorded words, and explore dreams, distant islands and the space left for your hand. (updated 2026-10-13)
+- [BEMBE guide](https://www.rural.internet.technology/bembe/wiki/bembe/): An invitation into a bemba's small life, pairing a recorded world's growth with proposed accounts of needs, memory, language and inheritance, and naming the evidence still needed for individual histories. (updated 2026-10-13)
+- [Synthetic performance report](https://www.rural.internet.technology/research/performance/): Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory. (updated 2026-12-30)
+
+## More information
+
+- [Public page index](https://www.rural.internet.technology/llms.txt)
+- [Full page content](https://www.rural.internet.technology/llms-full.txt)

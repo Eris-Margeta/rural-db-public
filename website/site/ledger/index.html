@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger — exact to the last unit · RURAL</title>
+<meta name="description" content="See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-12-30">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/ledger/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Ledger — exact to the last unit · RURAL">
+<meta property="og:description" content="See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal.">
+<meta property="og:url" content="https://www.rural.internet.technology/ledger/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/ledger-og.gif?v=f003e4b11164cc69">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Exact to the last unit.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/ledger-og.png?v=8a21334e480e6b2a">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Exact to the last unit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/ledger-twitter.png?v=5e31ac5a15618395">
+<meta name="twitter:image:alt" content="RURAL · Exact to the last unit.">
+<meta name="twitter:title" content="Ledger — exact to the last unit · RURAL">
+<meta name="twitter:description" content="See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/ledger.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/ledger/#webpage","url":"https://www.rural.internet.technology/ledger/","name":"Ledger \u2014 exact to the last unit \u00b7 RURAL","description":"See checked 64-bit arithmetic, atomic numeric transfers and exact retries in the RURAL prototype. A qualified financial ledger remains a design goal.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/ledger/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/ledger/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Ledger","item":"https://www.rural.internet.technology/ledger/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/" aria-current="page">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/" aria-current="page">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+
+<section class="page-hero">
+  <div class="wrap lg-hero">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span aria-hidden="true">/</span><span>Ledger</span></nav>
+      <h1>Exact to the last <span class="hl">unit.</span></h1>
+      <p class="lede">The RURAL prototype supports checked 64-bit arithmetic. It also has atomic numeric transfers, bounded retry receipts and a simulated credit wallet. A qualified financial ledger remains a design goal.</p>
+      <div class="lg-badges">
+        <span class="badge badge-today">Today · checked 64-bit integers</span>
+        <span class="badge badge-aim">Aim · qualified double-entry ledger</span>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#simulator">Try the model <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 4.5 6 8l3-3.5"/></svg></a>
+        <a class="btn btn-ghost" href="/docs/numeric-and-ram/">Read the numeric docs</a>
+      </div>
+    </div>
+    <figure class="lg-art">
+      <svg viewBox="0 0 520 460" role="img" aria-labelledby="lg-art-t lg-art-d" data-motion>
+        <title id="lg-art-t">Terraced ledger rows under a balanced beam</title>
+        <desc id="lg-art-d">A balance beam rests level above terraced ledger rows, with a receipt at the lower right.</desc>
+        <defs>
+          <linearGradient id="lg-sun" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6e2ae"/><stop offset="1" stop-color="#e8b54d"/></linearGradient>
+        </defs>
+        <circle cx="372" cy="150" r="92" fill="#f6e2ae" opacity=".55" class="breathe"/>
+        <circle cx="372" cy="150" r="56" fill="url(#lg-sun)"/>
+        <!-- beam -->
+        <g stroke="#15392f" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M260 70v78M150 82h220"/>
+          <path d="M150 82 118 140M150 82 182 140M370 82 338 140M370 82 402 140" stroke-width="1.6"/>
+        </g>
+        <path d="M104 140h92a46 22 0 0 1-92 0Z" fill="#a9c39b" stroke="#15392f" stroke-width="2.4"/>
+        <path d="M324 140h92a46 22 0 0 1-92 0Z" fill="#a9c39b" stroke="#15392f" stroke-width="2.4"/>
+        <circle cx="260" cy="70" r="7" fill="#e8b54d" stroke="#15392f" stroke-width="2.4"/>
+        <text x="150" y="132" text-anchor="middle" font-family="Plex Mono, monospace" font-size="15" fill="#15392f">103</text>
+        <text x="370" y="132" text-anchor="middle" font-family="Plex Mono, monospace" font-size="15" fill="#15392f">103</text>
+        <!-- terraces -->
+        <g font-family="Plex Mono, monospace" font-size="12" fill="#15392f">
+          <rect x="40" y="206" width="440" height="40" rx="10" fill="#dfe8d6" stroke="#15392f" stroke-width="1.6"/>
+          <text x="60" y="231">0001</text><path d="M120 226h210" stroke="#5e8a63" stroke-width="1.6" stroke-dasharray="2 5"/><text x="470" y="231" text-anchor="end">+ 9 223 372</text>
+          <rect x="24" y="256" width="472" height="40" rx="10" fill="#cbdcbf" stroke="#15392f" stroke-width="1.6"/>
+          <text x="44" y="281">0002</text><path d="M104 276h250" stroke="#5e8a63" stroke-width="1.6" stroke-dasharray="2 5"/><text x="486" y="281" text-anchor="end">- 1 000 000</text>
+          <rect x="8" y="306" width="504" height="40" rx="10" fill="#b9d0ab" stroke="#15392f" stroke-width="1.6"/>
+          <text x="28" y="331">0003</text><path d="M88 326h280" stroke="#5e8a63" stroke-width="1.6" stroke-dasharray="2 5"/><text x="502" y="331" text-anchor="end">+ 42</text>
+          <rect x="8" y="356" width="504" height="40" rx="10" fill="#a9c39b" stroke="#15392f" stroke-width="1.6"/>
+          <text x="28" y="381">0004</text><path d="M88 376h250" stroke="#15392f" stroke-width="1.6" stroke-dasharray="2 5"/><text x="502" y="381" text-anchor="end" font-weight="700">= exact</text>
+        </g>
+        <!-- receipt -->
+        <g transform="translate(338 330) rotate(4)">
+          <path d="M0 0h130v118l-9 -8-9 8-9 -8-9 8-9 -8-9 8-9 -8-9 8-9 -8-9 8-9 -8-9 8-9 -8-9 8Z" fill="#fbfaf5" stroke="#15392f" stroke-width="2"/>
+          <g stroke="#15392f" stroke-width="1.6" stroke-linecap="round"><path d="M14 22h60M14 40h102M14 56h84M14 72h102"/></g>
+          <path d="M14 92l8 8 16-18" fill="none" stroke="#5e8a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="46" y="98" font-family="Plex Mono, monospace" font-size="11" fill="#15392f">receipt</text>
+        </g>
+        <circle r="5" fill="#d4ed8a" stroke="#15392f" stroke-width="1.6" class="mover"><animateMotion dur="7s" repeatCount="indefinite" path="M110 226 C220 200 300 300 380 396"/></circle>
+      </svg>
+      <figcaption class="mono">Illustration of a balanced ledger</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block mist-flat" id="why">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Why exact matters</span>
+        <h2>Exact arithmetic and exact retries</h2>
+      </div>
+      <p class="lede">Checked arithmetic prevents overflow. Durable receipts let a client identify a previous result when a reply goes missing.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M4 20c4 0 4-14 9-14s5 14 9 14"/><path d="M4 13h18" stroke-dasharray="2 3"/></svg></span>
+        <h3>Rounding drift</h3>
+        <p>JavaScript numbers cannot represent every integer above 2<sup>53</sup>. The numeric profile preserves signed and unsigned 64-bit values. Use decimal strings at JSON boundaries that require exact integers.</p>
+        <p class="lg-float" id="lg-float"><span class="visually-hidden">JavaScript rounding example </span><code>Number(&quot;9007199254740993&quot;)</code> gives <code id="lg-float-out">9007199254740992</code>. One unit gone.</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M5 9a8 8 0 0 1 14-2M21 17a8 8 0 0 1-14 2"/><path d="M19 3v4h-4M7 23v-4h4"/></svg></span>
+        <h3>Retries</h3>
+        <p>Within the original store’s receipt window, submitting the same identity and request bytes returns the original result. Reusing the identity with different bytes returns a conflict.</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="13" cy="13" r="9"/><path d="M10.2 10.2a3 3 0 1 1 4.2 2.7c-.9.5-1.4 1-1.4 2M13 18.2v.1"/></svg></span>
+        <h3>Unknown outcomes</h3>
+        <p>A crash can occur after publication and before the reply. RURAL reports an unknown outcome when it cannot confirm the result. The client keeps the original request identity for reconciliation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="simulator">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Try it</span>
+        <h2>Checked arithmetic, in your browser.</h2>
+      </div>
+      <p class="lede">Two accounts hold signed 64-bit balances. Move units between them. Push past a limit. Press the same idempotency key twice.</p>
+    </div>
+
+    <div class="frame lg-sim reveal">
+      <div class="bar mono"><b>Transfer model</b><span class="badge badge-design">Illustrative browser model</span></div>
+      <div class="lg-sim-grid">
+        <form id="lg-form" class="lg-form" autocomplete="off" novalidate>
+          <div class="lg-field">
+            <label for="lg-dir">Direction</label>
+            <select id="lg-dir"><option value="AB">Account A to account B</option><option value="BA">Account B to account A</option></select>
+          </div>
+          <div class="lg-field">
+            <label for="lg-amount">Amount (whole units)</label>
+            <input id="lg-amount" inputmode="numeric" value="250" spellcheck="false" aria-describedby="lg-amount-hint">
+            <span id="lg-amount-hint" class="lg-hint">Digits only. Maximum 9223372036854775807.</span>
+          </div>
+          <div class="lg-field">
+            <label for="lg-key">Idempotency key</label>
+            <input id="lg-key" value="req-1" spellcheck="false" aria-describedby="lg-key-hint">
+            <span id="lg-key-hint" class="lg-hint">Press Transfer twice with the same key and amount to replay a result.</span>
+          </div>
+          <div class="ctas">
+            <button type="submit" class="btn btn-primary">Transfer</button>
+            <button type="button" class="btn btn-ghost" id="lg-newkey">New key</button>
+          </div>
+          <fieldset class="lg-presets">
+            <legend>Shortcuts</legend>
+            <button type="button" class="btn btn-ghost btn-small" id="lg-p-overflow">Set B near the limit</button>
+            <button type="button" class="btn btn-ghost btn-small" id="lg-p-drain">Move more than A holds</button>
+            <button type="button" class="btn btn-ghost btn-small" id="lg-reset">Reset</button>
+          </fieldset>
+        </form>
+
+        <div class="lg-out">
+          <dl class="lg-bal" aria-label="Balances">
+            <div><dt>Account A</dt><dd id="lg-a">5000</dd></div>
+            <div><dt>Account B</dt><dd id="lg-b">1200</dd></div>
+            <div><dt>Total</dt><dd id="lg-t">6200</dd></div>
+          </dl>
+          <div id="lg-result" class="lg-result" role="status" aria-live="polite" aria-atomic="true">Ready. Press Transfer.</div>
+          <h3 class="lg-h3">Receipts <span class="muted" id="lg-count">0 of 6</span></h3>
+          <div class="table-wrap">
+            <table class="lg-table">
+              <caption class="visually-hidden">Receipts in the browser model</caption>
+              <thead><tr><th scope="col">Seq</th><th scope="col">Key</th><th scope="col">Move</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead>
+              <tbody id="lg-rows"><tr><td colspan="5" class="muted">No receipts yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="note">The model uses BigInt in your browser. It holds six receipts in memory and refuses new transfers when that table fills. Reloading clears the model.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block-tight mist">
+  <div class="wrap">
+    <div class="lg-103 reveal">
+      <div>
+        <span class="eyebrow">Retrying a correction</span>
+        <p class="principle">Replacing a report of 100 with 103 leaves the new value at <em>103</em>.</p>
+        <p class="lede">The scalar analytics prototype replaces a report by value. An exact retry returns the saved receipt within its retention rules.</p>
+      </div>
+      <div class="lg-cmp" role="group" aria-label="Retry comparison">
+        <div class="lg-cmp-col lg-bad">
+          <span class="badge badge-aim">Adding the corrected value</span>
+          <p class="mono">100 + 103</p>
+          <p class="lg-big">203</p>
+          <p class="muted">Adding 103 to the original 100 produces an incorrect total.</p>
+        </div>
+        <div class="lg-cmp-col lg-good">
+          <span class="badge badge-today">Receipt replay</span>
+          <p class="mono">same identity</p>
+          <p class="lg-big">103</p>
+          <p class="muted">Repeating the exact replacement returns the saved receipt and keeps the value at 103.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="commit-path">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">The commit path</span>
+        <h2>A commit earns its acknowledgement.</h2>
+      </div>
+      <p class="lede">This is the prototype’s local journal path. The owner syncs the journal, publishes the change and its receipt state, then returns the receipt.</p>
+    </div>
+    <div class="frame lg-path reveal">
+      <div class="bar mono"><b>Write path</b><span>Illustrative diagram</span></div>
+      <div class="scroll-x">
+        <svg viewBox="0 0 1000 220" role="img" aria-labelledby="lg-path-t lg-path-d" data-motion>
+          <title id="lg-path-t">Commit path in five stages</title>
+          <desc id="lg-path-d">Admit, validate, journal and sync, publish, receipt. A flowing line connects the stages. The acknowledgement follows journal sync and publication.</desc>
+          <path d="M100 100H900" stroke="#15392f" stroke-width="2" fill="none"/>
+          <path d="M100 100H900" stroke="#5e8a63" stroke-width="3" fill="none" class="flow"/>
+          <g font-family="Manrope, sans-serif" text-anchor="middle" fill="#15392f">
+            <g><circle cx="100" cy="100" r="42" fill="#dfe8d6" stroke="#15392f" stroke-width="2"/><text x="100" y="97" font-size="13" font-weight="700">Admit</text><text x="100" y="114" font-size="11" fill="#44594f">bounded</text></g>
+            <g><circle cx="300" cy="100" r="42" fill="#dfe8d6" stroke="#15392f" stroke-width="2"/><text x="300" y="97" font-size="13" font-weight="700">Validate</text><text x="300" y="114" font-size="11" fill="#44594f">prepare</text></g>
+            <g><circle cx="500" cy="100" r="50" fill="#f6e2ae" stroke="#15392f" stroke-width="2.4"/><text x="500" y="94" font-size="13" font-weight="700">Journal</text><text x="500" y="111" font-size="13" font-weight="700">+ sync</text></g>
+            <g><circle cx="700" cy="100" r="42" fill="#dfe8d6" stroke="#15392f" stroke-width="2"/><text x="700" y="97" font-size="13" font-weight="700">Publish</text><text x="700" y="114" font-size="11" fill="#44594f">visible</text></g>
+            <g><circle cx="900" cy="100" r="42" fill="#d4ed8a" stroke="#15392f" stroke-width="2"/><text x="900" y="97" font-size="13" font-weight="700">Receipt</text><text x="900" y="114" font-size="11" fill="#44594f">replayable</text></g>
+          </g>
+          <g font-family="Plex Mono, monospace" font-size="11" fill="#44594f" text-anchor="middle">
+            <text x="100" y="180">1</text><text x="300" y="180">2</text><text x="500" y="180">3</text><text x="700" y="180">4</text><text x="900" y="180">5</text>
+          </g>
+          <path d="M500 150v18" stroke="#b8603e" stroke-width="2"/>
+          <text x="500" y="204" text-anchor="middle" font-family="Plex Mono, monospace" font-size="11" fill="#954324">sync before publication</text>
+          <circle r="6" fill="#e8b54d" stroke="#15392f" stroke-width="1.6" class="mover"><animateMotion dur="6s" repeatCount="indefinite" path="M100 100H900"/></circle>
+        </svg>
+      </div>
+    </div>
+    <ol class="ticks lg-steps reveal">
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="3" y="3" width="16" height="16" rx="3"/><path d="m7 11 3 3 5-6"/></svg><div><b>Validate and prepare <span class="badge badge-today">Today</span></b><span>The prototype checks arithmetic, expected head and request identity before publishing the decision.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="3" y="3" width="16" height="16" rx="3"/><path d="m7 11 3 3 5-6"/></svg><div><b>Journal and sync <span class="badge badge-today">Today</span></b><span>The owning process appends the intent and syncs the journal. An uncertain append or sync requires recovery before further use.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="3" y="3" width="16" height="16" rx="3"/><path d="m7 11 3 3 5-6"/></svg><div><b>Publish and receipt <span class="badge badge-today">Today</span></b><span>The new root and its receipt state become current together. An exact retry returns the retained receipt.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="8"/><path d="M11 7v4l3 2"/></svg><div><b>Grouped local writes <span class="badge badge-today">Prototype</span></b><span>One owner can group eligible queued document writes behind a shared sync. Each request keeps its own result and receipt.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="today-vs-aim">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Today and aim</span>
+        <h2>The numeric prototype and ledger design</h2>
+      </div>
+      <p class="lede">The current numeric profile and simulated wallet have their own bounded interfaces. Financial ledger qualification is a separate goal.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="lg-compare">
+        <caption class="visually-hidden">Current numeric capabilities and planned ledger capabilities</caption>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Today</th><th scope="col">Aim</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Exact numbers</th><td><span class="badge badge-today">Today</span> Signed and unsigned 64-bit values with checked overflow.</td><td><span class="badge badge-aim">Aim</span> Wider amounts and ledger-specific identifiers.</td></tr>
+          <tr><th scope="row">Atomic transfer</th><td><span class="badge badge-today">Today</span> Checked add, compare-and-set and atomic transfer between numeric values.</td><td><span class="badge badge-aim">Aim</span> Immutable accounts and transfers as first-class records.</td></tr>
+          <tr><th scope="row">Retries</th><td><span class="badge badge-today">Today</span> Receipts bind the original request to its result. The prototype store defaults to a capacity of 100,000 and its receipt lifecycle controls determine which replies remain available.</td><td><span class="badge badge-aim">Aim</span> The same guarantee at ledger scale.</td></tr>
+          <tr><th scope="row">Pending, posted, void</th><td>The simulated wallet exercises reservations, captures and releases.</td><td><span class="badge badge-aim">Aim</span> Two-phase transfers.</td></tr>
+          <tr><th scope="row">Linked events</th><td><span class="badge badge-today">Today</span> Atomic document batches in the prototype.</td><td><span class="badge badge-aim">Aim</span> Linked ledger events that succeed or fail together.</td></tr>
+          <tr><th scope="row">Double-entry</th><td>The local wallet handles simulated credit.</td><td><span class="badge badge-aim">Aim</span> A qualified double-entry ledger.</td></tr>
+          <tr><th scope="row">Test ledger</th><td><span class="badge badge-today">Today</span> The local <code>TEST_CREDIT</code> wallet fixture uses three accounts with capacity for 128 postings.</td><td><span class="badge badge-aim">Aim</span> A separately qualified financial ledger profile.</td></tr>
+          <tr><th scope="row">Throughput</th><td>Published measurements are scoped to their tested builds and workloads.</td><td><span class="badge badge-aim">Aim</span> Measure ledger throughput and latency on an independently qualified profile.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Bounded TLA+ models check acknowledgement and exact receipt identity under their stated assumptions. The local durability contract covers process crashes. Financial and physical power-loss qualification remain separate.</p>
+  </div>
+</section>
+
+<section class="closing mist">
+  <div class="wrap reveal">
+    <span class="eyebrow">Next</span>
+    <h2>Check the numeric interface</h2>
+    <p class="lede">Use the browser playground or read the numeric profile’s operation limits and exact encoding.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/playground/">Open the playground <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      <a class="btn btn-ghost" href="/docs/numeric-and-ram/">Numeric and RAM docs</a>
+    </div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 90 320 130 520 105S900 70 1200 100V160H0Z" fill="#cbdcbf"/><path d="M0 140C260 118 420 150 640 130S1000 110 1200 130V160H0Z" fill="#a9c39b"/></svg>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-12-30">2026-12-30</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/ledger.js" defer></script>
+</body>
+</html>

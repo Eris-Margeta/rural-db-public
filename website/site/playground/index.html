@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API playground · RURAL</title>
+<meta name="description" content="A browser-only simulation of RURAL&#x27;s proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-11-14">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/playground/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="API playground · RURAL">
+<meta property="og:description" content="A browser-only simulation of RURAL&#x27;s proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database.">
+<meta property="og:url" content="https://www.rural.internet.technology/playground/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/playground-og.gif?v=41b84ec905853af1">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Make a request. See what changes.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/playground-og.png?v=3ac391a3acc979c5">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Make a request. See what changes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/playground-twitter.png?v=f8890dad250d67d2">
+<meta name="twitter:image:alt" content="RURAL · Make a request. See what changes.">
+<meta name="twitter:title" content="API playground · RURAL">
+<meta name="twitter:description" content="A browser-only simulation of RURAL&#x27;s proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/playground.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/playground/#webpage","url":"https://www.rural.internet.technology/playground/","name":"API playground \u00b7 RURAL","description":"A browser-only simulation of RURAL's proposed JSON-RPC API. Edit a request, run it against a small synthetic fixture, and inspect what changed. Not a running database.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/playground/#breadcrumb"},"dateModified":"2026-11-14"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/playground/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Playground","item":"https://www.rural.internet.technology/playground/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/" aria-current="page">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/" aria-current="page">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span aria-hidden="true">/</span><span>Playground</span></nav>
+    <p class="eyebrow" style="margin-top:20px">Interactive API playground</p>
+    <h1 style="margin-top:16px">Make a request. <span class="hl">See what changes.</span></h1>
+    <p class="lede">Change a document. Fork a branch. Retry an event. Explore the contracts that make connected data useful.</p>
+    <p class="pg-label"><span class="badge badge-design">Simulation</span> Browser simulation: not a running database, no network, no durability.</p>
+  </div>
+</section>
+
+<section class="block-tight pg-section" aria-label="Interactive API simulation">
+  <div class="wrap">
+    <noscript><p class="note">The console needs JavaScript to simulate requests. The documentation links remain readable. Nothing is submitted anywhere.</p></noscript>
+    <div class="pg-layout" data-playground>
+      <div class="pg-console">
+        <div class="pg-toolbar">
+          <span class="pg-title"><i aria-hidden="true"></i>rural / sandbox <em>proposed API</em></span>
+          <button type="button" class="pg-btn" data-pg-action="reset" disabled>Reset fixture</button>
+        </div>
+        <div class="pg-presets" role="group" aria-label="Load an editable request example"><button type="button" class="pg-preset" data-pg-example="create" aria-pressed="true" disabled><span class="pg-n">01</span>Create</button><button type="button" class="pg-preset" data-pg-example="read" aria-pressed="false" disabled><span class="pg-n">02</span>Read</button><button type="button" class="pg-preset" data-pg-example="update" aria-pressed="false" disabled><span class="pg-n">03</span>Update</button><button type="button" class="pg-preset" data-pg-example="delete" aria-pressed="false" disabled><span class="pg-n">04</span>Delete</button><button type="button" class="pg-preset" data-pg-example="fork" aria-pressed="false" disabled><span class="pg-n">05</span>Fork</button><button type="button" class="pg-preset" data-pg-example="ingest" aria-pressed="false" disabled><span class="pg-n">06</span>Ingest</button><button type="button" class="pg-preset" data-pg-example="retry" aria-pressed="false" disabled><span class="pg-n">07</span>Retry event</button><button type="button" class="pg-preset" data-pg-example="oracle" aria-pressed="false" disabled><span class="pg-n">08</span>Oracle query</button></div>
+        <div class="pg-context">
+          <label for="playground-branch">Document branch</label>
+          <select id="playground-branch" data-pg-branch disabled><option value="1">Main · head 0</option></select>
+          <p class="pg-counters"><span>Sequence <b data-pg-sequence>0</b></span><span>Records <b data-pg-records>2</b></span><span>Fixture events <b data-pg-events>6</b></span></p>
+        </div>
+        <div class="pg-panes">
+          <section class="pg-pane" aria-labelledby="pg-request-title">
+            <div class="pg-head"><h2 id="pg-request-title">Request <span data-pg-method>transact</span></h2><button type="button" class="pg-btn" data-pg-action="format" disabled>Format JSON</button></div>
+            <label class="visually-hidden" for="playground-request">Editable JSON request</label>
+            <textarea id="playground-request" class="pg-editor" data-pg-request spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="playground-request-help" disabled>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "transact",
+  "params": {
+    "request_id": "00000000000000000000000000000001",
+    "authorization_epoch": "1",
+    "catalog_version": "1",
+    "branch_id": "1",
+    "expected_head": "0",
+    "mutations": [
+      { "create": {
+        "key": "tasks/review",
+        "value": { "title": "Review the launch", "status": "open", "owner": "Atlas" }
+      } }
+    ]
+  }
+}</textarea>
+            <div class="pg-runbar"><span id="playground-request-help">Cmd or Ctrl + Enter to run</span><button type="button" class="pg-run" data-pg-action="run" disabled>Run simulation <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></button></div>
+          </section>
+          <section class="pg-pane" aria-labelledby="pg-response-title">
+            <div class="pg-head"><h2 id="pg-response-title">Response <span>simulated</span></h2><button type="button" class="pg-btn" data-pg-action="copy" disabled>Copy</button></div>
+            <pre class="pg-output" tabindex="0" data-tone="idle" aria-live="polite" aria-atomic="true"><code data-pg-response>{
+  "simulation": true,
+  "status": "Ready. No request has run."
+}</code></pre>
+            <p class="pg-foot">Deterministic. Memory-only.</p>
+          </section>
+          <section class="pg-pane pg-state-pane" aria-labelledby="pg-state-title">
+            <div class="pg-head"><h2 id="pg-state-title">Visible state <span>branches, documents, events</span></h2></div>
+            <pre class="pg-output pg-state" tabindex="0"><code data-pg-state>Loading fixture…</code></pre>
+            <p class="pg-foot">Branches isolate documents. Analytics reads one shared synthetic event fixture.</p>
+          </section>
+        </div>
+        <div class="pg-explain"><b data-pg-example-title>Create a record</b><span data-pg-note>Create requires an absent key. A failed batch changes nothing.</span></div>
+        <div class="pg-status" data-pg-status data-tone="ok" role="status" aria-live="polite" aria-atomic="true">Enable JavaScript to edit and run this memory-only simulation.</div>
+        <p class="pg-limits">Demo limits: 12 KiB request, 8 mutations, 16 documents per branch, 4 branches, 32 events. Safe-integer literals only; use strings for decimals and large integers.</p>
+      </div>
+      <aside class="pg-aside" aria-labelledby="pg-aside-title">
+        <h2 id="pg-aside-title">What each preset shows</h2>
+        <ol class="pg-list"><li><b><span class="pg-n">01</span> Create</b><span>Requires an absent key. A failed batch changes nothing.</span> <a href="/docs/state-engine/">State engine</a></li><li><b><span class="pg-n">02</span> Read</b><span>Names its branch and reports the head it observed.</span> <a href="/docs/state-engine/">State engine</a></li><li><b><span class="pg-n">03</span> Update</b><span>Put replaces the whole document; an expected head guards against stale writes.</span> <a href="/docs/state-engine/">State engine</a></li><li><b><span class="pg-n">04</span> Delete</b><span>Needs an existing key in this branch. Sibling branches keep their view.</span> <a href="/docs/state-engine/">State engine</a></li><li><b><span class="pg-n">05</span> Fork</b><span>Run it, update the child, switch to Main and compare. Branches stay isolated.</span> <a href="/docs/state-engine/">State engine</a></li><li><b><span class="pg-n">06</span> Ingest</b><span>Source plus event identity gives a retry its meaning. Memory-only receipt.</span> <a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><b><span class="pg-n">07</span> Retry event</b><span>Needs a prior Ingest. The original receipt returns; the count does not grow.</span> <a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><b><span class="pg-n">08</span> Oracle query</b><span>A fixed Atlas scope filters the fixture; the answer lists its contributing events.</span> <a href="/docs/local-development-protocol/">Local development protocol</a></li></ol>
+        <p class="note">Proposed API. Ingest and Oracle query are illustrative extensions. Method names and errors are not a compatibility promise. Atlas is a fixed demo scope; editing it grants no access. <a href="/docs/project-status/">Current project status</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block-tight pg-worlds" aria-labelledby="pg-worlds-title">
+  <div class="wrap">
+    <span class="eyebrow">More to play with</span>
+    <h2 id="pg-worlds-title" style="margin-top:12px">One little world, one engine.</h2>
+    <div class="pg-worlds-grid">
+      <a class="pg-world pg-world-bembe" href="/bembe/">
+        <span class="eyebrow">BEMBE</span>
+        <h3>A tiny civilization in a record store.</h3>
+        <p>Bembe talk, pray and petition a god, and their whole world lives in the RURAL engine as WebAssembly. Fork it, rewind it, watch it remember.</p>
+        <span class="btn btn-primary btn-small">Enter BEMBE</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-11-14">2026-11-14</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/playground.js" defer></script>
+</body>
+</html>

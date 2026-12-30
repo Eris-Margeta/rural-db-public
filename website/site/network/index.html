@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · RURAL</title>
+<meta name="description" content="RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-12-30">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/network/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Network · RURAL">
+<meta property="og:description" content="RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal.">
+<meta property="og:url" content="https://www.rural.internet.technology/network/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/network-og.gif?v=206a023c88c6c113">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · From a phone to a field of nodes.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/network-og.png?v=c207af403d6f5976">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · From a phone to a field of nodes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/network-twitter.png?v=e783182c587560b0">
+<meta name="twitter:image:alt" content="RURAL · From a phone to a field of nodes.">
+<meta name="twitter:title" content="Network · RURAL">
+<meta name="twitter:description" content="RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/network.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/network/#webpage","url":"https://www.rural.internet.technology/network/","name":"Network \u00b7 RURAL","description":"RURAL runs locally. Development source tests supervised majority recovery and verified peer transfers. Deployment across independently operated cells remains a design goal.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/network/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/network/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Network","item":"https://www.rural.internet.technology/network/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/" aria-current="page">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/" aria-current="page">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+
+<section class="page-hero" aria-labelledby="net-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span aria-hidden="true">/</span><span>Network</span></nav>
+    <span class="eyebrow" style="margin-top:22px">Local foundations and supervised recovery</span>
+    <h1 id="net-title" style="max-width:18ch">From a phone to a <span class="hl">field of nodes.</span></h1>
+    <p class="lede">RURAL tests majority recovery under a local supervisor. The embedded kernel and prototype database service run locally. A network of independently operated cells remains a design goal.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#sim">Cut a link <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      <a class="btn btn-ghost" href="#profiles">See the profiles</a>
+    </div>
+
+    <figure class="frame net-hero reveal" style="margin:44px 0 0">
+      <div class="bar mono"><span><b>Illustrative</b> · a link is cut, the mesh routes around it</span><span class="badge badge-aim">Aim</span></div>
+      <div class="scroll-x">
+        <svg id="hero-mesh" data-motion viewBox="0 0 960 430" role="img" aria-labelledby="hm-t hm-d" style="min-width:640px">
+          <title id="hm-t">A landscape of connected phones, laptops, servers and solar-powered nodes</title>
+          <desc id="hm-d">In this illustration a phone, laptop, server, solar node and two cells form a mesh. After the direct link from the laptop to the server is cut, the route passes through a field cell.</desc>
+          <defs>
+            <radialGradient id="hmSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f8d98a"/><stop offset="1" stop-color="#e8b54d"/></radialGradient>
+            <linearGradient id="hmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e9c4" stop-opacity="0"/><stop offset="1" stop-color="#f6e9c4" stop-opacity=".85"/></linearGradient>
+          </defs>
+          <rect width="960" height="430" fill="url(#hmSky)"/>
+          <circle class="breathe" cx="760" cy="96" r="78" fill="#f6e2ae" opacity=".7"/>
+          <circle cx="760" cy="96" r="52" fill="url(#hmSun)"/>
+          <!-- terraces -->
+          <path d="M0 300 C160 262 320 250 480 276 S800 316 960 276 V430 H0Z" fill="#dfe8d6"/>
+          <path d="M0 322 C160 284 320 274 480 298 S800 338 960 298" fill="none" stroke="#a9c39b"/>
+          <path d="M0 360 C180 332 360 330 540 346 S820 372 960 346 V430 H0Z" fill="#a9c39b" opacity=".55"/>
+          <path d="M0 392 C200 372 420 376 620 388 S860 404 960 390 V430 H0Z" fill="#5e8a63" opacity=".35"/>
+
+          <!-- mesh links -->
+          <g fill="none" stroke="#5e8a63" stroke-width="2" stroke-linecap="round">
+            <path id="l-pl" d="M120 210 L250 300" class="flow"/>
+            <path id="l-ph" d="M120 210 L380 150" class="flow"/>
+            <path id="l-lh" d="M250 300 L380 150" class="flow"/>
+            <path id="l-hs" d="M380 150 L570 285" class="flow"/>
+            <path id="l-hd" d="M380 150 L690 190" class="flow"/>
+            <path id="l-sn" d="M570 285 L810 300" class="flow"/>
+            <path id="l-sd" d="M570 285 L690 190" class="flow"/>
+            <path id="l-dn" d="M690 190 L810 300" class="flow"/>
+            <!-- the link that gets cut -->
+            <path id="l-ls" class="h-direct flow" d="M250 300 L570 285" stroke="#5e8a63"/>
+          </g>
+          <g class="h-cut" aria-hidden="true">
+            <path d="M386 286 l22 -2" stroke="#b8603e" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="410" cy="292" r="14" fill="#fbfaf5" stroke="#b8603e" stroke-width="2"/>
+            <path d="M404 286 l12 12 M416 286 l-12 12" stroke="#b8603e" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- reroute highlight -->
+          <g class="h-alt" fill="none" stroke="#e8b54d" stroke-width="4" stroke-linecap="round" opacity=".9">
+            <path d="M250 300 L380 150 L570 285"/>
+          </g>
+          <!-- movers -->
+          <circle class="mover h-mv-alt" r="6" fill="#15392f"><animateMotion dur="4s" repeatCount="indefinite" path="M250 300 L380 150 L570 285"/></circle>
+          <circle class="mover h-mv-direct" r="6" fill="#15392f"><animateMotion dur="3s" repeatCount="indefinite" path="M250 300 L570 285"/></circle>
+
+          <!-- phone -->
+          <g transform="translate(120 210)">
+            <circle r="46" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <rect x="-14" y="-28" width="28" height="56" rx="6" fill="#15392f"/>
+            <rect x="-10" y="-22" width="20" height="40" rx="2" fill="#d4ed8a"/>
+            <circle cy="23" r="2" fill="#a9c39b"/>
+            <circle cx="-4" cy="-8" r="3" fill="#15392f" opacity=".7"/><circle cx="5" cy="3" r="3" fill="#15392f" opacity=".7"/><path d="M-4 -8 5 3" stroke="#15392f" stroke-width="1.5" opacity=".7"/>
+          </g>
+          <text x="120" y="276" text-anchor="middle" class="svg-label">Phone</text>
+          <!-- laptop -->
+          <g transform="translate(250 300)">
+            <circle r="46" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <rect x="-24" y="-22" width="48" height="30" rx="3" fill="#15392f"/>
+            <rect x="-20" y="-18" width="40" height="22" rx="1" fill="#d4ed8a"/>
+            <path d="M-31 12 H31 L26 18 H-26Z" fill="#15392f"/>
+          </g>
+          <text x="250" y="366" text-anchor="middle" class="svg-label">Laptop</text>
+          <!-- field cell (hub) -->
+          <g transform="translate(380 150)">
+            <circle r="40" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <circle r="24" fill="none" stroke="#5e8a63" stroke-width="2"/>
+            <circle r="13" fill="none" stroke="#5e8a63" stroke-width="2"/>
+            <circle r="5" fill="#15392f"/>
+          </g>
+          <text x="380" y="214" text-anchor="middle" class="svg-label">Cell</text>
+          <!-- server tower -->
+          <g transform="translate(570 285)">
+            <circle r="46" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <rect x="-17" y="-30" width="34" height="60" rx="4" fill="#15392f"/>
+            <path d="M-11 -20 H11 M-11 -10 H11 M-11 0 H11" stroke="#a9c39b" stroke-width="2"/>
+            <circle cx="9" cy="18" r="3" fill="#d4ed8a"/>
+          </g>
+          <text x="570" y="350" text-anchor="middle" class="svg-label">Server node</text>
+          <!-- far cell -->
+          <g transform="translate(690 190)">
+            <circle r="34" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <circle r="20" fill="none" stroke="#5e8a63" stroke-width="2"/>
+            <circle r="9" fill="none" stroke="#5e8a63" stroke-width="2"/>
+            <circle r="4" fill="#15392f"/>
+          </g>
+          <text x="690" y="244" text-anchor="middle" class="svg-label">Cell</text>
+          <!-- solar node -->
+          <g transform="translate(810 300)">
+            <circle r="46" fill="#fbfaf5" stroke="#d3d8c9"/>
+            <path d="M-26 -4 L-6 -22 H26 L8 -4Z" fill="#2b5d4d" stroke="#15392f"/>
+            <path d="M-16 -13 L12 -13 M-8 -22 L-14 -4 M8 -22 L2 -4" stroke="#a9c39b" stroke-width="1"/>
+            <path d="M-2 -4 V14" stroke="#15392f" stroke-width="3"/>
+            <rect x="-14" y="14" width="28" height="12" rx="3" fill="#15392f"/>
+            <circle cx="-6" cy="20" r="2" fill="#e8b54d"/>
+          </g>
+          <text x="810" y="366" text-anchor="middle" class="svg-label">Solar node</text>
+          <text x="22" y="408" class="svg-label">Illustrative mesh</text>
+        </svg>
+      </div>
+      <p class="note">With reduced motion enabled, the picture holds the rerouted path through the field cell.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="block block-tight" aria-labelledby="spec-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Scale spectrum</span><h2 id="spec-title">One engine, five rungs.</h2></div>
+      <p class="lede">The current implementations start with a local owner. Each wider profile has its own operating requirements.</p>
+    </div>
+    <ol class="spectrum reveal" role="list">
+      <li class="card">
+        <span class="mono step-n">01</span>
+        <h3>Phone</h3>
+        <span class="badge badge-aim">Aim</span>
+        <p>A constrained embedded profile for phones is a design goal.</p>
+        <div class="pair"><div><span class="badge badge-today">Today</span><p>The browser Bembe demo runs the prototype database engine as WebAssembly.</p></div></div>
+      </li>
+      <li class="card">
+        <span class="mono step-n">02</span>
+        <h3>Laptop or desktop</h3>
+        <span class="badge badge-today">Today</span>
+        <p>The prototype Zig API opens a local store in your process. The C kernel supports local object, map and receipt operations.</p>
+        <div class="pair"><div><span class="badge badge-today">Today</span><p>Both profiles use local directories and operate within their declared limits.</p></div></div>
+      </li>
+      <li class="card">
+        <span class="mono step-n">03</span>
+        <h3>Dedicated server node</h3>
+        <span class="badge badge-today">Today</span>
+        <p>One prototype service process owns each store and accepts local requests over loopback HTTP.</p>
+        <div class="pair"><div><span class="badge badge-dev">Gated</span><p>Hosted operation requires its own qualification.</p></div></div>
+      </li>
+      <li class="card">
+        <span class="mono step-n">04</span>
+        <h3>Field of cells</h3>
+        <span class="badge badge-design">Design</span>
+        <p>Federation among independently owned cells and explicit coordination for work that spans them.</p>
+        <div class="pair"><div><span class="badge badge-dev">Experimental</span><p>A fixed roster exercises majority recovery under one supervisor.</p></div></div>
+      </li>
+      <li class="card">
+        <span class="mono step-n">05</span>
+        <h3>The new internet</h3>
+        <span class="badge badge-aim">Aim</span>
+        <p>Long-term recovery, post-quantum hybrid privacy, consent-based sharing and contributed computing.</p>
+        <div class="pair"><div><span class="badge badge-aim">Aim</span><p>The whitepapers describe these design goals.</p></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block dark" aria-labelledby="pr-title" id="principles">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Survival principles</span><h2 id="pr-title">Assume the network will break.</h2></div>
+      <p class="lede">These rules guide the network design. The supervised experiment tests how a fixed roster decides and recovers one transaction history.</p>
+    </div>
+    <ul class="ticks reveal">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="24" height="24" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><div><b>Cells own their publication authority.</b><span>In the design, each cell has its own publication authority. Independent cells can progress within that authority.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="24" height="24" focusable="false"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg><div><b>Cross-cell atomicity only by explicit coordination.</b><span>Work spanning cells requires a separate coordination agreement with its own authority and failure rules.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="24" height="24" focusable="false"><path d="M3 12h7M14 12h7M10 7l4 10"/></svg><div><b>Partitions are expected.</b><span>The design distinguishes attached, partitioned, detached and fenced operation. A fixed-roster write needs a majority of the enrolled voters.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="24" height="24" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/></svg><div><b>Revocation cannot erase received copies.</b><span>Revocation controls future delivery. Peers may retain copies they already hold.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="24" height="24" focusable="false"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><div><b>Unknown is reported as unknown.</b><span>An unconfirmed decision can already have a durable vote or a majority. Retry with the original request and obtain a fresh confirmation.</span></div></li>
+    </ul>
+    <figure class="principle-quote reveal">
+      <blockquote class="principle">Network resilience depends on <em>independent failure domains</em> and a verified recovery path.</blockquote>
+      <figcaption class="mono">A requirement for independent cells</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block mist" id="sim" aria-labelledby="sim-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Interactive, illustrative</span><h2 id="sim-title">Cut a link. Watch it route around.</h2></div>
+      <p class="lede">Take a node offline or cut a link to see which nodes remain reachable in the example graph.</p>
+    </div>
+    <div class="sim reveal">
+      <div class="frame">
+        <div class="bar mono"><span><b>Simulation</b> · path-finding on an example graph</span><span class="badge badge-design">Design</span></div>
+        <div class="sim-ctl">
+          <label for="sim-target" class="mono">Phone sends to</label>
+          <select id="sim-target"></select>
+          <button class="btn btn-ghost btn-small" type="button" id="sim-reset">Reset</button>
+          <button class="btn btn-lime btn-small" type="button" id="sim-rand">Cut a random link</button>
+        </div>
+        <div class="scroll-x">
+          <svg id="sim-svg" viewBox="0 0 720 410" role="group" aria-label="Interactive node graph. Use the buttons below to cut links or take nodes offline." style="min-width:560px"></svg>
+        </div>
+        <p id="sim-status" class="sim-status" role="status" aria-live="polite"></p>
+        <p class="note">This simulation shows reachability. Select a node or link, or use the toggles.</p>
+      </div>
+      <div class="sim-toggles">
+        <fieldset><legend class="mono">Nodes</legend><div id="sim-nodes" class="tgl"></div></fieldset>
+        <fieldset><legend class="mono">Links</legend><div id="sim-links" class="tgl"></div></fieldset>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="profiles" aria-labelledby="prof-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Cell profiles</span><h2 id="prof-title">Operating profiles and guarantees</h2></div>
+      <p class="lede">A profile states the operating limits and guarantees for one deployment mode.</p>
+    </div>
+    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Cell profiles table, scrolls sideways on small screens">
+      <table class="prof-table">
+        <thead><tr><th scope="col">Profile</th><th scope="col">What it is for</th><th scope="col">Stance on guarantees</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Transient RAM</th><td>Hot scratch state and reconstructible caches.</td><td>Volatile. No durability promise by design.</td><td><span class="badge badge-today">Today</span> <span class="muted">bounded</span></td></tr>
+          <tr><th scope="row">Embedded durable local</th><td>An application store in your own process.</td><td>Durable acknowledgement covers process crashes on the supported local profile. Physical power-loss qualification is pending.</td><td><span class="badge badge-today">Today</span> <span class="muted">local</span></td></tr>
+          <tr><th scope="row">Browser / WASM</th><td>The engine in a page or worker, with a bounded working set.</td><td>Declared constrained profile. Browser persistence is unqualified.</td><td><span class="badge badge-today">Today</span> <span class="muted">demo, ephemeral</span></td></tr>
+          <tr><th scope="row">Dedicated node</th><td>A dedicated process for each store.</td><td>The prototype accepts requests from local clients.</td><td><span class="badge badge-today">Today</span> <span class="muted">local prototype</span></td></tr>
+          <tr><th scope="row">Disconnected mergeable peer</th><td>A device that works offline and rejoins later.</td><td>Merge after rejoin. Exploratory portable-cell design.</td><td><span class="badge badge-design">Design</span></td></tr>
+          <tr><th scope="row">Supervised fixed-roster recovery</th><td>The supervisor pins the selected base and stages the candidate privately.</td><td>Each new voter verifies and retains the data before accepting. The leader and a majority are required. A read-only follower obtains a fresh majority pin and resolves the original receipt.</td><td><span class="badge badge-dev">Experimental</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="facts light-facts reveal" style="margin-top:40px">
+      <div class="fact"><div class="big">3</div><h3>Enrolled voters</h3><p>The supervised recovery fixture gives each voter a private durable journal.</p></div>
+      <div class="fact"><div class="big">2</div><h3>Voters for a majority</h3><p>Two of the three enrolled voters are required in the fixture. The roster defines the threshold even while a voter is unavailable.</p></div>
+      <div class="fact"><div class="big">5</div><h3>Supervised recovery rounds</h3><p>The process test exercises restart, stale leadership refusal, bounded repair and a new election.</p></div>
+      <div class="fact"><div class="big">4 GiB</div><h3>Interrupted transfer fixture</h3><p>An Apple silicon Mac and an x86-64 Linux host verified a synthetic object in 513 parts over an SSH test stream. A retry of completion sent zero payload bytes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="security" aria-labelledby="sec-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Security direction</span><h2 id="sec-title">Security work for the network</h2></div>
+      <p class="lede">Development source tests authenticated peer sessions, enrolled devices and bounded delivery. The supervised voter fixture uses a separate test channel. Production transport qualification is pending.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <article class="card"><h3>Tested peer sessions</h3><span class="badge badge-dev">Experimental</span><p>The peer adapter uses signed device declarations and enforces byte allowances and current grants. Paired Mac and Linux tests exercised receipt transfer, reconnect and exact replay.</p><p>The paired tests used supervised SSH streams and test keys.</p></article>
+      <article class="card"><h3>Hybrid key exchange</h3><span class="badge badge-dev">Experimental</span><p>The development handshake combines X25519 and ML-KEM-768. Ed25519 and ML-DSA-65 sign device declarations.</p><p>Private discovery and production key custody remain design and qualification work.</p></article>
+      <article class="card"><h3>Consent-based sharing</h3><span class="badge badge-design">Design</span><p>The design gives each grant a scope and expiry.</p><p>The recipient checks current permission at delivery.</p></article>
+      <article class="card"><h3>Contributed compute</h3><span class="badge badge-design">Design</span><p>ADR-019 sketches grants, leases, reservations and result verification for work done on other people's nodes.</p><p>A voter needs separate enrollment and independent custody.</p></article>
+      <article class="card"><h3>Continuity through 2077</h3><span class="badge badge-aim">Aim</span><p>A target of continuity through compatibility, migration and recovery, with creator-independent handoff.</p><p>The current owner controls succession and authorizes recovery.</p></article>
+      <article class="card"><h3>Recovery across independent storage</h3><span class="badge badge-aim">Aim</span><p>Development source exercises durable recovery and supervised quorum decisions.</p><p>Deployments require evidence for independent storage, recovery and transport.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="roadmap" aria-labelledby="rd-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Gates to the mesh</span><h2 id="rd-title">Earn each step before the next.</h2></div>
+      <p class="lede">Production deployment requires qualification for the carrier, custody, recovery and deployment targets.</p>
+    </div>
+    <ol class="gates reveal" role="list">
+      <li><span class="mono">Gate 1</span><h3>Core and security first</h3><p>Qualify transaction and recovery behavior on the intended platforms, with retention and resource limits measured there.</p><span class="badge badge-dev">In development</span></li>
+      <li><span class="mono">Gate 2</span><h3>Supervised voter processes</h3><p>A local test transfers verified data across private processes. Its test frames are unauthenticated. Production peer transport requires separate qualification.</p><span class="badge badge-dev">Experimental</span></li>
+      <li><span class="mono">Gate 3</span><h3>Disconnect and rejoin</h3><p>Exercise stale-member refusal, rejoin and any convergence rules of the selected profile. A majority is required for fixed-roster decisions.</p><span class="badge badge-design">Design</span></li>
+      <li><span class="mono">Gate 4</span><h3>Replay and revocation</h3><p>Local tests revoke grants during transfer and at voter publication, then retry the exact decision.</p><span class="badge badge-dev">Experimental</span></li>
+      <li><span class="mono">Gate 5</span><h3>Recovery</h3><p>Qualify rebuilds across independent storage and check exact receipts after interrupted publication and recovery.</p><span class="badge badge-design">Design</span></li>
+    </ol>
+    <p class="note">The <a href="/docs/changelog/">development changelog</a> records the supervised protocol. Production majority recovery remains disabled.</p>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="cl-title">
+  <div class="wrap reveal">
+    <span class="eyebrow">Keep going</span>
+    <h2 id="cl-title">Read the architecture and evidence.</h2>
+    <p class="lede">The architecture describes the local write path. The evidence records the workloads, models and tested limits.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/architecture/">Read the architecture <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      <a class="btn btn-ghost" href="/evidence/">Check the evidence</a>
+    </div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C240 50 480 40 720 70 S1200 110 1440 70 V160 H0Z" fill="#dfe8d6"/>
+    <path d="M0 120 C260 92 520 96 760 112 S1220 132 1440 108 V160 H0Z" fill="#a9c39b"/>
+  </svg>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-12-30">2026-12-30</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/network.js" defer></script>
+</body>
+</html>

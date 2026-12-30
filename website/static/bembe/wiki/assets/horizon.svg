@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 256" width="1120" height="256" role="img" aria-labelledby="horizon-title horizon-desc">
+<title id="horizon-title">Eight islands on the horizon</title>
+<desc id="horizon-desc">From left to right: one server node, three small nodes, four micro nodes. Each is represented by an island silhouette and a light over water. Kinds follow V1-NODES section 2. These are illustrative symbols, not live node status, island counts or network topology; the laptop is not a ninth island here.</desc>
+<defs><linearGradient id="horizon-sea" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#214b49"/><stop offset="1" stop-color="#0d1f1c"/></linearGradient></defs>
+<path fill="#0d1f1c" d="M0 0h1120v256H0z"/>
+<path fill="url(#horizon-sea)" d="M0 122h1120v134H0z"/>
+<path d="M0 122h1120" stroke="#7fd0d8" stroke-opacity=".25"/>
+
+<g id="horizon-node-1" data-kind="server" transform="translate(70 0)">
+<title>server</title>
+<path d="M-52 122v-8h8v-6h18v-8h18v-18h16v8h9v16h27v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-52 120h104" stroke="#f1cf6b" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 48v-12m-6 6h12" stroke="#f1cf6b" stroke-width="2"/>
+<circle cx="0" cy="42" r="14" fill="none" stroke="#f1cf6b" stroke-opacity=".18"/>
+<path d="M-46 132h92m-82 10h72m-62 10h52" stroke="#f1cf6b" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">server</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">01</text>
+</g>
+<g id="horizon-node-2" data-kind="small" transform="translate(210 0)">
+<title>small 1</title>
+<path d="M-40 122v-8h8v-6h12v-8h12v-10h16v8h5v8h19v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-40 120h80" stroke="#a8d672" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 64v-12m-6 6h12" stroke="#a8d672" stroke-width="2"/>
+<circle cx="0" cy="58" r="14" fill="none" stroke="#a8d672" stroke-opacity=".18"/>
+<path d="M-34 132h68m-58 10h48m-38 10h28" stroke="#a8d672" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">small 1</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">02</text>
+</g>
+<g id="horizon-node-3" data-kind="small" transform="translate(350 0)">
+<title>small 2</title>
+<path d="M-40 122v-8h8v-6h12v-8h12v-10h16v8h5v8h19v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-40 120h80" stroke="#a8d672" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 64v-12m-6 6h12" stroke="#a8d672" stroke-width="2"/>
+<circle cx="0" cy="58" r="14" fill="none" stroke="#a8d672" stroke-opacity=".18"/>
+<path d="M-34 132h68m-58 10h48m-38 10h28" stroke="#a8d672" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">small 2</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">03</text>
+</g>
+<g id="horizon-node-4" data-kind="small" transform="translate(490 0)">
+<title>small 3</title>
+<path d="M-40 122v-8h8v-6h12v-8h12v-10h16v8h5v8h19v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-40 120h80" stroke="#a8d672" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 64v-12m-6 6h12" stroke="#a8d672" stroke-width="2"/>
+<circle cx="0" cy="58" r="14" fill="none" stroke="#a8d672" stroke-opacity=".18"/>
+<path d="M-34 132h68m-58 10h48m-38 10h28" stroke="#a8d672" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">small 3</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">04</text>
+</g>
+<g id="horizon-node-5" data-kind="micro" transform="translate(630 0)">
+<title>micro 1</title>
+<path d="M-28 122v-8h8v-6h6v-8h6v-2h16v8h1v0h11v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-28 120h56" stroke="#7fd0d8" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 76v-12m-6 6h12" stroke="#7fd0d8" stroke-width="2"/>
+<circle cx="0" cy="70" r="14" fill="none" stroke="#7fd0d8" stroke-opacity=".18"/>
+<path d="M-22 132h44m-34 10h24m-14 10h8" stroke="#7fd0d8" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">micro 1</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">05</text>
+</g>
+<g id="horizon-node-6" data-kind="micro" transform="translate(770 0)">
+<title>micro 2</title>
+<path d="M-28 122v-8h8v-6h6v-8h6v-2h16v8h1v0h11v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-28 120h56" stroke="#7fd0d8" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 76v-12m-6 6h12" stroke="#7fd0d8" stroke-width="2"/>
+<circle cx="0" cy="70" r="14" fill="none" stroke="#7fd0d8" stroke-opacity=".18"/>
+<path d="M-22 132h44m-34 10h24m-14 10h8" stroke="#7fd0d8" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">micro 2</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">06</text>
+</g>
+<g id="horizon-node-7" data-kind="micro" transform="translate(910 0)">
+<title>micro 3</title>
+<path d="M-28 122v-8h8v-6h6v-8h6v-2h16v8h1v0h11v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-28 120h56" stroke="#7fd0d8" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 76v-12m-6 6h12" stroke="#7fd0d8" stroke-width="2"/>
+<circle cx="0" cy="70" r="14" fill="none" stroke="#7fd0d8" stroke-opacity=".18"/>
+<path d="M-22 132h44m-34 10h24m-14 10h8" stroke="#7fd0d8" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">micro 3</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">07</text>
+</g>
+<g id="horizon-node-8" data-kind="micro" transform="translate(1050 0)">
+<title>micro 4</title>
+<path d="M-28 122v-8h8v-6h6v-8h6v-2h16v8h1v0h11v8h8v8z" fill="#315d4d" shape-rendering="crispEdges"/>
+<path d="M-28 120h56" stroke="#7fd0d8" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 76v-12m-6 6h12" stroke="#7fd0d8" stroke-width="2"/>
+<circle cx="0" cy="70" r="14" fill="none" stroke="#7fd0d8" stroke-opacity=".18"/>
+<path d="M-22 132h44m-34 10h24m-14 10h8" stroke="#7fd0d8" stroke-opacity=".2" stroke-width="2"/>
+<text x="0" y="202" fill="#eaf2dc" text-anchor="middle" font-family="Manrope, ui-rounded, system-ui, sans-serif" font-size="20">micro 4</text>
+<text x="0" y="228" fill="#9db8a4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">08</text>
+</g>
+</svg>

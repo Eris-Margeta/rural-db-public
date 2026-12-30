@@ -1,0 +1,11 @@
+/* TEAM */
+Creator: Eris Margeta Kurdali
+Publisher: TEJL - tvornica elektroničkih jedinica i logike
+Website: https://tejl.com/
+Website: https://tejl.hr/
+
+/* SITE */
+Project: RURAL
+Standards: HTML5, CSS, JavaScript
+Generator: Python
+Server: Go

@@ -1,0 +1,27 @@
+
+<link rel="canonical" href="https://www.rural.internet.technology/bembe/">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:title" content="BEMBE — a little world in RURAL">
+<meta property="og:description" content="A tiny civilization whose entire world is a record store in the RURAL database engine.">
+<meta property="og:url" content="https://www.rural.internet.technology/bembe/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/bembe-og.gif?v=201ad4e5587e492e">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · BEMBE — a little world in RURAL">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/bembe-og.png?v=49cd820500960723">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · BEMBE — a little world in RURAL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/bembe-twitter.png?v=69a034cc9449d232">
+<meta name="twitter:image:alt" content="RURAL · BEMBE — a little world in RURAL">
+<meta name="twitter:title" content="BEMBE — a little world in RURAL">
+<meta name="twitter:description" content="A tiny civilization whose entire world is a record store in the RURAL database engine.">
+<meta name="dcterms.modified" content="2026-12-30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/bembe/#webpage","url":"https://www.rural.internet.technology/bembe/","name":"BEMBE \u2014 a little world in RURAL","description":"A tiny civilization whose entire world is a record store in the RURAL database engine.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/bembe/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/bembe/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"BEMBE","item":"https://www.rural.internet.technology/bembe/"}]}]}</script>
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">

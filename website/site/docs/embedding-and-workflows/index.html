@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedding and application workflows · RURAL</title>
+<meta name="description" content="The embedded directory API, owned outcomes and current evidence boundaries.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-10-12">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/docs/embedding-and-workflows/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Embedding and application workflows · RURAL">
+<meta property="og:description" content="The embedded directory API, owned outcomes and current evidence boundaries.">
+<meta property="og:url" content="https://www.rural.internet.technology/docs/embedding-and-workflows/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.gif?v=64c908023ed3d9a6">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.png?v=670ae66a779be094">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/docs-twitter.png?v=0537886ac5e296f4">
+<meta name="twitter:image:alt" content="RURAL · Documentation">
+<meta name="twitter:title" content="Embedding and application workflows · RURAL">
+<meta name="twitter:description" content="The embedded directory API, owned outcomes and current evidence boundaries.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/docs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/docs/embedding-and-workflows/#webpage","url":"https://www.rural.internet.technology/docs/embedding-and-workflows/","name":"Embedding and application workflows \u00b7 RURAL","description":"The embedded directory API, owned outcomes and current evidence boundaries.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/docs/embedding-and-workflows/#breadcrumb"},"dateModified":"2026-10-12"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/docs/embedding-and-workflows/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://www.rural.internet.technology/docs/"},{"@type":"ListItem","position":3,"name":"Embedding and application workflows","item":"https://www.rural.internet.technology/docs/embedding-and-workflows/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+<!-- Generated from docs/prototype/embedded.md; sha256=02584c97ec5bcb7a24a55bf24168fdc89b1c710d3e2ac61e42a77d2e3d9a1bfb. Do not edit. -->
+<div class="wrap docs"><nav class="docs-side" aria-label="Documentation"><ul><li><a href="/docs/">All documentation</a></li></ul><h4>Start here</h4><ul><li><a href="/docs/current-build/">Current build and release status</a></li><li><a href="/docs/introduction/">Introduction</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/docs/development-setup/">Development setup</a></li><li><a href="/docs/project-status/">Project status and limits</a></li><li><a href="/docs/roadmap/">Roadmap</a></li></ul><h4>Data and workspaces</h4><ul><li><a href="/docs/documents-and-crud/">Documents, models and CRUD</a></li><li><a href="/docs/queries-and-graphs/">SQL, typed queries and graph views</a></li><li><a href="/docs/numeric-and-ram/">Numeric values and RAM</a></li><li><a href="/docs/embedding-and-workflows/" aria-current="page">Embedding and application workflows</a></li><li><a href="/docs/worlds-and-branches/">Snapshots and branches</a></li><li><a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><a href="/docs/oracle-and-mcp/">Oracle and MCP</a></li></ul><h4>Operations</h4><ul><li><a href="/docs/durability-and-recovery/">Durability and recovery</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/backup-and-portability/">Backup and portability</a></li></ul><h4>Internals</h4><ul><li><a href="/docs/architecture/">Architecture overview</a></li><li><a href="/docs/persistent-map/">Persistent map</a></li><li><a href="/docs/state-engine/">Prepared state engine</a></li><li><a href="/docs/journal-and-framing/">Journal and framing</a></li></ul><h4>Reference</h4><ul><li><a href="/docs/local-development-protocol/">Local development protocol</a></li><li><a href="/docs/dependency-contract/">Dependency contract</a></li><li><a href="/docs/kernel-api-2-1/">Root 2.1 kernel API</a></li><li><a href="/docs/changelog/">Changelog</a></li></ul><h4>Research and evidence</h4><ul><li><a href="/docs/holy-trinity/">Holy Trinity testing</a></li><li><a href="/docs/mathematical-foundations/">Mathematical foundations</a></li><li><a href="/docs/prototype-import-evidence/">Real-project import exercise</a></li></ul><h4>Whitepaper</h4><ul><li><a href="/docs/whitepaper-storage/">Storage, execution and distribution for a visible world</a></li><li><a href="/docs/whitepaper-privacy/">Privacy, identity and the loom</a></li><li><a href="/docs/whitepaper/">The visible world: crystals, computation and earned value</a></li><li><a href="/docs/whitepaper-continuity/">RURAL that keeps running</a></li><li><a href="/docs/whitepaper-wallets/">Agent wallets and accountable settlement</a></li></ul></nav><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Data and workspaces</span></nav><div class="doc-status"><span class="badge badge-dev">In development</span></div><h1>Embedding and application workflows</h1><p class="lede">The embedded directory API, owned outcomes and current evidence boundaries.</p>
+<h2 id="evidence-and-edition-boundary">Evidence and edition boundary<a class="anchor" href="#evidence-and-edition-boundary" aria-label="Link to Evidence and edition boundary">#</a></h2>
+<p>12 October 2026 reconciliation (T-R105): the implementation opens a parent directory and child name through <code>Database.open</code>; the PF11 contract explicitly calls this directory edition implemented without accepting PF11 performance or the milestone. The signature freeze describes Zig API 1.0, with no C ABI or calling-convention stability across compiler upgrades (PF11 contract).</p>
+<p>Qualification status remains contradictory: the retained PF11 evidence says “running” and dependent on PF10, while the 28 September NEXT-GEN review says “deferred” despite substantial code. Neither supplies current registry acceptance here; the backlog B02 leaves PF10&#x27;s sorted-query numerical gate and PF11 status open. The retained evidence reports a corrected 29/29 PF11 run and 836/836 full-suite run, but explicitly disclaims performance qualification; those historical counts are not a fresh execution result (PF11 evidence). The current PF11 fixture contains lifetime, retry/restart, uncertainty, callback-collision and concurrent drain checks; the 12 October baseline records that native tests never launched because the guard lock was denied.</p>
+<p>“Main-file edition is later” is the boundary of this directory API (PF11 contract), not an acceptance statement for later storage work. The public portable-cells design distinguishes sealed export, active embedded storage and a separately qualified active single-file format; it labels itself exploratory. The <a href="/docs/project-status/">capability map</a> records later native paged/recovery subsets with surviving whole-profile limits, which do not establish an active-file callable contract for this API. A matching public active-file API/qualification receipt is an explicit gap in this reading set (backlog B02/B13 and ER11); a live main-file copy cannot be treated as a qualified backup on this evidence (portable-cells design).</p>
+<p>Related gates remain separate: formal refinement leaves current receipt-repair closure unknown; <a href="/docs/oracle-and-mcp/">MCP</a> leaves catalog/context/expand/transact unsupported; collection feeds qualify bounded native polling without durable subscriptions; and the UBI consumer guide retains actual corpus, live recovery and D13/D14 foreign-binding/native-host proof obligations. None is closed by directory embedding (backlog B15/B04/B19/B17/B35). Public replacements for the archived ADR-008 and canonical status/active-file records remain explicit link/evidence gaps; this guide publishes no private archive content (backlog B42).</p>
+<h2 id="handle-and-outcome-contract">Handle and outcome contract<a class="anchor" href="#handle-and-outcome-contract" aria-label="Link to Handle and outcome contract">#</a></h2>
+<p>The following usage rules follow the PF11 stage and lifetime contract and implementation; their checks are expressed in the PF11 fixture.</p>
+<p><code>open</code> takes a caller-owned parent <code>std.Io.Dir</code> and a child directory name, the same shape as <code>Database.open</code>. Calls are trusted and local. There is no listener, socket, or <code>dispatch</code>. <code>state.Context</code> checks freshness and grants nothing. This is one of two entry paths into the <strong>same</strong> engine; the other is the owning local server. Remote clients must not open these directory files over a network filesystem (ADR-008).</p>
+<p>The caller owns the allocator and <code>std.Io</code>. Both outlive the handle and every retained snapshot, row, inventory, and pin. The allocator must allow concurrent frees. <code>open</code> fills the caller handle in place. A failed open leaves that slot unpublished. The caller keeps the handle allocated and unmoved until <code>close</code> has returned and every concurrent call on that handle has returned. <code>drain</code> does not end that duty. A zero admitted count means admitted calls have reached their decrement, not that those calls have returned. The entry increment, the closed-flag load, the closed-flag stores in <code>close</code> and <code>drain</code>, and the idle load are sequentially consistent, so a call that still sees the handle open cannot overlap <code>Database.close</code> with an idle load that already saw zero. Do not copy or move the handle.</p>
+<p>The handle admits calls, drains them, and completes <code>close</code> once. <code>drain</code> refuses new work and waits until the admitted count is zero. <code>close</code> does that and then calls <code>Database.close</code> once. A concurrent <code>close</code> shares that completion and does not join another thread. <code>close</code> and <code>drain</code> return void, finish the drain, and do not abandon the owned database. <code>Database.close</code> is not a stop signal and takes no new locks here. Snapshots the caller already holds stay usable after <code>close</code> while the allocator lives.</p>
+<p><code>open</code> is only for unpublished storage or a slot whose <code>close</code> has finished. <code>database</code> and <code>service</code> are in-place storage. Calling them directly is outside this API and is not joined with <code>close</code>.</p>
+<p>Same-thread reentry of any embedded call from a hook, group <code>prepare</code>, or query checkpoint, including <code>close</code> and <code>drain</code>, is a caller precondition violation. The before-append hook cannot fail, allocate, or perform I/O. Group <code>prepare</code> and query <code>checkpoint</code> remain <code>anyerror</code>. A returned name equal to <code>RecoveryRequired</code>, <code>AppendOutcomeUnknown</code>, or <code>PublicationOutcomeUnknown</code> does not prove journal state.</p>
+<p>Reads are <code>success</code> or <code>failure</code>. A null <code>get</code> is success. Mutations are <code>committed</code>, <code>replayed</code>, <code>rejected</code>, or <code>unknown</code>. The first two carry the returned receipt. Backups are <code>published</code>, <code>rejected</code>, or <code>unknown</code>. Every failure and every mutation <code>unknown</code> carries <code>no_effect</code> and <code>attempt_admitted</code> (<code>unproven</code>, <code>yes</code>, or <code>no</code>). Those facts come from the proven stage. An error name does not choose them. A kernel name outside the contract table stays category <code>unknown</code>. The diagnostic keeps the raw name and is not a caller switch.</p>
+<p><code>committed</code> and <code>replayed</code> are both successful receipts for the same request bytes. A later head, a different request id, or any other changed field is a different command and is not a replay. Retry an <code>unknown</code> result with the original identity. <code>rejected</code> means this attempt is absent. It does not clear an earlier unresolved request, and it is not permission to mint a new identity for that request.</p>
+<p>Group <code>Outcome.unknown</code> carries <code>?anyerror</code>. The append-error path passes that error through, so the public diagnostic names it. The last-sequence mismatch passes null, and the diagnostic stays empty. Do not label the mismatch <code>AppendOutcomeUnknown</code>.</p>
+<p>Open-time <code>RecoveryRequired</code>, before a live handle, is <code>OpenFailed</code>. The recovery fence on a live call is disposition <code>unknown</code>, operation <code>recovery</code>, with <code>no_effect=yes</code> and <code>attempt_admitted=yes</code>. That attempt did not append. The prior logical request stays unresolved.</p>
+<p><code>query</code> keeps one snapshot and the full bounded result. <code>next</code> borrows one row and does not allocate. The caller serializes <code>next</code>, <code>cancel</code>, and <code>deinit</code>. The first release wins. After release, <code>cursorNext</code> is category <code>unknown</code> with diagnostic <code>CursorReleased</code>.</p>
+<p>Callable names are the tracked signature freeze. Stage tables and fact rules are the PF11 contract, which retains the later main-file boundary and disclaims performance qualification.</p>
+<h2 id="example-commands">Example commands<a class="anchor" href="#example-commands" aria-label="Link to Example commands">#</a></h2>
+<p>Build targets are defined in build.zig; the example, adapter, no-listener checker and service-trace checker define the behaviors described below. These commands are reproduction instructions, not a record of execution in this slice (12 October baseline).</p>
+<p>Compile through the repository build guard, Zig 0.16.0, ReleaseSafe, one job:</p>
+<pre><code class="language-text">python3 scripts/build_guard.py -- zsh scripts/zig.sh build build-embedded-example -Doptimize=ReleaseSafe -j1
+python3 scripts/build_guard.py -- zsh scripts/zig.sh build build-embedded-adapter -Doptimize=ReleaseSafe -j1
+</code></pre>
+<p>The example takes an existing parent directory and a new child name. It writes the child store and prints nothing on success:</p>
+<pre><code class="language-text">zig-out/bin/rural-embedded-example PARENT CHILD
+</code></pre>
+<p>Independent no-listener proof (requires the installed example binary):</p>
+<pre><code class="language-text">python3 scripts/check_embedded_example.py
+</code></pre>
+<p>Embedded versus sole-owner service logical create/get/replay parity (requires <code>rural</code> and <code>rural-embedded-trace</code>):</p>
+<pre><code class="language-text">python3 scripts/build_guard.py -- zsh scripts/zig.sh build build-embedded-trace -Doptimize=ReleaseSafe -j1
+python3 scripts/check_embedded_service_trace.py
+</code></pre>
+<p>The adapter takes one disposable directory. It prints one JSON object. <code>signatures</code> is 24 and <code>verified</code> is true only after every signature from <code>checkVersion</code> through <code>backupCreate</code> has run. The <code>*_ns</code> fields are clocks around those calls. They are not a performance result.</p>
+<pre><code class="language-text">zig-out/bin/rural-embedded-adapter --profile DISPOSABLE_DIRECTORY
+</code></pre>
+<p>Packet tests, also one guarded job, and not a load profile:</p>
+<pre><code class="language-text">python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-performance -Dperf-packet=PF11 -Doptimize=ReleaseSafe -j1
+python3 scripts/build_guard.py -- zsh scripts/zig.sh build test-performance -Dperf-packet=PF07 -Doptimize=ReleaseSafe -j1
+</code></pre><nav class="doc-pager" aria-label="Previous and next"><a class="prev" href="/docs/numeric-and-ram/"><span>Previous</span>Numeric values and RAM</a><a class="next" href="/docs/worlds-and-branches/"><span>Next</span>Snapshots and branches</a></nav></article><aside class="toc" aria-label="On this page"><h4>On this page</h4><ul><li><a href="#evidence-and-edition-boundary">Evidence and edition boundary</a></li><li><a href="#handle-and-outcome-contract">Handle and outcome contract</a></li><li><a href="#example-commands">Example commands</a></li></ul></aside></div>
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-10-12">2026-10-12</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and release status · RURAL</title>
+<meta name="description" content="Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-12-30">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/evidence/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Evidence and release status · RURAL">
+<meta property="og:description" content="Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB.">
+<meta property="og:url" content="https://www.rural.internet.technology/evidence/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/evidence-og.gif?v=63dd0fd595ad126b">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · What the tests show.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/evidence-og.png?v=20a21aa276495789">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · What the tests show.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/evidence-twitter.png?v=64d5d0cc87bcba0d">
+<meta name="twitter:image:alt" content="RURAL · What the tests show.">
+<meta name="twitter:title" content="Evidence and release status · RURAL">
+<meta name="twitter:description" content="Check Rural’s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/evidence.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/evidence/#webpage","url":"https://www.rural.internet.technology/evidence/","name":"Evidence and release status \u00b7 RURAL","description":"Check Rural\u2019s kernel releases, transaction recovery, test counts, measured I/O limits and dated comparisons with SQLite and SurrealDB.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/evidence/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/evidence/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Evidence","item":"https://www.rural.internet.technology/evidence/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/" aria-current="page">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/" aria-current="page">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero" aria-labelledby="ev-title">
+  <svg class="ev-hero-art" viewBox="0 0 520 300" fill="none" aria-hidden="true" data-motion>
+    <path d="M0 270c80-40 150-30 230-60s150-50 290-30v120H0Z" fill="#dfe8d6"/>
+    <path d="M0 292c90-30 170-20 250-44s160-36 270-18v70H0Z" fill="#a9c39b" opacity=".7"/>
+    <circle cx="400" cy="90" r="46" fill="#e8b54d" opacity=".85"/>
+    <circle class="breathe" cx="400" cy="90" r="64" stroke="#e8b54d" stroke-width="1.5" opacity=".5"/>
+    <g stroke="#15392f" stroke-width="2" stroke-linecap="round">
+      <path d="M120 250V150M120 190c0-30 20-44 46-46M120 170c0-24-16-36-40-38"/>
+      <path d="M250 230V140M250 176c0-26 18-38 42-40M250 160c0-20-14-30-34-32"/>
+    </g>
+    <g fill="#5e8a63"><circle cx="166" cy="144" r="5"/><circle cx="80" cy="132" r="5"/><circle cx="292" cy="136" r="5"/><circle cx="216" cy="128" r="5"/></g>
+  </svg>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span>/</span><span>Evidence</span></nav>
+    <h1 id="ev-title">What the tests show.</h1>
+    <p class="lede">The local kernel recovers acknowledged writes after a process crash. Read the results for each build, see what the tests leave open and check which versions to avoid.</p>
+    <div class="ev-jump" aria-label="On this page">
+      <a href="#status">Status</a><a href="#formal">Formal models</a><a href="#benchmarks">Benchmarks</a><a href="#compare">Comparison</a><a href="#roadmap">Roadmap</a><a href="#changelog">Changelog</a>
+    </div>
+    <div class="facts light-facts ev-facts reveal">
+      <div class="fact"><div class="big">0.0.44</div><h3>Version</h3><p>Local service version. Kernel tags follow a separate sequence.</p></div>
+      <div class="fact"><div class="big">Open</div><h3>Acceptance</h3><p>Physical power loss, native targets and independent failover remain open.</p></div>
+      <div class="fact"><div class="big">Apache-2.0</div><h3>Licence</h3><p>The kernel and distributed development package are signed locally.</p></div>
+      <div class="fact"><div class="big">Zig 0.16</div><h3>First-party</h3><p>One engine. No third-party database underneath.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block mist" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Status board</span><h2 id="status-title">What works in each profile?</h2></div>
+      <p class="lede">The <a href="/docs/current-build/#distributed-milestone">30 December distributed milestone</a> was signed and verified locally. Two native builds on each Linux architecture matched the corresponding signed kit. The <a href="/docs/current-build/#native-test-environments">ARM64 Linux tests</a> ran in a guest on Apple silicon. The signed root-2.6 kernel fixes the crash that led to the root-2.5 withdrawal.</p>
+    </div>
+    <div class="board reveal">
+      <div class="board-head" aria-hidden="true">
+        <div></div>
+        <div><span class="badge badge-today">Today</span></div>
+        <div><span class="badge badge-dev">In development</span></div>
+        <div><span class="badge badge-aim">Aim</span></div>
+      </div>
+      <article class="board-row">
+        <h3>Transactions</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>A local writer commits keys, facts, object pins, balances and a receipt together in a fresh store.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Reusing verified objects saved 56 read calls on a cold start in a 99-commit test. Restarting a store with millions of entries still needs testing.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Bounded restart work as retained history grows to millions of rows.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Large objects</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Local fixtures cover video seeks, a range crossing 4 GiB and reads from three model shards.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Retained reader pins and authorization checks. The C streaming fixture requires collection to stay off.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Authorized delivery across independent servers under real load.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>SQL</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Constrained SELECT, filtered COUNT, exact signed SUM, one-key grouped COUNT, typed same-root equality joins.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Broader SQL surface: join exposure, constraints, range and compound indexes, EXPLAIN.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>The relational depth people trust in PostgreSQL. No SQL DML, wire or driver compatibility today.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Documents</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Nested typed schemas, explicit path predicates, scalar path updates, maintained unique-equality candidates.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Unrestricted indexing and paging; path-array updates.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Flexible documents and key-value in one engine.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Graph</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Typed directed records and bounded traversal from one retained view.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Broader graph, text, vector and time sub-products (Phase 4).</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Graph depth people expect from Neo4j. No Cypher or Bolt today.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Exact numeric</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Exact 64-bit values with checked operations; synthetic test credit only.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Ledger semantics beyond generic integers: immutable transfers, pending and posted states.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>TigerBeetle-grade exactness. Not a financial ledger today.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>RAM</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Scoped RAM expiry, logical-image transfer, typed maintenance, branch custody. Browser traces are ephemeral.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Wider lifecycle qualification.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>In-RAM speed under the same transaction model.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Branches</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Snapshots, cheap branches with structural sharing, retained transaction history, original-identity receipt replay.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Bounded merges and large-merge measurement.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Branchable history that stays cheap at scale.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Recovery</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Streaming journal recovery, bounded checkpoint decoding, validated restore, local backup.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Timed backup and restore; power-loss testing. Neither is qualified.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Work that must withstand 50 years. A continuity target, not a guarantee.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Analytics intake</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Restricted event intake exercised in disposable synthetic probes.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Correction-aware metrics: deduplication, report replacement, late data, source coverage.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Disk-scale columnar analytics in the class of DuckDB.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>MCP</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Scoped read-only MCP interface: catalog, query, context, expand and changes.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>The Oracle: compact, authorized query and evidence flow.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Agent-native access to the same engine.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Embedding and WASM</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Local Zig interfaces; a real WASM Bembe demo in the browser.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Complete runtime lifecycle qualification.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Embedded like SQLite, from the same engine.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Paged storage</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>A 4 MiB fixture used under 1 MiB of accounted working memory. Process RSS and the OS cache were outside the count.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Disk-scale paging and range-sorted queries (gate PF10 open).</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Larger-than-RAM data without a second engine.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Mesh</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Under supervision, two of three voters confirmed a decision after a lost reply. A lagging voter recovered its missing entries.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>A two-host trial verified the transfer before acceptance. The production network transport still needs testing.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Independent elections, safe membership changes and recovery across failure domains.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Post-quantum</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>ML-KEM-768 and ML-DSA-65 primitives checked against published vectors. Not a protocol.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Secure communication design (ADR-018).</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>Post-quantum secure communication, on published standards only.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Hosted</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>None. A public hosted launch is blocked.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Operator tooling and hosted-cost models.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>An invite-only, operator-assisted beta after gates, never before.</p></div>
+      </article>
+      <article class="board-row">
+        <h3>Phone</h3>
+        <div class="cell"><span class="badge badge-today">Today</span><p>Not qualified. iPhone Safari is explicitly unqualified.</p></div>
+        <div class="cell"><span class="badge badge-dev">In development</span><p>Browser and WASM profile work.</p></div>
+        <div class="cell aim"><span class="badge badge-aim">Aim</span><p>One engine from a mobile phone to dedicated server nodes.</p></div>
+      </article>
+    </div>
+    <p class="note"><span>Read the <a href="/docs/current-build/">current build guide</a> alongside the historical <a href="/docs/project-status/#current-verification-boundary-9-november-2026">9 November 2026 verification boundary</a>, <a href="/docs/roadmap/">acceptance gates</a> and the <a href="/docs/kernel-api-2-1/">Root 2.1 kernel API freeze (6 November 2026)</a>. Every Today entry is bounded: local, synthetic or prototype-scoped. Component evidence does not establish current whole-suite acceptance.</span></p>
+  </div>
+</section>
+
+<section class="block dark" id="formal" aria-labelledby="formal-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Formal models</span><h2 id="formal-title">Break the rule. Find the counterexample.</h2></div>
+      <p class="lede">The <a href="/docs/holy-trinity/">Holy Trinity checks</a> combine TLA+, Lean 4 and Bend 2 with native tests. A deliberately broken rule must produce the expected counterexample.</p>
+    </div>
+    <h3>Storage and recovery · 30 December 2026</h3>
+    <div class="facts reveal">
+      <div class="fact"><div class="big">33</div><h3>TLA+ models</h3><p>272 bounded cases. All 46 clean runs and 226 expected counterexamples matched.</p></div>
+      <div class="fact"><div class="big">565</div><h3>Lean theorems</h3><p>28 files check properties under explicit assumptions, including when a second read can fail.</p></div>
+      <div class="fact"><div class="big">26</div><h3>Bend 2 tables</h3><p>Predicted outcomes matched native fixtures. The suite also checked 14 law files.</p></div>
+      <div class="fact"><div class="big">105</div><h3>Process interruptions</h3><p>The transaction test kills a child at selected points. The operating system stays up.</p></div>
+    </div>
+    <h3 style="margin-top:42px">Earlier architecture suite · separate models</h3>
+    <div class="facts reveal">
+      <div class="fact"><div class="big">9</div><h3>Models</h3><p>Kernel, worlds, authority, economy, intake, documents and three portable-cell models.</p></div>
+      <div class="fact"><div class="big">25</div><h3>Configurations</h3><p>Each run with the pinned TLA+ 1.7.4 and TLC 2.19 toolchain.</p></div>
+      <div class="fact"><div class="big">10</div><h3>Must pass</h3><p>Positive checks. No invariant violation in the bounded state space.</p></div>
+      <div class="fact"><div class="big">15</div><h3>Must fail</h3><p>Deliberately broken variants. Each must produce its counterexample.</p></div>
+    </div>
+
+    <div class="split" style="margin-top:clamp(40px,6vw,72px)">
+      <div data-trace class="reveal">
+        <h3>Watch a rule break</h3>
+        <p class="lede" style="margin-top:12px">The kernel promises that an acknowledged write is durable. Switch the model to acknowledge early and the checker finds the shortest path to a lie.</p>
+        <div class="trace-tabs" role="group" aria-label="Model variant" data-js-only hidden>
+          <button type="button" data-show="ok" aria-pressed="true">RuralKernel</button>
+          <button type="button" data-show="bad" aria-pressed="false">RuralKernel_BrokenAck</button>
+        </div>
+        <div class="trace-box" data-box="ok">
+          <ol class="trace" style="padding:0">
+            <li><b>Prepare</b><br>Transaction prepared.</li>
+            <li><b>Sync</b><br>Journal written and synced.</li>
+            <li><b>Acknowledge</b><br>Client told it succeeded.</li>
+            <li><b>Crash</b><br>Recovery restores the write.</li>
+          </ol>
+          <p class="trace-verdict">AckDurable holds across 4,202 distinct states.</p>
+        </div>
+        <div class="trace-box" data-box="bad">
+          <ol class="trace" style="padding:0">
+            <li><b>Prepare</b><br>Transaction prepared.</li>
+            <li class="bad"><b>Acknowledge</b><br>Client told it succeeded. No sync yet.</li>
+            <li class="bad"><b>Crash</b><br>The write is gone.</li>
+            <li class="bad"><b>Violation</b><br>Acknowledged, not durable.</li>
+          </ol>
+          <p class="trace-verdict">Counterexample: AckDurable fails after 7 distinct states.</p>
+        </div>
+        <p class="note" style="color:var(--night-muted)">Illustrative reading of the model trace, not a recording of the checker.</p>
+      </div>
+      <div class="reveal">
+        <h3>Invariants we check</h3>
+        <ul class="ticks" style="margin-top:18px">
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Acknowledged means durable</b><span>No success before the sync.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Exact receipt identity</b><span>A retry finds the same receipt, byte for byte.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Branch isolation</b><span>Work on a branch never changes another world.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Permission at delivery and at commit</b><span>Revoked access is rechecked, not remembered.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Holds are not released early</b><span>An unknown tool outcome keeps its hold.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>Deleted stays deleted; no dangling edges</b><span>Replays cannot resurrect, deletes cannot orphan.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m7.5 11.2 2.4 2.4 4.6-5"/></svg><div><b>A copy grants nothing; restores are quarantined</b><span>Portable cells carry no hidden authority.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(40px,6vw,72px)">
+      <h3 style="margin-bottom:18px">States explored per model</h3>
+      <div class="table-wrap" style="background:rgba(15,42,35,.5);border-color:var(--line-dark)">
+        <table class="ev-model" style="color:var(--paper)">
+          <thead><tr><th style="background:transparent">Model</th><th style="background:transparent">Distinct states (positive)</th><th style="background:transparent">Broken variants</th><th style="background:transparent">Invariant caught</th></tr></thead>
+          <tbody><tr><td>RuralKernel</td><td class="num">4,202</td><td>BrokenAck, BrokenHash</td><td class="inv">AckDurable, ExactReceiptIdentity</td></tr><tr><td>RuralWorlds</td><td class="num">11,112</td><td>Broken</td><td class="inv">BranchIsolation</td></tr><tr><td>RuralAuthority</td><td class="num">864</td><td>Broken, BrokenCommit</td><td class="inv">CurrentPermissionAtDelivery, CurrentPermissionAtCommit</td></tr><tr><td>RuralEconomy</td><td class="num">143</td><td>Broken</td><td class="inv">UnknownCovered</td></tr><tr><td>RuralIntake</td><td class="num">75</td><td>Broken, BrokenCorrection</td><td class="inv">DeletedNeverResurrected, ReplacementCorrect</td></tr><tr><td>RuralDocuments</td><td class="num">730</td><td>Broken</td><td class="inv">ReferentialIntegrity</td></tr><tr><td>RuralCellIdentity</td><td class="num">502</td><td>BrokenCopy, BrokenRestore</td><td class="inv">CopyDoesNotGrant, RestoredEffectsQuarantined</td></tr><tr><td>RuralCellTransfer</td><td class="num">2,592</td><td>BrokenFence, BrokenCoverage</td><td class="inv">DeletedNeverResurrected, CompleteRequiresCoverage</td></tr><tr><td>RuralCellReplication</td><td class="num">82,056</td><td>BrokenAck, BrokenEpoch</td><td class="inv">StrongAckHasQuorum, AgreementAcrossBallots</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note" style="color:var(--night-muted)">Counts belong to different state spaces and are not summed. Kernel_Live (3,001 states) adds a conditional progress check. Counterexample runs stop at the first violation.</p>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="card">
+        <span class="badge badge-dev">A retained finding</span>
+        <h3>The receipt hash that became null</h3>
+        <p>The BrokenHash model showed that an optional hash can alias: a present all-zero hash looks like no hash on lookup, and receipt identity changes. A real Zig test reproduced the same class of bug and was retained with its failing output: 0 passed, 1 failed.</p>
+        <p>We kept the failure instead of deleting it. Repair requires a fix plus restart and replay tests. That repair has not been reassessed in the formal record, so we do not claim it.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-aim">Honest limits</span>
+        <h3>Bounded, not a proof of the engine</h3>
+        <p>Bounded model checking, not an unbounded proof, and not a refinement proof that the Zig code matches the models. Not covered: byte corruption, full schema and query behaviour, memory safety, cryptographic correctness, model composition, general distributed operation.</p>
+        <p>The replication model fixes membership and checks safety only: no liveness, Byzantine actors or disk loss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="benchmarks" aria-labelledby="bench-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Benchmarks</span><h2 id="bench-title">Speed only counts when the answer survives.</h2></div>
+      <p class="lede">This is the honest baseline today. "More performant than all" is our aim. It needs matched evidence, and this is not that.</p>
+    </div>
+    <div class="reveal">
+      <div class="table-wrap">
+        <table class="bench">
+          <caption class="visually-hidden">p95 latency in milliseconds at 4,096 records, median of three trials. Lower is faster.</caption>
+          <thead><tr><th>At 4,096 records, p95 (ms)</th><th class="num">RURAL (HTTP)</th><th class="num">SurrealDB (HTTP)</th><th class="num">SQLite (embedded)</th></tr></thead>
+          <tbody><tr><td>Point read</td><td class="num">1.198</td><td class="num">2.387</td><td class="num">0.005</td></tr><tr><td>Patch, single</td><td class="num">2.398</td><td class="num">2.407</td><td class="num">0.039</td></tr><tr><td>Filter + sort, top 20</td><td class="num">28.632</td><td class="num">2.114</td><td class="num">0.606</td></tr><tr><td>Project, 20 records</td><td class="num">27.063</td><td class="num">2.324</td><td class="num">0.499</td></tr><tr><td>Create, batch of 32</td><td class="num">4.331</td><td class="num">3.258</td><td class="num">1.174</td></tr><tr><td>Create, batch of 128</td><td class="num">10.235</td><td class="num">8.195</td><td class="num">5.404</td></tr>
+            <tr class="refuse"><td>Sorted query, 5,628 records</td><td colspan="3"><b>RURAL refused:</b> <code>request_budget_exhausted</code>, in all three trials. Reported as a finding, not hidden.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Median of per-trial p95 values, 23 September 2026. Lower is faster. RURAL is slower than SQLite on every measured path and slower than SurrealDB on sorted and filtered reads. It is ahead of SurrealDB only on point reads.</p>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="card">
+        <h3>What the refusal tells us</h3>
+        <p>The sorted-query path keeps every matching candidate before applying the limit. At 5,628 records it hit its request budget and said no, rather than answer wrongly or slowly. The fix is a tracked gate (PF10), not a footnote.</p>
+      </div>
+      <div class="card">
+        <h3>The setup</h3>
+        <p>macOS arm64, 8 CPUs, shared machine, warm caches. SQLite 3.53.4 (WAL, synchronous FULL). SurrealDB 3.2.4 (RocksDB, sync commits). Three trials, rotated order, 512-byte payloads, seed 2077. Keep this comparison separate from newer checkpoint read counts and simulation timings.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(36px,5vw,56px)">
+      <h3 style="margin-bottom:18px">Caveats, all of them</h3>
+      <ul class="caveats">
+        <li>These are specific local API paths on this machine, not a universal database ranking.</li>
+        <li>RURAL was measured over loopback HTTP with serialization, auth and validation. SQLite ran in-process. The comparison is not like for like.</li>
+        <li>HTTP was capped at 200 requests per second, so throughput is not maximum engine capacity.</li>
+        <li>The workloads are YCSB-inspired with uniform keys. They are not certified YCSB or TPC.</li>
+        <li>p99 is not reported: not enough samples for it to be stable.</li>
+        <li>Durability settings differ between engines. This is not a hardware durability certification.</li>
+        <li>Profile sizes are not a storage-efficiency ranking.</li>
+        <li>Unmeasured: soak runs, large merges, timed backup and restore, power loss, adversarial networks, vectors, wide-area replication, consensus.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block mist" id="compare" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Reference set</span><h2 id="cmp-title">Twenty-seven products we learn from.</h2></div>
+      <p class="lede">Each one is a capability target and a migration destination to plan for. None is ranked, and none is replaced today.</p>
+    </div>
+    <ul class="chips reveal" aria-label="The 27-product reference set"><li>SQLite</li><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>MongoDB</li><li>SurrealDB</li><li>Redis</li><li>Valkey</li><li>TigerBeetle</li><li>DuckDB</li><li>ClickHouse</li><li>FoundationDB</li><li>CockroachDB</li><li>CouchDB</li><li>Neo4j</li><li>Elasticsearch</li><li>OpenSearch</li><li>InfluxDB</li><li>TimescaleDB</li><li>Vector</li><li>Oracle Database</li><li>SQL Server</li><li>Cassandra</li><li>ScyllaDB</li><li>DynamoDB</li><li>RocksDB</li><li>Spanner</li></ul>
+    <div class="reveal" style="margin-top:clamp(32px,4vw,48px)">
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Product</th><th>What people prize</th><th>RURAL today</th><th>The gap</th></tr></thead>
+          <tbody><tr><td>PostgreSQL</td><td>Planner, joins, transactions, JSON queries, row policy.</td><td>Bounded SQL subset and typed documents.</td><td>No wire parity, DML, extensions or row-level policy.</td></tr><tr><td>SQLite</td><td>Mature embedded SQL, one file, broad tooling.</td><td>Local durable core with typed schemas and bounded queries.</td><td>No SQL or file parity. In our test it is faster on every measured path.</td></tr><tr><td>Redis</td><td>RAM structures, expiry, atomic operations.</td><td>Exact numeric compare-and-set; RAM-only bounded expiry.</td><td>No RESP, structures or modules. Browser traces are not durable.</td></tr><tr><td>TigerBeetle</td><td>Exact ledger: immutable transfers, conservation, idempotence.</td><td>Checked 64-bit operations and stable local receipts.</td><td>No qualified double-entry ledger. A ledger stays authoritative.</td></tr><tr><td>CockroachDB</td><td>Distributed SQL, serializable transactions, survival.</td><td>Local typed transactions and a small SQL subset.</td><td>Distributed SQL is unavailable. This is the Phase 5 aim.</td></tr><tr><td>SurrealDB</td><td>Documents, graph and query in one product.</td><td>Document, relation and graph owners under shared local transactions.</td><td>One import exercise is not a whole-application cutover.</td></tr><tr><td>Neo4j</td><td>Property-graph queries, constraints, traversal indexes.</td><td>Bounded traversal and typed relations.</td><td>No Cypher, Bolt, graph constraints or procedures.</td></tr><tr><td>DuckDB</td><td>Columnar, vectorized analytical SQL.</td><td>Row-oriented exact COUNT, SUM and grouped COUNT.</td><td>No columnar storage or window queries.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Read these capability and migration gaps with the <a href="/docs/project-status/#current-verification-boundary-9-november-2026">9 November 2026 verification boundary</a> and the <a href="/docs/kernel-api-2-1/">Root 2.1 kernel API freeze (6 November 2026)</a>. Every row is prototype-scoped at best; the kernel freeze does not qualify product parity. Where an incumbent is the right tool, keep it: it is the migration source, not a rival to dismiss.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="roadmap" aria-labelledby="road-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Roadmap</span><h2 id="road-title">What still has to pass?</h2></div>
+      <p class="lede">The signed development build covers part of the work. These tests decide when Rural and Grove can ship together.</p>
+    </div>
+    <ol class="rail reveal" aria-label="Release criteria">
+      <li class="now"><div class="box"><h3>Rural recovery <span class="badge badge-dev">In testing</span></h3>
+        <p>Measure large-store restarts, exercise leader changes on live peers, and verify recovery on real hardware after a power cut.</p>
+        <p class="gate"><b>Check</b>Every acknowledged write survives. A returning peer cannot overwrite newer history.</p>
+      </div></li>
+      <li><div class="box"><h3>Grove version control <span class="badge badge-design">Planned</span></h3>
+        <p>Build Grove against the exact Rural candidate. Interrupt a merge, lose the reply, and retry it after reopening the store.</p>
+        <p class="gate"><b>Check</b>The project shows one complete history and the retry applies the change at most once.</p>
+      </div></li>
+      <li><div class="box"><h3>Joint release <span class="badge badge-design">Planned</span></h3>
+        <p>Test installation, upgrade and recovery of the signed pair. Simulate an Omnicle machine losing contact with the center mid-job.</p>
+        <p class="gate"><b>Check</b>A partial upgrade leaves the previous pair active. Every offline action stays within its grant and can be reconciled on return.</p>
+      </div></li>
+    </ol>
+    <p class="note"><span>See the <a href="/#roadmap">homepage roadmap</a> and the <a href="/docs/roadmap/">release criteria</a>, including the 30-second outage test.</span></p>
+  </div>
+</section>
+
+<section class="block dark" id="changelog" aria-labelledby="log-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Changelog</span><h2 id="log-title">What changed, newest first.</h2></div>
+      <p class="lede">The local service uses development versions. Kernel root-2.5 was withdrawn. The root-2.6 tag and checksum list were signed locally. Check the <a href="/docs/current-build/">current build guide</a> before using any archive.</p>
+    </div>
+    <ul class="log reveal">
+<li><div class="v">30 December 2026 · Signed development milestone</div><p><strong>Distributed engineering milestone</strong> (2026-12-30). The package for <code>c15b3ee2</code> passed local signature verification. All eight installed files matched across two builds on each of three targets. Native client probes passed on Apple silicon and x86-64 Linux. ARM64 Linux is cross-built only. The <a href="/docs/current-build/#distributed-milestone">release record</a> explains the 45-file package and remaining qualification work.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Native checks</strong> (2026-12-30). Native builds at <code>c15b3ee2</code> passed the three-target ABI matrix. Both Linux architectures reproduced their signed development kits. ARM64 Linux ran inside a LinuxKit guest on Apple silicon. The installed probe checks the filesystem and reports the runtime version. Eight successful runs and six refusal controls cover APFS and ext4.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Checkpoint restore</strong> (2026-12-30). The opt-in Zig <code>restoreHandoff</code> streams a pinned archive to a private index and verifies every record before issuing custody. Five cold workers each recovered 72 MiB under a 64 MiB allowance above baseline. Cold recovery still reads the entire prefix and misses the large-store bound.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Peer authority</strong> (2026-12-30). A failed check of current carrier authority now drains the session and invalidates outstanding requests. Reconnect tests cover both peers and reopened counter journals. Production peer sessions and automatic quorum recovery remain disabled.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Website accessibility and roadmap</strong> (2026-12-30). Inline commands, labels and status messages now have stronger contrast. Chrome checks public pages at phone and desktop widths. The <a href="/docs/roadmap/">roadmap</a> explains the joint Rural and Grove release criteria and the planned Omnicle disconnection test.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Independent Linux rebuilds</strong> (2026-12-30). Two native x86-64 Linux builds reproduced all eight installed files and the checksum list from the signed Linux development kit. The native measurements also cover file handling and memory on Apple silicon and x86-64 Linux.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Website and documentation</strong> (2026-12-30). The home page now shows tested examples before planned work. The documentation, three text guides, sitemap and structured data share one web revision. The site build checks each page&#x27;s modification date. The public server checks the packaged files before accepting traffic.</p></li>
+<li><div class="v">Unreleased</div><p><strong><a href="/docs/current-build/">Current build guide</a></strong> (2026-12-30). The public site separates the local service, withdrawn kernel tag, locally signed correction and experimental distributed work. It now generates short, indexed and full text editions, names the author and publisher and shares reviewed page dates with the sitemap and structured data.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Unified local transactions and large objects</strong> (2026-12-30). An opt-in store can commit key changes, facts, object pins, balance changes and the result of one request together. Verified uploads and retained readers support range tests for video and model shards. A separate C streaming fixture requires collection to stay off.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Checkpoint restart</strong> (2026-12-30). An opt-in certified, indexed Zig open can reuse up to 128 verified loose objects of at most 1 KiB each. With 96 commits, eight keys and a tail of three, cold restart used 130 payload reads instead of 186. The comparison target is 48. Physical rereads stay on by default because a cached copy can mask a new device error.</p></li>
+<li><div class="v">Unreleased</div><p><strong>BEMBE</strong> (2026-12-30). Selecting two conversation partners in one pass and reusing per-tick lookups brought the isolated 400-agent Linux scenario from 31.02 to 12.50 ms mean and 43.14 to 22.58 ms p95. The test takes the best complete trial of three. These numbers measure simulation decisions on one host. They do not measure database throughput. A fresh run at <code>c15b3ee2</code> passed all 309 checks with timings enabled and measured 12.87 ms mean and 22.01 ms p95.</p></li>
+<li><div class="v">Unreleased</div><p><strong>Experimental fixed-roster recovery</strong> (2026-12-30). A Zig supervisor can prepare a transaction privately and recover the original receipt through a live majority. A lagging voter can learn missing entries from a separate majority before rejoining a new election. A supervisor can withdraw a read while a voter is slow. The <a href="/docs/holy-trinity/">Holy Trinity testing guide</a> covers the interruption points and retry behavior. Production majority recovery stays disabled. The public ABI is unchanged.</p></li>
+<li><div class="v">Unreleased</div><p><strong><code>root-2.5</code> is withdrawn</strong> (2026-12-26): its library ends the program with a memory fault when a store has 204 nodes or more and writes again to a node that is already there. Avoid this release. The owner signed the corrected kernel locally on 30 December.</p></li>
+<li><div class="v">Unreleased</div><p><strong><code>root-2.6</code> signed locally on 2026-12-30</strong> (ABI 1.9, <code>0x00010009</code>, commit <code>b1e8d8902e8414802eb9937f2c2c177bac46f7b6</code>): the cure for that crash, a release gate with 1000 nodes, <code>rural_log_append_soft</code>, <code>rural_log_wait</code> and <code>rural_log_durable</code> (<code>docs/rural/ABI-1.9.md</code>). An append now refuses (rc 3) a JSON body with keys out of order or white space, which the checker would call corrupt. A snapshot lists its files in byte order. These signatures cover the kernel only. See the release record in <code>docs/rural/RELEASE-root-2.6.md</code>.</p></li>
+<li><div class="v">Unreleased</div><p><strong><code>root-2.5</code> released</strong> 2026-12-25 (ABI 1.8, <code>0x00010008</code>), signed tag on commit <code>b7124f55ebe11fecfeb79685e3bb3428d8e696a1</code>: 54 neutral <code>rural_*</code> functions in <code>include/rural.h</code> + 53 <code>rural_grove_*</code> aliases (107 exported names, <code>librural.a</code> and its byte-identical copy <code>librural_grove.a</code>), the follower guard (<code>log_append</code> on an imported node returns 11 <code>FollowerNode</code>) and <code>rural_rebind</code>. Archives: x86_64 Linux, <code>librural.a</code> sha256 <code>625d326627713de7dfcfd230bb80082e80ef437ccac3e41cf5f7b5a8f5b9c8df</code>; aarch64 Linux, sha256 <code>408461d192bef423cd9ae2eca7660eb06a96b4be613aec48742afd33e10d0ddc</code> (<strong>built, not supported</strong>: no native run). Manifests, checksum lists and the signature are in <code>dist/root-2.5/</code>. Reference <code>docs/rural/ABI-1.8.md</code>; release record <code>docs/rural/RELEASE-root-2.5.md</code>. <code>scripts/release-archive.sh</code> takes its release parameters from the tag (root-2.4 unchanged) and has a <code>--candidate COMMIT</code> mode that writes its manifest only outside <code>dist/</code>.</p></li>
+<li><div class="v">Unreleased</div><p>Historical documentation checkpoint (2026-12-04). <code>docs/grove/ABI-1.7.md</code> (53 symbols, list taken from the built archive with <code>nm</code> and equal to the header; version <code>0x00010007</code>), README release table now lists <code>root-2.3</code> (ABI 1.6, 44) and <code>root-2.4</code> (ABI 1.7, 53), and <code>docs/WEBSITE-PROMISE-STATUS-20261204.md</code> records RS-01..RS-11 and H-01..H-11 evidence. That checkpoint predates the supervised development tests described above.</p></li>
+<li><div class="v">Unreleased</div><p>Root 2.1 kernel API freeze (I-01, R-10/R-10f). ABI 1.4 (<code>0x00010004</code>) freezes 34 symbols. The signed <code>root-2.1</code> tag resolves to <code>2cf9a27b6fd317d94907fad274362cb9b70f07bf</code>. The earlier reference <code>4e84fec244a29f348946ec006894c51df87290b7</code> predates the history rewrite. Process-crash evidence does not qualify power-loss durability. See <a href="/docs/kernel-api-2-1/">the frozen contract</a>.</p></li>
+<li><div class="v">Unreleased</div><p>RN-01b packages the offline <code>rural-grove-fsck</code> checker alongside the Grove library with reproducible checksums. Complete, clean checks return 0; incomplete/refused checks return 3 and corruption/unacknowledged data return 6.</p></li>
+<li><div class="v">Unreleased</div><p>RN-02a/RN-02b move service probes to <code>rural.prototype/2</code> with explicit receipt epochs and retained retry bodies. RN-03 maps <code>InvalidProtocol</code> to <code>invalid_request</code>. RN-04 repairs the crash-child builds; MAIN reports 537 abrupt-kill checks passing. This does not renew full-profile qualification.</p></li>
+<li><div class="v">Unreleased</div><p>RN-11b sends protocol 2 from CLI backup and wires <code>create</code>, <code>get</code>, <code>query</code>, <code>delete</code>, <code>batch</code> and <code>fork</code> through the existing request routes. Short <code>patch</code> refuses with guidance to use <code>request command</code> with <code>merge_patch</code>.</p></li>
+<li><div class="v">Unreleased</div><p>README quick start writes and reads a document across a clean local-service restart, with an executable check of the documented commands.</p></li>
+<li><div class="v">Unreleased</div><p>The website serves the rebuilt solarpunk static site (<code>website/site</code>, generated from <code>website/site-src</code>) and the Murmur game at <code>/murmur/</code>, alongside <code>/aquarium/</code>. The markdown/template pages, <code>/api/meta</code> and the old <code>/assets</code> routes are retired; moved pages redirect. The image now ships the static site and the Murmur web client, and the aquarium client files missing from the build-context allowlist are admitted. Product VERSION is unchanged.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.44: adds bounded first-party paged storage and retained transaction history, maintained document-index custody, explicit receipt lifecycle controls and whole-transaction feeds. The native visual client uses macOS system window, drawing and font APIs; website navigation and search use first-party browser code. Profile limits remain explicit; distributed security and hosted production operation are not qualified. Bounded migration planning/replay/readback, local maintenance decision models, primitive-vector checks and hosted-cost/operator tooling remain scoped foundations with explicit incomplete production gates.</p></li>
+<li><div class="v">Unreleased</div><p>The product website explains six connected uses of one engine: typed queries, documents, relationships, exact numeric/RAM work, retained history/recovery and embedding/application workflows. Current profile limits and future sharing, security and distributed work are distinct. Public documentation links to the existing aquarium now open its standalone runtime through full navigation.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.43: adds maintained indexed document reads, bounded SELECT and filtered COUNT, exact signed-integer SUM, scalar membership, grouped COUNT, owner-only inner equality joins and explicit document path updates. RAM consumers support expiring exact numeric values, logical-image transfer, typed maintenance and branch custody. Native owner-only collection-feed polling preserves whole batches and cached transitions. Native recovery reads journals incrementally and decodes checkpoint files through a bounded serialized window. Browser numeric traces remain ephemeral.</p></li>
+<li><div class="v">Unreleased</div><p>Removes obsolete pre-v1 admission formats and unused ServicePort v1. Existing DetailedServicePort2 and current transaction/replay/authority contracts remain canonical. Unsupported historical bytes remain intact; no automatic migration or broader SQL, distributed security, paging or whole-phase qualification follows.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.42: adds nested typed schemas, ephemeral document sessions, exact integer key-values and owner-local quantity summaries. The existing aquarium exposes portable capability and numeric tours with lossless decimal values; native synthetic authenticated envelopes remain local and do not encrypt stored databases. New bounded consumers support coherent projection reads and replay of original integer intents after an uncertain acknowledgement.</p></li>
+<li><div class="v">Unreleased</div><p>A synthetic integer recovery consumer records a private original RURALTX3 intent before publish, then replays its exact identity after an owned process exit before acknowledgement. Independent observation proves the receipt and values were already committed before replay; wrong-store, corrupt and stale capsules refuse without publication. This is a bounded process-cut proof.</p></li>
+<li><div class="v">Unreleased</div><p>The existing aquarium adds an exact integer tour: actual native/WASM i64/u64 extrema and values above 2^53, atomic transfer, checked addition, CAS/overflow refusals and original-plan receipt replay. Decimal strings stay lossless in the presentation. Matching desktop WK focus, finite playback and close pass; device and reduced-motion visual acceptance remain pending.</p></li>
+<li><div class="v">Unreleased</div><p>A bounded explicit-ID UBI projection reader keeps source/type/shape/lens reads on one lease and fails closed on expiry, identity, delivery or release failure. Structural output is the default; row artifacts require explicit private creation.</p></li>
+<li><div class="v">Unreleased</div><p>A local embedded integer key-value facade preserves full signed/unsigned64-bit values and lowers bounded CAS/checked-add batches through existing receipts. Immutable-plan retry, durable/RAM recovery and raw-writer limits are explicit; no faster storage or additional service authorization is claimed.</p></li>
+<li><div class="v">Unreleased</div><p>Add opt-in nested typed schema rules with unchanged legacy encodings, explicit ephemeral document sessions and owner-local integer summaries with revision-bound provenance and ordinary document receipts. A native synthetic authenticated-envelope prototype uses generated ephemeral keys; it does not encrypt stored databases or provide post-quantum custody. The existing aquarium can run these real bounded capabilities and replay their observed outcomes; portable runs explicitly report native encryption unavailable. Native WK desktop playback and keyboard focus are qualified; IAB/mobile, reduced-motion and physical-device visual qualification remain pending. A bounded synthetic notebook CLI demonstrates the actual owner request/retry/restart flow.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.41: adds an actual-frame aquarium preview to the homepage, touch pan/pinch controls and visible mobile panel buttons. Browser-local current and previous checkpoints restore through core validation; bounded database pages bind both tick and request revisions. Owner comparison, mesh outcomes and recipient-record witnesses distinguish actual state from retained observations. Optional command rehearsal executes a separate bounded WASM engine and checks typed outcomes and semantic content while preserving the live world.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.40: the living aquarium adds a route to the product website through the same real Zig WebAssembly engine. Optional records, transactions and portable local correctness checks remain inspectable; native durability/process testing stays local and is unavailable on the hosted page.</p></li>
+<li><div class="v">Unreleased</div><p>Aquarium optional database showcase: inspect actual creature records and Engine metadata; run a disposable real RAM safety tour or an optional exact-binary native durability/recovery tour. Ordered operation histories, observed assertions, serial checking, corrupted-read negative controls and seed replay/export make local correctness evidence inspectable. These are Jepsen-inspired bounded local checks, not actual Jepsen-framework or distributed linearizability verification. Existing game art/audio/ecology and resource ceilings remain unchanged.</p></li>
+<li><div class="v">Unreleased</div><p>Aquarium demo: a shared Zig core runs a procedural spectator world through browser WebAssembly and a local native macOS app. Creatures inherit bounded mojo, keep real RURAL RAM records, form nearby mesh views and exchange typed messages that drive their behavior, individual voices and readable transcripts. Seamless pixel scenery and quiet settlement growth accompany optional care controls and an independent database observatory. Checkpoints are versioned game state; large-number scenes are labeled projections. Bounded native/WASM lifecycle and final browser visuals pass; final-package native GUI save/load remains unqualified after UI automation rejected changed bundle state. This demo does not qualify production federation, encryption, durability or hardware throughput. See the aquarium and its contract.</p></li>
+<li><div class="v">Unreleased</div><p>Local development lab: a portable deterministic colony model supports seeded replay, virtual time and resource profiles, bounded faults and recovery. An original Thronglets-inspired 2D world provides interactive care and simulation controls. A separate loopback adapter exercises real RURAL snapshot writes, exact retries and recovery; scoped housekeeping preserves evidence and active work. Model results remain distinct from actual-engine functional evidence and hardware performance qualification. See the lab and its contract.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.39: explicit local contributed-work profile adds bounded grants, exact integer chunk jobs, lease/outbox identity and independently checked synthetic TEST_CREDIT accounting in one protected engine transaction. Unknown execution retains reservations; completion replay cannot duplicate accepted contributions. Reopened/restored work is quarantined. Remote transport, encryption, private-data exchange and real rewards remain future gates.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.38: owner-authorized snapshot inventory supports bounded HTTP and additive typed open/page/release, exact retained bytes, safe retries and expiry cleanup. Typed branch fork/drop preserve existing layouts and receipt identities. Independent reconciliation and read-only export tools compare source mappings, schemas, relations, content chunks and original receipts. Native application and actual-corpus acceptance remain open.</p></li>
+<li><div class="v">Unreleased</div><p>Website: describe checkpoint-aware recovery, validated import receipts and internal snapshot pages, with public inventory, complete corpus reconciliation and native acceptance still open. Query documentation states the implemented conjunction, missing-field and numeric comparison rules; the recovery illustration shows refusal on an incomplete journal tail.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.37: internal snapshot inventory adds bounded collection membership and authoritative relation pages, preserving empty/orphan/tombstone membership and exact relation bytes. Complete terminal pages use their full byte allowance; partial pages retain a safe exclusive continuation. Public cursor authority, service/native integration and entire-corpus acceptance remain open.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.36: Application ports support revision-checked set/unset patches and deletes through the existing v1/v2 interfaces. Strict bounded wrapper validation preserves exact JSON numbers; original seven-field receipts remain replayable across HTTP, restart and restore <em>(restore part superseded since 0.0.44: restore binds a fresh store identity with an empty retry ledger and receipt floor captured sequence + 1; original receipts stay valid only on the source store. Current: docs/prototype/features/backup-recovery.md:114-120)</em>. Public inventory, native hosting and complete corpus acceptance remain open.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.35: checkpoint-dependent stores use version-3 backups containing the selected checkpoint and frozen journal prefix. Restore replays privately before exclusive destination publication, retains v1/v2 compatibility and preserves a published destination on uncertainty. Compacted stores refuse incompatible checkpoint replacement; journal, memory and receipt limits remain unchanged.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.34: curated imports advance only after complete matching receipts and retain compact original receipt witnesses. Resume validates frozen-action payloads, source-bound custody records and complete action coverage; legacy completed progress without receipts refuses safely.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.33: internal document pages enumerate one retained collection snapshot with bounded rows and bytes, canonical exclusive continuation, tombstones, and owned response buffers. Public inventory cursors and complete corpus reconciliation remain unavailable.</p></li>
+<li><div class="v">Unreleased</div><p>Website: refresh the homepage news box and status date with shipped bounded Application requests, detailed retry/refusal records, lossless numeric JSON and functional verifier classification. Native acceptance, packaging and handoff remain open.</p></li>
+<li><div class="v">Unreleased</div><p>Application port bounds complete requests, responses and retained views. A separate v2 interface preserves structured refusal proof and retry details, keeps uncertain post-forward outcomes conservative, and validates original seven-field receipts. Owned get/list records preserve numeric JSON tokens; the legacy v1 interface remains available.</p></li>
+<li><div class="v">Unreleased</div><p>Application ServicePort close drains admitted calls and release callbacks while preserving held results until explicit release. Finalization refuses outstanding views; competing calls refuse before dispatch. Query allocation failures retain their OutOfMemory class.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.32: historical reconstruction sizes temporary receipt and retained-result tables from the requested journal prefix, preserving original caps and reducing small-history allocation within bounded requests. Larger histories can still exhaust the request allocator.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77G / D05-C: real loopback HTTP listener/client composition crossed with wired ServicePort create/get (not a second dispatch labeled HTTP).</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D05 A–C — project-status notes wired ServicePort + loopback HTTP composition without companion/corpus claims.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77F / D05-B: wire typed <code>ApplicationServicePort</code> via six Eris-authorized scoped handoffs (<code>wiring.zig</code> only); preserve LocalDocumentService; remove <code>unimplementedPort</code> placeholder.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77E / D05-A: Application ServicePort contract hardening — create/get/list matrix, explicit unsupported refusals, CredentialScope enforcement, owned query results + release, truthful view stamps; NG77A enrolled; C1-NATIVE-PILOT-1 adopted (not implemented). Wiring and real HTTP remain B/C.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77D′ / docs: prepare D05-unblock/2 packet and C1-NATIVE-PILOT-1 proposal (#121).</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D04 lens cadence — project-status notes ordinary type, shape, and lens definition store/read without companion or corpus claims.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76I / D04: ordinary Application store/read of <code>ubi_lens_defs</code> with independent digest consume (forged mismatch); live lens UI remains D09.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76H / D04: definition delete returns missing on get; shared <code>type_def</code> export closure enumerable once; referencing records retained without reinterpretation.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76G / D04 U-local: expand <code>rural-definition-check</code> to <code>ubi_shape_defs</code> (<code>demo.card</code>, 6 checks total); remains unstaged under MVP runbook.</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D04 shape cadence — project-status notes ordinary type and shape definition store/read without companion or corpus claims.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76F / D04: ordinary Application store/read of <code>ubi_shape_defs</code> with independent digest consume oracle (forged mismatch); deep shape validation remains UBI.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77D / D05: dual isolated-profile ServicePort oracle — distinct store identities with matching semantic create/get; wiring still unimplemented.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77C / D05: ServicePort capacity (<code>limit</code> 201) and unknown-outcome (journal sync fault) oracle coverage; wiring still <code>unimplementedPort</code>.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77B / D05: expand ServicePort adapter oracle — stale/conflict mapping, schema mismatch, protected branch, limited query list, reopen; still not wired through <code>unimplementedPort</code>.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76E / D04 U-local: isolated RURAL <code>ubi_type_defs</code> round-trip + U digest consume (<code>rural-definition-check</code>, 3 checks); remains unstaged under MVP runbook.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83C′ / D17 U-local: ubi-baby default kind views + mapping check (14/14); remains unstaged under the MVP runbook; RURAL tip <code>817e1c1</code>.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-77A / D05: Application-backed <code>ServicePort</code> adapter (NEW files) with direct-dispatch create/get/replay/deny/close tests; <code>wiring.unimplementedPort</code> unchanged until Eris-authorized scoped handoff.</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D05 adapter — project-status notes typed Application port without companion, corpus, or wiring-cutover claims.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76C / D04: ordinary Application store/read of <code>ubi_type_defs</code> with independent digest consumption oracle; deep shape validation remains UBI.</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D01–D04 cadence — project-status reflects PF12 inactive codecs and data-defined freezes without companion/corpus ship claims; classify W19/D04 Zig orphans in verify-policy inventory.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76D / D03: U-local pure shape interpreter recorded (awaiting acceptance; UBI artifacts remain unstaged under the MVP runbook).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83A / D16: reusable source-corpus inventory copy tool with disposable fixtures (credential/symlink/hot-LOCK refusals).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83B / D16: S-owner <code>canonical-backup</code> freeze of store-v2 (sequence 215, snapshotHash recorded privately under ignored local inventory); Surreal excluded.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83C / D17: curated source-&gt;RURAL kind/envelope mapping freeze with synthetic fixtures; private bodies unpublished; artifact custody deferred to D18.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-98 / D18: content-lifecycle contract + <code>ubi_content_manifest</code> local-custody proof; D16 freeze selects oversized inline content (artifacts/ empty; dangling ids missing).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83D / D19: curated import capacity preflight planner (freeze plan feasible; 2021 actions; no mutation).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83E / D20: resumable curated import loader (durable pending sync, lost-reply cmd0 recovery, staged_nonpublished; smoke + unit regressions).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-83F: planner/loader admit chunking when base64 expansion exceeds envelope field/document bounds; private freeze load complete (687/1227, head 2088, staged_nonpublished).</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D19–D20 cadence — project-status notes curated import planning/loader tools; still no shipped companion or curated application corpus.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-75G: scoped cross-family handoff validator (empty active set; Eris authorization required before D05 Application lease exemption).</p></li>
+<li><div class="v">Unreleased</div><p>Docs: D05 ready-to-activate handoff packet + blank C1 decision sheet (no invented grants).</p></li>
+<li><div class="v">Unreleased</div><p>Website: full synchronization after D16–D18 cadence — project-status notes inventory freeze, kind mapping and content-custody without companion/corpus ship claims.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-76B / D02: freeze UBI data-contract collection names, ubi.shape/2 grammar, digest codec, finite limits and independent golden fixtures. Companion aggregate budgets remain C1 open.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-75F / D01: reconcile RURAL/UBI tip identities, active owners, build caps and C1 open gates for the data-defined MVP; no runtime change.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-48B / W19: implement inactive PF12 segment/manifest/partition codecs against independent golden vectors; functional selector green; still unqualified (PF10 qualification retained).</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-48A / W19: freeze inactive PF12 segment/manifest/partition codec semantics and golden refuse vectors; registry ready on PF00/PF05 implementation deps while PF10 qualification remains. No warehouse activation.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-84B / W18: complete scoped-grants normative dimension tables and admission/delivery fence without inventing clock or delegation answers. Implementation remains sprint 85.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-43 / W16: outside-checkout package survival probe — CRUD, restart, live backup, restore and credential rotation on a <code>/tmp</code> bundle; launcher and package unit suites re-run. Native GUI remains W17.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-44 / W15: P28 documentation preparation — <code>CAPABILITIES.md</code>, <code>DEVELOPMENT.md</code> and <code>evidence/docs.md</code> map operations to proofs without claiming packet done or acceptance verified.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-44B / W14: cookbook matrix completes batch, fork isolation, stale-head conflict and exact-body idempotent retry on packaged <code>rural</code>. Compaction backup remains W05-gated.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-44A / W14: operator CLI inventory and finite packaged cookbook — schema/create/get/query/backup examples via <code>request</code>, G12 ReleaseSafe build recipe, MCP query+changes wording. Short-verb FeatureUnavailable hooks and checkpoint-dependent backup remain explicit non-goals.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-41E / W13: freeze normative schemas and durable-fixture expectations for deferred MCP <code>catalog</code>, <code>context</code> and <code>expand</code> without advertising them; map five golden plans to sole-owner gaps and one bundled owner question. No invented golden arithmetic; <code>transact</code> stays write-deferred.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-41D / W12: sole-owner MCP probe completes advertised <code>query</code>+<code>changes</code> functional coverage — deletion-to-empty replacement pages, foreign-plan cursor refusal, packaged-bundle re-run, and harness unit tests. Catalog/context/ expand/transact stay unadvertised. No production MCP repair this unit.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-75E / W11: bridge-wire golden marks executable vs deferred cases; proves <code>2^53−1</code>/<code>2^53</code>/<code>2^53+1</code> decimal round-trip, member-order create retry, and unknown-critical refuse with zero mutation. Colliding numeric lease reuse stays non-executable (store never reuses tokens). No UBI files invented.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-40C / W10: finite lifetime proofs — cross-connection snapshot-lease borrow/release while a retained clone is used, leaf-drop pin survival with expiry reclaim, parent-drop with <code>merge_base</code> pin and readable descendant, create-receipt replay after deletion without a second effect, and overlapping backup <code>BackupBusy</code> refusal without staging. Mid-copy/checkpoint-aware backup cancel remains W05-gated. Not a soak or power-loss claim.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-40 / W09: freeze authority schedules (revoke-before-prepare vs committed-receipt replay) and prove a bounded live-socket hostile corpus on owned <code>rural serve</code> (<code>check_hostile_service.py</code>) with zero durable mutation and a subsequent valid create. Listener on-disk token rewrite is not admitted. Not a fuzz-throughput or power-loss claim.</p></li>
+<li><div class="v">Unreleased</div><p>Sprint-39 abrupt-kill matrix closed on a packaged shipping <code>rural</code> with separately identified unshipped crash helpers: helper digests rehashed before/after, package <code>bin/</code> excludes crash-helper binaries, and <code>--package-bundle</code> asserts that exclusion.</p></li>
+<li><div class="v">Unreleased</div><p>Abrupt-kill harness gains a service pre-reply cut: an unshipped child wraps real Application dispatch, hangs after the response is built and before listener send, and the parent compares a pipe-observed seven-field receipt to the post-restart idempotent retry (not an HTTP acknowledgment).</p></li>
+<li><div class="v">Unreleased</div><p>Local <code>package-prototype</code> source payload includes <code>tests/fixtures/prototype/v1/bridge-wire-golden.json</code> so copied bridge-wire tests can load their fixture; package tests assert manifest closure.</p></li>
+<li><div class="v">Unreleased</div><p>Checkpoint-dependent (compacted) stores refuse journal-only <code>RURALBK1</code> backup before staging: <code>CheckpointDependentBackupUnsupported</code> / <code>checkpoint_dependent_backup_unsupported</code>. Non-compacted v1/v2 backup/restore is unchanged; full checkpoint-aware archives remain a later contract.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.31: sole-owner <code>rural mcp</code> advertises process-local <code>changes</code> polling. Successful <code>query</code> calls return a session <code>plan_id</code>; <code>changes</code> re-runs that saved plan and returns <code>unchanged</code> or a complete <code>changed</code> page when the matching row count is ≤ limit. Overflow refuses without advancing the poll cursor (resnapshot via <code>query</code>); entries are a replacement view, not a CDC delta. Plans die with the adapter; this is not a durable feed and not Application <code>/v1/changes</code>.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.30: offline compact copies <code>table.limits</code> when present, and backup format version 2 embeds the source receipt-table cap so restore writes that cap before open. Restore cuts the journal from validated <code>journal_bytes</code> so legacy version 1 (76-byte header) still restores with the default 100,000 cap. Default caller options can no longer replace a 4,096-cap source through compact or backup-&gt;restore.</p></li>
+<li><div class="v">Unreleased</div><p>Prototype test inventory includes offline compaction and pinned-read cases.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.29: the owning service publishes retained-history checkpoints on the D1 trigger (≥ 8,192 commits or ≥ 16 MiB of journal since the last generation, one in flight, ≥ 60 s between attempts, skipped while a backup runs, and on clean shutdown when the trigger is met). Service options can override the thresholds. Status reports last generation, sequence, duration and failures.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.21: <code>rural compact</code> writes a verified compacted store into a new directory. Journals gain version 3 with base sequence and offset so reopen imports the checkpoint and replays only the retained suffix. Source store bytes are never modified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.25: a pending checkpoint, backup or history capture gets the writer gate after at most one more commit. Capture hold p99 at 1,024 branches stays under 1 ms without a persistent branch list.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.24: connected <code>rural-visual</code> records frame telemetry (optional <code>--telemetry</code> path). The P26 service driver can attach the native client during baseline (<code>--native-visual</code>, <code>--native-telemetry-dir</code>, <code>--native-automation</code>). Measured native evidence requires load-phase samples. On Apple M3, baseline with native attached kept 500 ev/s; input-to-visible and frame p95 medians were 17.04 ms (L02 -&gt; partial).</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.22: service clients can <code>pin_snapshot</code> a (branch, head) lease (TTL 30 s, at most 64 leases per connection and 1,024 per service), <code>release</code> it, and repeat reads by <code>lease_id</code> against the pinned root. Expired leases return <code>lease_expired</code>; full connection or service caps return <code>lease_limit</code>. Leases are process-local and are not persisted. <code>rural serve</code> allows 1,024 HTTP requests per keep-alive connection so a Session can hold a lease across sustained pinned reads.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.23: a store chooses its receipt and result table cap at create (default 100,000; allowed range 1,024–1,000,000), persists it as <code>table.limits</code>, and reuses that value on every open. Checkpoint encode and load limits follow the persisted cap.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.19: checkpoint open verifies <code>prefix_sha256</code> against the journal prefix and returns <code>RecoveryRequired</code> on mismatch. <code>Database.publishCheckpoint</code> is serialized per database and retains only CURRENT plus one previous generation after CURRENT is durable. A post-backup checkpoint publish failure is counted in service <code>status</code> (<code>checkpoint.publish_failures</code>, <code>checkpoint.last_error</code>) instead of being swallowed. <code>rural version</code> prints the released VERSION. <code>scripts/p26_phase_summary.py</code> summarizes phase-only P26 driver JSON.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.18: while probing a document, a scalar collection query that finds a falsified equality predicate skips the rest of that document&#x27;s body. Results, ordering and sort-value validation are unchanged.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.17: collection queries whose predicates are all scalar comparisons or <code>exists</code> checks, naming at most sixteen body fields across predicates and sort, read identity, deletion state and those fields with a non-allocating JSON token probe instead of decoding each document. Documents the probe cannot represent, such as those with escaped tokens, fall back to the full borrowed decoder. Results and ordering are unchanged.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.16: collection queries seek directly to <code>document/&lt;collection&gt;/</code> and stop at the first key outside it, so <code>max_visited</code> counts only entries of that collection. Every matching sort value is still validated. On the Apple M3 the frozen <code>filter_sort20</code> target (p95 ≤ 5 ms at 4,096 records) is not met; the last quiet-host median before these query changes was 19.97 ms.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.15: <code>Database.open</code> loads a published checkpoint when <code>CURRENT</code> is present: import the image, then replay only the journal suffix. Corrupt or mismatched checkpoint metadata fails closed (<code>RecoveryRequired</code>) and never falls back to an older generation. <code>Database.publishCheckpoint</code> captures, encodes and publishes the next generation into the store directory (generation 1 when <code>CURRENT</code> is absent). Successful profile backups best-effort publish a checkpoint afterward; <code>rural checkpoint &lt;parent&gt; &lt;store&gt;</code> publishes explicitly. Full journal bytes remain; no reclamation. On Apple M3, a 20,000-record / 313-sequence profile opened in about 17–30 ms by full replay versus about 15–16 ms via checkpoint with an empty suffix (three trials each). P26 is not qualified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.14: checkpoint capture no longer takes a second table writer. <code>Database.captureCheckpoint</code> returns a read-only frozen view (<code>state.Frozen</code>): a copy of the branch catalog, shared map roots, the receipt and result tables retained as a reader, and floors fixed at capture. The live engine keeps appending in place, so any number of commits can follow a held capture; before, the 129th commit after a capture failed with <code>OutOfMemory</code>. The writer gate covers one fstat, the in-memory boundary and the catalog copy (O(branches), at most <code>max_branches</code>); the journal header is verified after the gate with the recovery validator, and a failure there poisons the journal as a corrupt frozen backup prefix does. Checkpoint captures now count in <code>last_capture_hold_ns</code>. Recovery and streaming backup share one journal validator; a sub-64-byte header or frame tail with invalid leading bytes is now reported by streaming backup as invalid, as recovery already did, instead of incomplete. Checkpoints are still not used by <code>Database.open</code> or the service. On the Apple M3 the hold is 2.5–16 µs at sequence 2 and at 10,002, and 174 µs at 1,001 branches; a capture held across 10,000 commits adds no RSS. Against main in the same session: C = 161,759 against 162,322 events/s, overload goodput 0.960 C against 0.958 C, and a 10-minute soak RSS slope median of 0.0443% against 0.0317%. Linux is not measured.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.13: the <code>rural</code> executable chooses its process allocator explicitly with the <code>-Dallocator</code> build option (<code>libc</code>, <code>smp</code> or <code>debug</code>) instead of inheriting Zig start code&#x27;s choice. Debug builds keep the leak-reporting DebugAllocator. Release builds link libc and use its malloc on macOS and on glibc Linux; musl Linux and other targets use SmpAllocator. Linux release builds were previously on DebugAllocator, which serializes every allocation behind one lock; they are now dynamically linked against glibc. <code>rural version</code> names the allocator. A new <code>build-rural</code> step installs only the service. On the Apple M3, SmpAllocator matched libc malloc on throughput (C about 295k events/s) but grew RSS at 0.73% of the mean over the 10-minute soak against about 0.04% for libc malloc, so libc malloc is the release default. Linux performance with the new allocator is not measured yet.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.12: backup capture freezes the journal prefix under the writer gate and streams that prefix afterward, so admitted writers are not held for the copy. The <code>RURALBK1</code> format and the 64 KiB streaming buffer are unchanged. A corrupt prefix found during the unlocked copy poisons the source, as before. The capture-hold counter is atomic. On the Apple M3 reference host the old in-gate copy of a full 64 MiB journal takes 116 ms, over the 50 ms admission deadline; the production hold is about 1 µs at every size, including while another writer and a second backup run. The P26 service driver now records the 40 s baseline and 100 fork/edit/drop cycles (median of three, same variation rule as calibration); during the cycles a second connection keeps reading the pinned window while main ingests outside it. Native timing stays unmeasured because it needs a GUI. On the Apple M3 the baseline acknowledges all 20,000 events at 500/s (batch-ack p95 about 4 ms, read p95 about 70 ms) with exact totals after restart; the branch cycles keep every pinned read equal and grow RSS by under 0.4 MB; C = 182,416 events/s, overload goodput 0.961 C, drain 175,696 events/s; the 10-minute soak RSS slope median is 0.052% of the mean. Linux VM figures are recorded separately in the performance evidence. P26 is not qualified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.11: receipts and intake-request results are preallocated append-only tables capped at <code>max_receipts</code> (default 100,000). A full receipt table returns <code>ReceiptLimit</code>. A full result table returns <code>RecordLimit</code>. Nothing is evicted, and a matching replay still works at the cap. The event-accounting hint is one 512-byte buffer per branch. A fork copies that hint and freezes which parent result slots stay visible; a dropped branch keeps that link for its descendants. Unique-owner commits of those keys allocate nothing after init. Snapshots read and release the shared tables without the publication lock, so their reference counts are atomic and index cells are published with release/acquire ordering. The tables add about 60 MB of resident memory per open store at the default cap. On the Apple M3 reference host the 10-minute soak&#x27;s current-RSS slope is 0.031% of the mean (median of three; 2.43% before), with C = 181,590 events/s (CV 0.19%), overload goodput 0.958 C and drain 174,440 events/s. On the Linux VM the slope is 1.244% of the mean (15.3% before) and peak RSS under overload drops from 300 MB to 218 MB at a matched offer; overload goodput and drain at 4× C miss their floors there on both the old and the new build.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.10: backup capture streams the journal through a fixed 64 KiB buffer under the writer gate instead of allocating the image. Budget failure still happens before the staging file exists. Header write, plain fsync, and no-replace rename stay after the gate. The <code>RURALBK1</code> format is unchanged, and a streamed artifact restores like any other capture. The service driver samples a Linux child from <code>/proc</code> (current VmRSS, threads, fd count); macOS <code>proc_pidinfo</code> sampling is unchanged. A Linux cloud VM 10-minute soak no longer shows a journal-sized RSS spike at backup, but current RSS still grows with the live receipt and record maps (about 40 KB/s on that host), so the frozen 5% slope misses there. On the Apple M3 reference host the 10-minute soak now meets every L06 criterion, including the 5% current-RSS slope (2.4% of the mean, down from 29%), with no per-backup RSS step; C = 165,958 ev/s and overload goodput 0.937 C. L06 stays partial pending coordinator re-review, and P26 is not qualified (baseline, native and branch sections unmeasured).</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.9: P26 admission control and calibrated load evidence. Overload is now HTTP 503 <code>busy</code> (<code>rejection_proven</code>, <code>retry: &quot;same_identity&quot;</code>, <code>retry_after_ms</code>, <code>Retry-After</code>) on a kept-alive connection, with 429 reserved. <code>rural serve</code> gets 16 workers within a 112 MiB buffer budget, a kernel backlog of 128, and queue limits of 12 jobs / 2 MiB with a 50 ms wait deadline, early refusal before parsing, and admission/resource metrics in <code>status</code>. <code>ingest_events</code> accepts an omitted <code>expected_head</code> (backward compatible), and the producer writes head-free intents and retries proven busy with the same identity. Also: a decode scratch hoist in <code>sky/events.zig</code>, and the intake proof now carries across document commits (a ≈50 ms rescan per CRUD at 20k events is gone). New separate-process driver <code>tools/prototype/service_driver.zig</code> (<code>build-service-driver</code>) and checker schema <code>rural-p26-mixed-load/v2</code>. Measured: C = 176,325 ev/s (CV 2.2%); overload goodput 0.974 C with 7,480 typed 503s, admitted p95 5.8 ms, drain 168.7k ev/s, restart exact. The 10-minute soak passes every check except the current-RSS slope (backup allocator high-water plus store growth), so L06 stays partial. The overload window is cap-safe (21 s instead of 30 s; see performance.md). P26 is not qualified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.8: bounded P26 service load harness slice in <code>tests/prototype/service_load.zig</code> (build case <code>service-load</code>) — real loopback listener + Application + commit queue over HTTP/JSON: L04 30 s at 4× with exact 20,000 end state, measured drain and restart; saturation probe showing explicit stale_head/connection refusals (QueueFull unreachable via HTTP); L06 groundwork (backup, rolling-window expiry, resource sampling) with a 20 s smoke. L04 -&gt; partial; L02/L06 remain missing. README VERSION wording corrected for 0.0.x. No production code changed. P26 not qualified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.7: headless ReleaseSafe P26 slices in <code>tests/prototype/fairness.zig</code> — L05 pinned reader + 100 fork/edit/drop cycles with bounded retained bytes, restart and explicit BranchLimit; L03 durable batch64/CRUD/read latency after 5 s warm-up with restart identity check. L03/L05 -&gt; partial; L02/L04/L06 remain missing (native / P26 harness). P26 not qualified.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.6: bounded P24 durable V06 — Compass retire, two-plan compare without score, personal/shared mandate privacy and revoked-mandate dispatch refusal via Application.dispatch in <code>tests/prototype/scenarios.zig</code>; refresh native-functional evidence and PROGRESS (V06 partial); P24 remains running.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.5: bounded P24 durable V10 — local-only offline workflow (launcher profile rules, CRUD, branch, backup/restore) without MCP/model/registry in <code>tests/prototype/scenarios.zig</code>; refresh native-functional evidence and PROGRESS (V10 partial); P24 remains running.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.4: bounded P24 durable V05 — intake accept/duplicate/second-event drain with exact analytics and empty-batch rejection in <code>tests/prototype/scenarios.zig</code>; refresh native-functional evidence and PROGRESS (V05 partial); P24 remains running.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.3: bounded P24 durable V09 — five Oracle MCP stdio queries with discovery, exact fixture answers, unchanged delta, transfer bound, and scoped denial in <code>tests/prototype/scenarios.zig</code> (build.zig wires mcp_client/oracle_bench into scenarios); refresh native-functional evidence and PROGRESS (V09 partial); P24 remains running.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.2: bounded P24 durable scenarios — V07 TEST_CREDIT reserve/capture/release + lost-reply hold, and V08 backup-during-use restore into a new directory in <code>tests/prototype/scenarios.zig</code>; refresh native-functional evidence and PROGRESS (V07/V08 partial); P24 remains running.</p></li>
+<li><div class="v">Unreleased</div><p>VERSION 0.0.1: bounded P24 durable scenario evidence — V01 reopen survival and V04 child/grandchild isolation with stale-head refusal in <code>tests/prototype/scenarios.zig</code>; refresh native-functional evidence and PROGRESS ledger; mark P24 running (not done).</p></li>
+<li><div class="v">Unreleased</div><p>License the repository under Apache License 2.0; product VERSION uses 0.0.x until an explicit 1.0.0 release.</p></li>
+<li><div class="v">Unreleased</div><p>Park PF10/PF11/PF15 performance-program status as deferred: integrated work remains on main, open numerical/optional qualification is not claimed complete.</p></li>
+<li><div class="v">Unreleased</div><p>Decode immutable query documents with borrowed plain JSON tokens, preserving the existing parser and result ownership; projected results still copy their returned bytes. This reduces parser allocation but does not establish a latency improvement.</p></li>
+<li><div class="v">Unreleased</div><p>Add the directory-edition embedded API over a caller-owned directory, with admission, drain, and close, committed and replayed receipts, and group-unknown cause metadata. This is not a performance qualification or a main-file edition.</p></li>
+<li><div class="v">Unreleased</div><p>The intent read captures control and main together using snapshotPair(2, 1), and a deleted main is reported before intent-disabled. The command gate stays with the turn except across a fresh prepared append. Merge planning uses branch-history capture, while compare does not take that gate.</p></li>
+<li><div class="v">Unreleased</div><p>Add opt-in scalar index generations, bounded backfill and exact-root verification; default application routes still use their authoritative validation.</p></li>
+<li><div class="v">Unreleased</div><p>Add validated logical checkpoint import/export, writer-ordered capture, immutable publication and bounded streaming replay; live checkpoint recovery and journal reclamation remain pending.</p></li>
+<li><div class="v">Unreleased</div><p>Reuse bounded authenticated HTTP connections with per-request credentials, strict frame boundaries, idle/lifetime/request caps and cancelable connection establishment. The validated Zig product client can opt into persistent sessions; existing CLI callers remain one-shot.</p></li>
+<li><div class="v">Unreleased</div><p>Sequence owner-only Application commands through a bounded caller-led queue. Adjacent document writes can share one durable sync while retaining individual receipts and rejections; control, merge, branch and backup commands remain ordered barriers. Group-only preappend capacity failures fall back to serial commits, and uncertain outcomes retain their original retry identity.</p></li>
+<li><div class="v">Unreleased</div><p>Reuse one lazy 8 MiB group-preparation buffer per open database under writer admission, releasing it on close and refusing allocation for closed or recovery-fenced owners. The source change passed frozen full correctness verification; the memory tradeoff and open grouped-latency gate remain explicit.</p></li>
+<li><div class="v">Unreleased</div><p>Audit graph relations once per traversal, then expand bounded sorted adjacency; reject malformed authoritative relations as store corruption.</p></li>
+<li><div class="v">Unreleased</div><p>Validate homogeneous unique-field document batches against one snapshot-owned scalar view, with bounded parsing and the existing scan fallback for legacy values.</p></li>
+<li><div class="v">Unreleased</div><p>Reuse verified analytics totals between exact committed heads, with invalidation on raw writes, catalog changes, reopen or uncertain outcomes; keep authoritative history audits on misses and original retry counts.</p></li>
+<li><div class="v">Unreleased</div><p>Open up the homepage hero illustration by removing its panel border and background and adding space around the existing animation.</p></li>
+<li><div class="v">Unreleased</div><p>Add opt-in measurement v2 with prebuilt requests, bounded scheduled arrivals, visible refusals and a separate native durable CRUD probe; retain the historical v1 benchmark.</p></li>
+<li><div class="v">Unreleased</div><p>Bound sorted query selection to the requested page and materialize winners only, fixing large-document request-arena exhaustion while preserving sort, projection and error semantics.</p></li>
+<li><div class="v">Unreleased</div><p>Add allocation-free, snapshot-owning forward/reverse key ranges to the immutable ordered map.</p></li>
+<li><div class="v">Unreleased</div><p>Publish the bounded local performance report with raw synthetic observations and explicit comparison limits.</p></li>
+<li><div class="v">Unreleased</div><p>Add an animated, branded social preview with a static fallback and Open Graph metadata for public pages.</p></li>
+<li><div class="v">Unreleased</div><p>Improve the public website&#x27;s diagrams and motion across the database story, including responsive knowledge-base illustrations, a restored interactive mechanism explorer, and accessible reduced-motion behavior.</p></li>
+<li><div class="v">Unreleased</div><p>Connect the public knowledge base to repository-authored mathematical foundations and verified local import evidence, with explicit website source and image allowlists.</p></li>
+<li><div class="v">Unreleased</div><p>Add a private, one-way SurrealDB projection import from a real project, with exact RURAL readback, paged graph reads, bounded large-collection queries, native collection launch and a mathematical prototype whitepaper.</p></li>
+<li><div class="v">Unreleased</div><p>Replaced all interface arrow glyphs with SVG vectors and added a reusable source and rendered-page glyph check.</p></li>
+<li><div class="v">Unreleased</div><p>Stabilized the mobile first paint and replaced API playground arrows with consistent inline SVG icons.</p></li>
+<li><div class="v">Unreleased</div><p>Replaced device-dependent interface symbols with inline SVG vectors and added a rendered-page emoji regression.</p></li>
+<li><div class="v">Unreleased</div><p>Reframed the public website around RURAL as a database, synchronized its implementation status, and added interactive write, graph, recovery and data-flow diagrams.</p></li>
+<li><div class="v">Unreleased</div><p>Package the public Go website for Dokploy, with explicit public binding and a canonical www.rural.internet.technology redirect.</p></li>
+<li><div class="v">Unreleased</div><p>Native plan comparison and explicit local proposal prepare/apply/cancel/reconcile, with principal-bound pending8 recovery.</p></li>
+<li><div class="v">Unreleased</div><p>Deterministic two-plan comparison and durable local task proposals with separate consent grants, explicit apply and restart quarantine.</p></li>
+<li><div class="v">Unreleased</div><p>Native TEST_CREDIT wallet controls with principal-bound pending7 recovery; no real-money rails.</p></li>
+<li><div class="v">Unreleased</div><p>Add explicit profile4 wallet activation, conserved TEST_CREDIT reservations/capture/release and scoped intention reads.</p></li>
+<li><div class="v">Unreleased</div><p>Hold unknown outcomes and quarantine unfinished intentions after restart/restore until explicit local reconciliation.</p></li>
+<li><div class="v">Unreleased</div><p>Inspect personal/shared terms and explicitly create, consent, revoke or retire mandates in the Zig client.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve principal-bound control commands across uncertain replies and restart without moving document navigation to control storage.</p></li>
+<li><div class="v">Unreleased</div><p>Add consent format2 with authenticated self-consent, revocation and owner retirement; historical participant records remain passive.</p></li>
+<li><div class="v">Unreleased</div><p>Bind eligibility to current canonical Compass state, disclosure, expiry and complete consent; retain original receipts through restart. No dispatch or real-money endpoint is introduced.</p></li>
+<li><div class="v">Unreleased</div><p>Add personal/shared fixture Compass views and explicit create, priority edit/retire, state and disclosure commands.</p></li>
+<li><div class="v">Unreleased</div><p>Bind pending native commands to their authenticated principal across restart; clear private projections on identity changes.</p></li>
+<li><div class="v">Unreleased</div><p>Add explicit profile3 activation, fresh fixed fixture credentials, and durable owner-scoped Compass commands.</p></li>
+<li><div class="v">Unreleased</div><p>Restrict shared views to disclosed shared-project records; preserve original receipts across retries and restarts.</p></li>
+<li><div class="v">Unreleased</div><p>Mandate consent, proposal execution and native V06 remain pending.</p></li>
+<li><div class="v">Unreleased</div><p>Add strict versioned Compass and mandate record codecs that retain exact values, stable identities and explicit canonical-main references.</p></li>
+<li><div class="v">Unreleased</div><p>Add priority replacement and retirement with retained history; reject revision overflow before any state change and preserve revisions for semantic no-ops.</p></li>
+<li><div class="v">Unreleased</div><p>These are domain and persistence foundations; profile3, shared-principal service operations and native V06 remain pending.</p></li>
+<li><div class="v">Unreleased</div><p>Add a Zig launcher that authenticates existing local services and owns only the children it starts.</p></li>
+<li><div class="v">Unreleased</div><p>Add an exclusive-output bundle with bounded source copies, retained notices and a sorted SHA-256 inventory; compiler, SDK and populated dependency cache remain explicit rebuild prerequisites.</p></li>
+<li><div class="v">Unreleased</div><p>Add owner-authenticated, bounded live backups with stable artifact identities and explicit publication uncertainty.</p></li>
+<li><div class="v">Unreleased</div><p>Restore a validated backup into a new directory without starting services or copying runtime credentials; preserve the original store.</p></li>
+<li><div class="v">Unreleased</div><p>Bind mandate permission to an exact nonempty action, matching Compass owner/context and an unexpired deadline.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve simulated-credit operation identity across retries and check bounded capacity before effects; funding cannot spend held credit.</p></li>
+<li><div class="v">Unreleased</div><p>Make the Compass presentation reuse the mandate permission predicate so expiry and owner/context mismatches cannot appear current.</p></li>
+<li><div class="v">Unreleased</div><p>These corrections harden the existing models; durable wallets and shared-principal service authorization remain unimplemented.</p></li>
+<li><div class="v">Unreleased</div><p>Add native three-way body previews, explicit conflict choices and target confirmation from the branch panel.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve the original pending merge through uncertain delivery and validate the target receipt while retaining active branch selection.</p></li>
+<li><div class="v">Unreleased</div><p>Add authenticated comparison and atomic body-only merge for an existing collection from a descendant branch into its ancestor, with durable fork bases and explicit conflict choices.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve exact merge intentions in pending format4 and expose a strict owned comparison client; native conflict controls use the same frozen comparison and pending formats.</p></li>
+<li><div class="v">Unreleased</div><p>Refuse unsupported membership, metadata, schema, relationship and unique-field changes without writes.</p></li>
+<li><div class="v">Unreleased</div><p>Add caller-bounded, fully validated durable history capture and isolated historical snapshot reconstruction; used by the bounded document merge integration.</p></li>
+<li><div class="v">Unreleased</div><p>Omit identical source/target changes and reject extraneous or duplicate conflict resolutions in the pure merge decision module.</p></li>
+<li><div class="v">Unreleased</div><p>Add bounded durable branch lineage inventory and explicit native selection, fork and drop controls over journal-backed data branches.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve pending fork/drop identity through restart and validate receipts against the fork target. Branch merges remain separate work.</p></li>
+<li><div class="v">Unreleased</div><p>Add a native analytics panel over the local service, with snapshot-pinned catalog pagination, exact metric totals and explicit observed-source coverage.</p></li>
+<li><div class="v">Unreleased</div><p>Refresh rolling views through a separate background reader, retain visibly historical results across failures, and reject stale selections or foreign store identities.</p></li>
+<li><div class="v">Unreleased</div><p>Add immutable source and metric configuration, durable raw-event batches, stable event deduplication and exact scalar analytics to the local owner service. Original batch counts survive request replay and restart; observed source coverage remains distinct from exhaustive delivery.</p></li>
+<li><div class="v">Unreleased</div><p>Upgrade the service control profile to format2 on first configuration; preserve format1 initialization receipts and reject unknown control records. Older binaries cannot open format2 profiles.</p></li>
+<li><div class="v">Unreleased</div><p>Add a Zig fixture producer with a pinned store, lifetime spool lock, synchronized pending requests and receipt-verified acknowledgements. Only a proven stale-head rejection permits a fresh transport identity; uncertain delivery preserves the original request.</p></li>
+<li><div class="v">Unreleased</div><p>Public intake, event correction/deletion and sustained-load qualification remain pending.</p></li>
+<li><div class="v">Unreleased</div><p>Add native outgoing-relation inspection, creation and deletion through the shared service and retained-intent workflow.</p></li>
+<li><div class="v">Unreleased</div><p>Correct analytical observed-source coverage, bounded bucket allocation cleanup and timestamp overflow.</p></li>
+<li><div class="v">Unreleased</div><p>Preserve precise JSON decimals in relation properties through encoding, reads and restart.</p></li>
+<li><div class="v">Unreleased</div><p>Add immutable shared field semantics, schema discovery and authoritative outgoing relation reads; unsupported critical semantics block document writes.</p></li>
+<li><div class="v">Unreleased</div><p>Add a schema-derived native editor for custom collections, exact typed fields and hidden-field-preserving patches, including explicit restart retry.</p></li>
+<li><div class="v">Unreleased</div><p>Prove pre-commit rejection after receipt absence so invalid native intents can be cleared without discarding uncertain commits.</p></li>
+<li><div class="v">Unreleased</div><p>Extend native intents to a versioned general-command envelope while preserving exact legacy retry bytes.</p></li>
+<li><div class="v">Unreleased</div><p>Bound MCP startup probing to one record so large default pages do not prevent smaller valid queries.</p></li>
+<li><div class="v">Unreleased</div><p>Add a local read-only MCP process for one configured collection, with pinned session identity and supported-tool discovery.</p></li>
+<li><div class="v">Unreleased</div><p>Embed a licensed Latin font for native Croatian text and disable the graphics library’s automatic F12 screenshot capture.</p></li>
+<li><div class="v">Unreleased</div><p>Add native service title create/patch/delete, receipt display and explicit retry of synchronized pending commands after client restart.</p></li>
+<li><div class="v">Unreleased</div><p>Add atomic relation creation/deletion and bounded graph queries to the local service and CLI.</p></li>
+<li><div class="v">Unreleased</div><p>Added read-only native <code>--connect</code> service lenses with background reads, pinned store identity and shared CLI session handling.</p></li>
+<li><div class="v">Unreleased</div><p>Add an executable owner-only loopback service with private runtime credentials, session/store binding, durable create-only schemas, document and branch commands, bounded queries, and a first-party HTTP request client. Scoped grants, migrations, intake routing and native-client integration remain unqualified.</p></li>
+<li><div class="v">Unreleased</div><p>Encode document address components without slash collisions and reject stored-envelope/address mismatches; legacy ambiguous slash keys require a separately qualified migration.</p></li>
+<li><div class="v">Unreleased</div><p>Add cooperative query cancellation through bounded evaluation/sort checkpoints and same-service mutation admission, preserving immutable query snapshots during writes.</p></li>
+<li><div class="v">Unreleased</div><p>Unify document lowering with ordered batch validation, tombstone restoration/hiding, required replacement revisions, incident-edge deletion protection, metadata preservation and pre-lowering logical receipt replay.</p></li>
+<li><div class="v">Unreleased</div><p>Validate integer schemas without float conversion, constrain schema definitions and uniqueness scans, and share literal field-name/numeric rules across queries and schemas.</p></li>
+<li><div class="v">Unreleased</div><p>Write versioned <code>RURALTX3</code> optional logical hashes with an explicit presence tag; read strict legacy TX2 and mixed journals without rewriting prior records. Old binaries cannot read TX3 writes.</p></li>
+<li><div class="v">Unreleased</div><p>Add executable progress accounting that separates packet labels from reviewed acceptance evidence; neither count estimates remaining development effort.</p></li>
+<li><div class="v">Unreleased</div><p>Execute query projection and stable scalar sorting, compare supported integer values numerically, reject snapshot/plan branch mismatches, count every traversed record against the visit budget, and bound retained candidates before allocation; unsupported numeric query operands fail explicitly.</p></li>
+<li><div class="v">Unreleased</div><p>Release the encoded document buffer when complete envelope size exceeds 64 KiB; preserve exact-limit acceptance.</p></li>
+<li><div class="v">Unreleased</div><p>Save producer outboxes by synchronized atomic replacement, retain published files on uncertain directory sync, and reject oversized or torn spools.</p></li>
+<li><div class="v">Unreleased</div><p>Separate generated package caches and named local stores from source listings while retaining verification logs and all existing local data.</p></li>
+<li><div class="v">Unreleased</div><p>Count backup framing in artifact limits; clean operation-owned unpublished staging after failed capture while preserving existing files and uncertain published captures.</p></li>
+<li><div class="v">Unreleased</div><p>Release partially constructed query, graph, branch, outbox and visual results on allocation failure. Query/graph allocation failures now report errors rather than silently omitting valid results.</p></li>
+<li><div class="v">Unreleased</div><p>Reclaim expired cursor snapshots with caller-supplied time and exhaust tokens safely without consuming tokens on failed retention.</p></li>
+<li><div class="v">Unreleased</div><p>Select exact registered test roots; reject empty selections and detect unregistered test files. Add one verification entry point and executable dependency-boundary checks.</p></li>
+<li><div class="v">Unreleased</div><p>Adopt compact repository governance with explicit ownership, lock release, cancellation/drain and memory cleanup obligations.</p></li>
+<li><div class="v">Unreleased</div><p>Explored local-file RURAL cells that carry schemas, relationships and declarative lenses, with separate embedded, served, replicated and federated roles.</p></li>
+<li><div class="v">Unreleased</div><p>Added a sourced comparison, architecture diagram, clone/authority rules, proposed mathematical obligations and future delivery gates. The active prototype contracts and task statuses are unchanged; no cell synchronization, embedded edition or distributed guarantee is implemented by this research.</p></li>
+<li><div class="v">Unreleased</div><p>Corrected the documentation index&#x27;s stale planning-only status to follow the authorized implementation and task registry.</p></li>
+<li><div class="v">Unreleased</div><p>Added six TLA+ specifications, pinned SANY/TLC tooling, seven bounded positive checks and nine deliberate counterexamples.</p></li>
+<li><div class="v">Unreleased</div><p>Documented mathematical assumptions, conditional progress and mapping to Zig implementation acceptance.</p></li>
+<li><div class="v">Unreleased</div><p>Reproduced an optional logical-hash receipt encoding mismatch in a focused Zig regression witness; the later TX3 repair is recorded above. These checks do not establish a fully verified database implementation.</p></li>
+<li><div class="v">Unreleased</div><p>Defined 30 dependency-ordered Zig prototype packets, shared contracts and native visual/runtime acceptance, with a separate gate for integration into an existing application.</p></li>
+<li><div class="v">Unreleased</div><p>Adopted compact project governance, low-reasoning worker dispatch and pinned third-party prototype dependencies; archived superseded policies and elaboration.</p></li>
+<li><div class="v">Unreleased</div><p>Recorded the current failing engine baseline. This planning revision does not implement or release a working prototype.</p></li>
+<li><div class="v">Unreleased</div><p>Added conceptual research chapters on storage, privacy, visible operations, agent wallets and batched external settlement.</p></li>
+<li><div class="v">Unreleased</div><p>Read and retained the official Quilibrium whitepaper; compared current primary documentation and pinned source with AO and Morpheus, proposing owned world capsules, typed situations and explicit remote-effect contracts.</p></li>
+<li><div class="v">Unreleased</div><p>Added the Go + HTMX product website and public documentation workspace.</p></li>
+<li><div class="v">Unreleased</div><p>Introduced RURAL&#x27;s connected-fields identity, original visual assets and locally hosted typography.</p></li>
+<li><div class="v">Unreleased</div><p>Connected version, changelog and allowlisted documentation to repository sources.</p></li>
+<li><div class="v">Unreleased</div><p>Added five selectable homepage mechanism diagrams and the Why RURAL guide.</p></li>
+<li><div class="v">Unreleased</div><p>Added interactive technology walkthroughs for immutable branches, durable intake progress and Oracle computation with inspectable evidence.</p></li>
+<li><div class="v">Unreleased</div><p>Added automatic in-view motion, visible pause/manual controls, reduced-motion alternatives and an animated six-stage transaction story.</p></li>
+<li><div class="v">Unreleased</div><p>Added the browser-only API playground with editable JSON, CRUD, isolated branches, atomic failure, event retry identities and bounded Oracle results.</p></li>
+<li><div class="v">Unreleased</div><p>Expanded the database philosophy and original visual design; retained responsive layouts, static explanations, HTMX navigation and browser-asset regression coverage.</p></li>
+<li><div class="v">Unreleased</div><p>Added immutable persistent maps, checksummed log frames, bounded protocol parsing and prepared branch transactions.</p></li>
+<li><div class="v">Unreleased</div><p>Added a local journal with exclusive ownership, synchronization before success and explicit recovery states.</p></li>
+<li><div class="v">Unreleased</div><p>Began durable integration and a development protocol. Local application integration and a product release remain unfinished.</p></li>
+<li><div class="v">Unreleased</div><p>Paused database-engine development at the Operator&#x27;s request while the website is completed.</p></li>
+<li><div class="v">0.0.0 — 19.09.2026</div><p>Adopted the MDAAI repository foundation with project-specific research scope.</p></li>
+<li><div class="v">0.0.0 — 19.09.2026</div><p>Investigated a dependency-free Zig alternative to SurrealDB.</p></li>
+<li><div class="v">0.0.0 — 19.09.2026</div><p>Initial research baseline; no database product release.</p></li>
+    </ul>
+    <div class="card reveal" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="exercise">
+        <div class="big" aria-hidden="true">687 / 1,227</div>
+        <div class="nums">
+          <h3>An import exercise, read back byte for byte</h3>
+          <p>On 23 September 2026, 687 records and 1,227 links from a SurrealDB projection of the UNIVERSE application were imported and reconstructed byte for byte. A local, dated exercise. It is not a production migration and does not qualify a live corpus.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="ev-close">
+  <div class="wrap">
+    <span class="eyebrow">The standing rule</span>
+    <h2 id="ev-close">Check the evidence for your build.</h2>
+    <p class="lede">Read the architecture to see how the pieces fit, or open the docs for the exact limits of each interface.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/architecture/">Architecture</a>
+      <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+    </div>
+  </div>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-12-30">2026-12-30</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/evidence.js" defer></script>
+</body>
+</html>

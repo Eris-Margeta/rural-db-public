@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The makers · BEMBE wiki</title><meta name="description" content="An invitation behind the world: RURAL&#39;s testing ambition, bounded work, a short observed run, and the evidence and naming rules that let strangers contribute without turning wishes into history."><link rel="stylesheet" href="/bembe/wiki/assets/wiki.css"><script defer src="/bembe/wiki/assets/wiki.js"></script></head>
+<body class="wiki-page"><a class="wiki-skip" href="#content">Skip to content</a><header class="wiki-header"><a class="wiki-brand" href="/bembe/wiki/">BEMBE</a><nav aria-label="Wiki sections"><a href="/bembe/wiki/">Home</a>
+<a href="/bembe/wiki/world/">The world</a>
+<a href="/bembe/wiki/bembe/">The bembe</a>
+<a href="/bembe/wiki/peoples/">Peoples</a>
+<a href="/bembe/wiki/god/">God</a>
+<a href="/bembe/wiki/realities/">Realities</a>
+<a href="/bembe/wiki/nodes/">Nodes</a>
+<a href="/bembe/wiki/chronicle/">The chronicle</a>
+<a href="/bembe/wiki/laws/">The laws</a>
+<a href="/bembe/wiki/makers/" aria-current="page">The makers</a></nav></header>
+<main id="content" class="wiki-layout"><article class="wiki-content"><span class="wiki-status">Status: mixed</span><h1 id="the-makers">The makers</h1>
+<h2 id="lore">Lore</h2>
+<blockquote><p>The first word was spoken: &quot;to&quot;. It means wood.</p></blockquote>
+<p>[run: seed=&quot;reed&quot;; tick=1; log=&quot;.zig-cache/wiki/chronicle-reed.jsonl&quot;; locator=&quot;line 3; chronicle/100.text&quot;]</p>
+<p>The chronicle preserves a word and its English gloss in seed <code>reed</code>. The
+sentence is engine narration; a receipt and a captured player-visible result
+remain separate evidence targets.
+<a href="/bembe/wiki/chronicle/#reproducing-these-windows">Recording method and revision</a>.</p>
+<p>Proposal: picture a workshop just beyond the shore,
+where a maker leaves a lamp beside an unfinished map.
+The lamp is an editorial image, not a placed object
+or a belief attributed to bembe. The map is an invitation
+drawn from the expanded seed §0: a world whose lives
+become richer over time, and whose history can be inspected
+by someone arriving late.</p>
+<p>Proposal: RURAL is the database beneath that desired world.
+A database keeps structured state: what exists, what changed,
+and what a reader may inspect. The expanded seed §0 asks
+for everything that happens to be a receipted transaction.
+Its world is intended to test the keeper through conflict,
+distribution and replay. Those technical questions have
+a scale a visitor can care about: did a life continue,
+did a promise survive, did a journey arrive?</p>
+<p>In one small beginning, seed makers-shore reports six living
+bembe and zero word records at tick 1. At tick 120 it reports
+six living bembe and eleven word records. Equal population
+counts do not establish that the same individuals survived.
+[run: seed=&quot;makers-shore&quot;; tick=1; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 1&quot;]
+[run: seed=&quot;makers-shore&quot;; tick=120; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<p>Interpretation: the changing count offers a doorway into
+the workshop. It invites questions about the eleven records,
+their meanings and their makers. A count alone cannot answer
+those questions. A growing vocabulary is a subject to
+investigate, not a translated conversation to invent.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Lore"><button type="button" class="wiki-copy" aria-label="Copy prompt for Lore" aria-controls="makers-prompt-1">Copy prompt</button><details><summary>Preview prompt for Lore</summary><pre id="makers-prompt-1" data-prompt-text tabindex="0">Write the makers section overview for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (9), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-overview.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h2 id="mechanism">Mechanism</h2>
+<h3 id="rural-and-the-world">RURAL and the world</h3>
+<p>Proposal: Map mechanics to transactions, receipts, storage and capabilities; label service emulation honestly. Source: demos/bembe/SPEC.md §0–6; docs/bembe/SPEC/00-SEED-EXPANDED.md P6, P23. Planned sub-page: <code>makers/rural-and-the-world.md</code>.</p>
+<p>Proposal: the game is intended to test RURAL through
+the pressure of a world, as expanded seed §0 explains.
+A single stored number is easy to inspect. A world asks
+whether related changes stay together, whether competing
+histories can meet, and whether memory remains readable
+after interruption. These are design questions, not results
+established by a short count of living bembe and words.</p>
+<p>Proposal: P6 asks each mechanic to name the database feature
+carrying it, with a test that fails when the game bypasses
+that feature. Explain the particular load placed on RURAL,
+the observable outcome, and the failure that would reveal
+a broken connection. Preserve real/service/unavailable
+capability distinctions: service emulation must not acquire
+an engine capability through poetic wording.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Proposed world question</th><th scope="col" class="wiki-align-left">Concern to investigate</th><th scope="col" class="wiki-align-left">Source</th></tr></thead><tbody><tr><td class="wiki-align-left">Can a change remain whole?</td><td class="wiki-align-left">Atomic commits and receipts</td><td class="wiki-align-left">Expanded seed §0; PLAN §2</td></tr><tr><td class="wiki-align-left">Can two histories meet?</td><td class="wiki-align-left">Branches and conflict</td><td class="wiki-align-left">Expanded seed P6</td></tr><tr><td class="wiki-align-left">Can a node remember tomorrow?</td><td class="wiki-align-left">Storage and checkpoints</td><td class="wiki-align-left">Expanded seed P6, P29</td></tr><tr><td class="wiki-align-left">Can another island be inspected?</td><td class="wiki-align-left">Replication and projections</td><td class="wiki-align-left">Expanded seed P2, P6</td></tr><tr><td class="wiki-align-left">Can an act be authorized?</td><td class="wiki-align-left">Intent, mandates and identity</td><td class="wiki-align-left">Expanded seed P6</td></tr><tr><td class="wiki-align-left">Can the past explain the present?</td><td class="wiki-align-left">History and read views</td><td class="wiki-align-left">Expanded seed P6, P23</td></tr></tbody></table>
+<p>Proposal: this table maps investigations, not coverage.
+The copied VISION-AUDIT, dated 2026-10-12 21:58, records
+shallow adoption and failures of visible civilization.
+PLAN §0 records a later node-work programme. These are
+dated testimony and planned work; neither proves those
+outcomes in this run. Keep their moments distinct rather
+than making either a timeless account of the world.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="RURAL and the world"><button type="button" class="wiki-copy" aria-label="Copy prompt for RURAL and the world" aria-controls="makers-prompt-2">Copy prompt</button><details><summary>Preview prompt for RURAL and the world</summary><pre id="makers-prompt-2" data-prompt-text tabindex="0">Map mechanics to transactions, receipts, storage and capabilities; label service emulation honestly. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (10), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-rural-and-the-world.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="minds-art-and-sound">Minds, art and sound</h3>
+<p>Proposal: Explain pure minds, procedural art, voices and shared control intent across browser and desktop. Source: demos/bembe/SPEC.md §4, §7–8; docs/bembe/SPEC/00-SEED-EXPANDED.md P22, P25, P30, P33. Planned sub-page: <code>makers/minds-art-and-sound.md</code>.</p>
+<p>Proposal: PLAN §2 separates engine, minds and surfaces.
+In its architecture, the engine keeps the world records,
+minds calculate changes, and surfaces make the world
+available to a player. Expanded seed P25 asks for families
+of appearances; P30 and P33 describe desktop and controls.
+Ask which layer a claim concerns before choosing evidence.</p>
+<p>Proposal: an exact coined word would support a language
+passage; a captured frame would support an appearance
+passage; an audio capture would support a heard voice.
+P25 and P27 give the design context. This headless trace
+supplies counts, so it cannot establish what a bemba
+looked like, what sound reached a player, or whether
+a control was discoverable.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Minds, art and sound"><button type="button" class="wiki-copy" aria-label="Copy prompt for Minds, art and sound" aria-controls="makers-prompt-3">Copy prompt</button><details><summary>Preview prompt for Minds, art and sound</summary><pre id="makers-prompt-3" data-prompt-text tabindex="0">Explain pure minds, procedural art, voices and shared control intent across browser and desktop. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (20), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-minds-art-and-sound.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="harness-and-evidence">Harness and evidence</h3>
+<p>Proposal: Explain headless observations, visual checks and stress scenarios without exposing private files or implying schedules exist. Source: docs/bembe/SPEC/00-SEED-EXPANDED.md P27–28; docs/bembe/V1-NODES.md §7. Planned sub-page: <code>makers/harness-and-evidence.md</code>.</p>
+<p>A headless harness advances the world without drawing it. Its records let
+another reader inspect an event; a visual check asks whether the player can
+see the corresponding change. Each answers a different question.</p>
+<p>Keep seed, tick, command, revision and record locator beside an observation.
+A count of words cannot recover their sound. A passing file-existence check
+cannot establish authentic quotation or a usable page. Read the claim and
+its cited record together, then test the surface the player actually uses.
+The <a href="/bembe/wiki/chronicle/#reproducing-these-windows">chronicle&#39;s recording method</a>
+shows how committed documents were collected alongside summary samples.</p>
+<p>Proposal: connect a chronicle event, its transaction receipt and a captured
+frame in one bounded experiment (expanded seed P6/P27). The current excerpts
+do not yet provide that complete path.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Harness and evidence"><button type="button" class="wiki-copy" aria-label="Copy prompt for Harness and evidence" aria-controls="makers-prompt-4">Copy prompt</button><details><summary>Preview prompt for Harness and evidence</summary><pre id="makers-prompt-4" data-prompt-text tabindex="0">Explain headless observations, visual checks and stress scenarios without exposing private files or implying schedules exist. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (30), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-harness-and-evidence.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="contributing-to-the-atlas">Contributing to the atlas</h3>
+<p>Proposal: Explain copy prompts, review, source consistency and how a proposed page earns observed status. Source: docs/bembe/SPEC/00-SEED-EXPANDED.md P34. Planned sub-page: <code>makers/contributing-to-the-atlas.md</code>.</p>
+<p>Choose a question small enough to answer honestly.
+Use its prompt, then read README and CONTRIBUTING.
+Submit one UTF-8 Markdown document at the concrete
+contrib path in the prompt, in your own local copy.
+Planned sub-pages are future integration destinations,
+not live links. Review and publication are separate.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Front matter field</th><th scope="col" class="wiki-align-left">Required form</th></tr></thead><tbody><tr><td class="wiki-align-left"><code>title</code></td><td class="wiki-align-left">Quoted string matching the single H1</td></tr><tr><td class="wiki-align-left"><code>section</code></td><td class="wiki-align-left">Quoted allowed section; here &quot;makers&quot;</td></tr><tr><td class="wiki-align-left"><code>order</code></td><td class="wiki-align-left">Nonnegative integer; this landing is 9</td></tr><tr><td class="wiki-align-left"><code>status</code></td><td class="wiki-align-left">Bare real, proposed or mixed</td></tr><tr><td class="wiki-align-left"><code>sources</code></td><td class="wiki-align-left">Nonempty JSON array of existing source paths</td></tr><tr><td class="wiki-align-left"><code>runs</code></td><td class="wiki-align-left">JSON array of seed, ticks and log objects</td></tr><tr><td class="wiki-align-left"><code>summary</code></td><td class="wiki-align-left">Quoted plain text, 20–40 words</td></tr></tbody></table>
+<p>Keep these seven fields in order between standalone
+front matter delimiters. Normal contributions use Lore,
+Mechanism, Evidence, Proposals and gaps as their H2s,
+and 400–700 body words excluding headings, citations
+and comments. Section landings can be longer; their prompts
+still request the ordinary contribution length.</p>
+<p>Real means behavioural claims are observed and cited;
+proposed means none is offered as observed; mixed means
+both occur, with paragraph labels. These editorial states
+differ from engine capabilities. A proposed page can be
+accepted as a useful design account; acceptance does not
+turn wishes into events or satisfy a chronicle gate.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Contributing to the atlas"><button type="button" class="wiki-copy" aria-label="Copy prompt for Contributing to the atlas" aria-controls="makers-prompt-5">Copy prompt</button><details><summary>Preview prompt for Contributing to the atlas</summary><pre id="makers-prompt-5" data-prompt-text tabindex="0">Explain copy prompts, review, source consistency and how a proposed page earns observed status. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (40), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-contributing-to-the-atlas.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="naming-a-life">Naming a life</h3>
+<p>Write <strong>a bemba</strong> for one creature, <strong>bembe</strong> for many,
+and <strong>BEMBE</strong> for the game. These are the binding forms
+in PLAN §1 and README. Keep exact code identifiers in
+code formatting when they matter to inspection.
+God names the player&#39;s in-world role; distinguish that
+role from any belief a people is said to hold.
+Attribute belief with evidence or a labelled proposal.</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Referent</th><th scope="col" class="wiki-align-left">Wiki form</th></tr></thead><tbody><tr><td class="wiki-align-left">One creature</td><td class="wiki-align-left">a bemba</td></tr><tr><td class="wiki-align-left">Several creatures</td><td class="wiki-align-left">bembe</td></tr><tr><td class="wiki-align-left">The game</td><td class="wiki-align-left">BEMBE</td></tr><tr><td class="wiki-align-left">Player&#39;s in-world role</td><td class="wiki-align-left">God</td></tr><tr><td class="wiki-align-left">Source identifier</td><td class="wiki-align-left">Exact spelling in code formatting</td></tr></tbody></table>
+<h2 id="evidence">Evidence</h2>
+<h3 id="a-short-world-exactly-located">A short world, exactly located</h3>
+<p>The observation uses seed makers-shore, 120 requested
+ticks and --tick-ms 0. No --acts file, peer, listen endpoint
+or persistent store was supplied. The simple runner uses
+the opened branch when returned, otherwise branch 1
+(<code>demos/bembe/headless/run.mjs</code>, run). The sample records
+do not identify that branch. No remote node is claimed.
+The source revision is
+<code>54f1d6d1a704228a1e55552e70c48a358e281582</code>.
+This identifies checkout HEAD, not a rebuilt wasm artifact.</p>
+<p>Reproduction command, from the repository root:</p>
+<pre><code class="language-sh">node demos/bembe/headless/run.mjs --seed makers-shore --ticks 120 --tick-ms 0 --log .zig-cache/wiki/makers-makers-shore.jsonl</code></pre>
+<p>The command exited 0. The last recorded simulation tick
+is 120. These quotes preserve complete JSONL records,
+including field order. They are numerical log excerpts,
+not words spoken by bembe. Lines are counted from 1.
+[run: seed=&quot;makers-shore&quot;; tick=120; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<p>Line 1, tick 1:</p>
+<blockquote><p>{&quot;U&quot;:0,&quot;tick&quot;:1,&quot;head&quot;:12,&quot;alive&quot;:6,&quot;words&quot;:0,&quot;petitions&quot;:0,&quot;era&quot;:0}</p></blockquote>
+<p>[run: seed=&quot;makers-shore&quot;; tick=1; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p>Line 30, tick 30:</p>
+<blockquote><p>{&quot;U&quot;:0,&quot;tick&quot;:30,&quot;head&quot;:41,&quot;alive&quot;:6,&quot;words&quot;:7,&quot;petitions&quot;:0,&quot;era&quot;:0}</p></blockquote>
+<p>[run: seed=&quot;makers-shore&quot;; tick=30; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 30&quot;]</p>
+<p>Line 60, tick 60:</p>
+<blockquote><p>{&quot;U&quot;:0,&quot;tick&quot;:60,&quot;head&quot;:71,&quot;alive&quot;:6,&quot;words&quot;:10,&quot;petitions&quot;:0,&quot;era&quot;:0}</p></blockquote>
+<p>[run: seed=&quot;makers-shore&quot;; tick=60; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 60&quot;]</p>
+<p>Line 120, tick 120:</p>
+<blockquote><p>{&quot;U&quot;:0,&quot;tick&quot;:120,&quot;head&quot;:131,&quot;alive&quot;:6,&quot;words&quot;:11,&quot;petitions&quot;:0,&quot;era&quot;:0}</p></blockquote>
+<p>[run: seed=&quot;makers-shore&quot;; tick=120; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<p>The runner&#39;s sample function counts word-record keys
+and filters petitions to status open. That defines these
+measurements (<code>demos/bembe/headless/run.mjs</code>, sample).
+At tick 120, the record reports zero open petitions
+and era zero. It cannot establish the absence of every
+kind of question or every historical petition.
+[run: seed=&quot;makers-shore&quot;; tick=120; log=&quot;.zig-cache/wiki/makers-makers-shore.jsonl&quot;; locator=&quot;line 120&quot;]</p>
+<p>The <code>reed</code> excerpt above preserves a born word and its gloss.
+The <code>makers-shore</code> samples contain only numerical summaries.
+The cache artifact is locally retrievable for review,
+not a public download. README requires accessible evidence;
+public integration must arrange authorized preservation
+or keep affected claims proposed.</p>
+<h3 id="the-e2e-evidence-rule">The e2e evidence rule</h3>
+<p>Proposal: expanded seed P27 requires visual end-to-end
+evidence for game UI work. Its requested suite boots
+the desktop server on an ephemeral port, hatches a world,
+runs ticks at 16x, exercises god acts and panels, and saves
+screenshots and HUD text. Each UI packet lists this in ev.
+The project agent reviews screenshots before accepting
+a UI row; L1 and Eris review at milestone closes.
+This is the required standard, not a passing run here.</p>
+<p>Proposal: P33 asks for before/after screenshot pairs
+for controls; P27 asks for screenshots per screen.
+A stored change can coexist with a misleading surface.
+The dated VISION-AUDIT&#39;s terrain findings explain why
+that distinction matters. Headless counts cannot answer
+whether an act changed the picture. This writing packet
+provides no browser capture, rendered-route evidence
+or demonstrated clipboard behaviour.</p>
+<h2 id="proposals-and-gaps">Proposals and gaps</h2>
+<p>Proposal: follow one ordinary event from world record
+to receipt to player-visible result, as P6 and P27 request.
+The four planned sub-pages remain future destinations.
+Their retained prompts cover the unfinished investigations;
+the overview prompt is also the continuation prompt.</p>
+<p>Proposal: extend the verified word excerpt with its receipt and
+a captured player-visible result.
+P34 supplies the purpose. Record exact seed, tick and
+locator. The following prompt covers that specific gap.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Proposals and gaps"><button type="button" class="wiki-copy" aria-label="Copy prompt for Proposals and gaps" aria-controls="makers-prompt-6">Copy prompt</button><details><summary>Preview prompt for Proposals and gaps</summary><pre id="makers-prompt-6" data-prompt-text tabindex="0">Write verified chronicle evidence for the makers section, including a named word or concept and explicit limits of interpretation. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md P34, docs/bembe/VISION-AUDIT.md and docs/bembe/WIKI/makers.md. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (50), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-chronicle-evidence.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<p>Proposal: preserve evidence for public retrieval and
+verify the rendered page and copy controls before release,
+as README and expanded seed P27, P34 require. Chronicle
+proof and public presentation are separate missing pieces.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Proposals and gaps"><button type="button" class="wiki-copy" aria-label="Copy prompt for Proposals and gaps" aria-controls="makers-prompt-7">Copy prompt</button><details><summary>Preview prompt for Proposals and gaps</summary><pre id="makers-prompt-7" data-prompt-text tabindex="0">Write a public evidence and rendering handoff for the makers page, distinguishing local cache review from public retrieval and verifying rendering and copy controls only with actual e2e evidence. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md P27 and P34 and docs/bembe/WIKI/makers.md. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;makers&quot;), order (60), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/makers-public-evidence.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<p>The editorial PROMPTS catalogue preserves every continuation and its
+full contribution contract.</p></article><nav class="wiki-toc" aria-label="On this page"><a href="#lore">Lore</a><a href="#mechanism">Mechanism</a><a href="#evidence">Evidence</a><a href="#proposals-and-gaps">Proposals and gaps</a></nav></main>
+<footer class="wiki-footer"><h2>Sources and runs</h2><p>Repository source paths:</p><ul><li><code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code></li><li><code>docs/bembe/CIVILIZATION-SPACE.md</code></li><li><code>docs/bembe/V1-NODES.md</code></li><li><code>demos/bembe/SPEC.md</code></li><li><code>docs/bembe/VISION-AUDIT.md</code></li><li><code>docs/PLAN.md</code></li></ul><ul><li>Seed <code>makers-shore</code> · last recorded tick 120 · log <code>.zig-cache/wiki/makers-makers-shore.jsonl</code></li><li>Seed <code>reed</code> · last recorded tick 3000 · log <code>.zig-cache/wiki/chronicle-reed.jsonl</code></li></ul><p>Local log paths are evidence references; their contents are not published by this renderer.</p><nav aria-label="Adjacent pages"><a href="/bembe/wiki/laws/">The laws</a> · <a href="/bembe/wiki/errors/">Errors caught in simulation</a></nav></footer></body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents, models and CRUD · RURAL</title>
+<meta name="description" content="Ordinary records and optional schemas are the starting point for every RURAL workload.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-10-03">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/docs/documents-and-crud/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Documents, models and CRUD · RURAL">
+<meta property="og:description" content="Ordinary records and optional schemas are the starting point for every RURAL workload.">
+<meta property="og:url" content="https://www.rural.internet.technology/docs/documents-and-crud/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.gif?v=64c908023ed3d9a6">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.png?v=670ae66a779be094">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/docs-twitter.png?v=0537886ac5e296f4">
+<meta name="twitter:image:alt" content="RURAL · Documentation">
+<meta name="twitter:title" content="Documents, models and CRUD · RURAL">
+<meta name="twitter:description" content="Ordinary records and optional schemas are the starting point for every RURAL workload.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/docs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/docs/documents-and-crud/#webpage","url":"https://www.rural.internet.technology/docs/documents-and-crud/","name":"Documents, models and CRUD \u00b7 RURAL","description":"Ordinary records and optional schemas are the starting point for every RURAL workload.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/docs/documents-and-crud/#breadcrumb"},"dateModified":"2026-10-03"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/docs/documents-and-crud/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://www.rural.internet.technology/docs/"},{"@type":"ListItem","position":3,"name":"Documents, models and CRUD","item":"https://www.rural.internet.technology/docs/documents-and-crud/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+<!-- Generated from docs/prototype/features/documents.md; sha256=f7df6355564b23c8440936d88bf63e638f77ba6a0e4302d6b5cfe62b459e5566. Do not edit. -->
+<div class="wrap docs"><nav class="docs-side" aria-label="Documentation"><ul><li><a href="/docs/">All documentation</a></li></ul><h4>Start here</h4><ul><li><a href="/docs/current-build/">Current build and release status</a></li><li><a href="/docs/introduction/">Introduction</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/docs/development-setup/">Development setup</a></li><li><a href="/docs/project-status/">Project status and limits</a></li><li><a href="/docs/roadmap/">Roadmap</a></li></ul><h4>Data and workspaces</h4><ul><li><a href="/docs/documents-and-crud/" aria-current="page">Documents, models and CRUD</a></li><li><a href="/docs/queries-and-graphs/">SQL, typed queries and graph views</a></li><li><a href="/docs/numeric-and-ram/">Numeric values and RAM</a></li><li><a href="/docs/embedding-and-workflows/">Embedding and application workflows</a></li><li><a href="/docs/worlds-and-branches/">Snapshots and branches</a></li><li><a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><a href="/docs/oracle-and-mcp/">Oracle and MCP</a></li></ul><h4>Operations</h4><ul><li><a href="/docs/durability-and-recovery/">Durability and recovery</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/backup-and-portability/">Backup and portability</a></li></ul><h4>Internals</h4><ul><li><a href="/docs/architecture/">Architecture overview</a></li><li><a href="/docs/persistent-map/">Persistent map</a></li><li><a href="/docs/state-engine/">Prepared state engine</a></li><li><a href="/docs/journal-and-framing/">Journal and framing</a></li></ul><h4>Reference</h4><ul><li><a href="/docs/local-development-protocol/">Local development protocol</a></li><li><a href="/docs/dependency-contract/">Dependency contract</a></li><li><a href="/docs/kernel-api-2-1/">Root 2.1 kernel API</a></li><li><a href="/docs/changelog/">Changelog</a></li></ul><h4>Research and evidence</h4><ul><li><a href="/docs/holy-trinity/">Holy Trinity testing</a></li><li><a href="/docs/mathematical-foundations/">Mathematical foundations</a></li><li><a href="/docs/prototype-import-evidence/">Real-project import exercise</a></li></ul><h4>Whitepaper</h4><ul><li><a href="/docs/whitepaper-storage/">Storage, execution and distribution for a visible world</a></li><li><a href="/docs/whitepaper-privacy/">Privacy, identity and the loom</a></li><li><a href="/docs/whitepaper/">The visible world: crystals, computation and earned value</a></li><li><a href="/docs/whitepaper-continuity/">RURAL that keeps running</a></li><li><a href="/docs/whitepaper-wallets/">Agent wallets and accountable settlement</a></li></ul></nav><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Data and workspaces</span></nav><div class="doc-status"><span class="badge badge-dev">In development</span></div><h1>Documents, models and CRUD</h1><p class="lede">Ordinary records and optional schemas are the starting point for every RURAL workload.</p>
+<p>P05 provides ordinary durable document envelopes on data branches only. The command adapter validates a bounded JSON object against a versioned schema before lowering create, replace, upsert or merge-patch to the existing engine&#x27;s atomic batch path. Delete retains the existing body and does not require a replacement body or revalidate it against a newly supplied schema. Document keys use <code>document/&lt;escaped-collection&gt;/&lt;escaped-id&gt;</code>: encode each slash within either identifier as <code>%2F</code>; percent is forbidden in input IDs. Slash-free keys retain their bytes. Service-control and other reserved collections are rejected. Reads and mutation lowering reject an envelope whose collection/ID differs from the requested address. Legacy unescaped slash keys are unsupported: no ambiguous lookup fallback or automatic migration; migrate their documents and relation references in a separately qualified procedure before use.</p>
+<p>Each stored envelope records identity, schema version, owner/scope, revision, body, semantics, provenance, and deletion state. A merge patch accepts explicit <code>set</code> values and <code>unset</code> field names; <code>null</code> remains a stored value. Validation and derived scalar-unique checks occur before the engine transaction, so a rejected request does not publish a record or receipt.</p>
+<p>The 64 KiB byte limit applies to the complete encoded envelope, including its header and JSON delimiters. Exact-limit encodings are accepted; oversized encodings return <code>DocumentTooLarge</code> and release the temporary allocation. Successful encoding transfers the returned buffer to the caller, which must free it. A body that fits alone can still exceed the envelope limit.</p>
+<p>Run the narrow document tests:</p>
+<pre><code class="language-sh">zsh scripts/zig.sh build test-prototype -Dcase=documents
+</code></pre>
+<p>Single writes and atomic batches use the same lowering function. Batch items are validated in order against a retained snapshot overlay that includes prior items, so duplicate creates and unique collisions reject the whole batch. Overlay roots and lowering allocations are released on failure. A batch patch supplies <code>BatchItem.patch</code>; missing patch input returns <code>InvalidPatch</code>.</p>
+<p>Document revision starts at one and increments the previous document revision with overflow checking, independently of the branch head. <code>expected_revision</code>, when supplied, must match the existing record, including a tombstone; the engine separately checks <code>expected_head</code>. Replace requires an explicit <code>expected_revision</code>; omission returns <code>MissingExpectedRevision</code>. Replace, patch and delete require a live record. Ordinary delete rejects incident graph relations with <code>IncidentEdges</code> before creating a tombstone, including when called in an atomic document batch. Removing an endpoint together with its edges requires the separate explicit graph lowering operation. <code>get</code> and <code>list</code> hide tombstones. Create treats a tombstone as absent; create/upsert revive it using its prior revision plus one. Existing owner/scope, unknown envelope metadata and untouched fields survive edits and revival. Body-changing operations update schema identity/version to the schema that validated the new body. Delete retains the prior schema and body.</p>
+<p>Service callers can set <code>Write.logical_request_hash</code> or use <code>batchWithOptions(..., .{ .logical_request_hash = hash })</code>. The caller must first authorize the current request and derive this hash from its canonical logical operation; supplying a hash is not authorization. An existing matching receipt returns before state-dependent lowering, even after an intervening edit or restart. Reusing the identity with a different logical hash returns <code>IdempotencyConflict</code>. The logical hash travels separately from the engine&#x27;s lowered-command hash. Existing callers without a logical hash retain the command-derived path; they do not gain this stronger retry behavior. Direct domain callers must serialize mutations across receipt lookup, lowering and commit when guaranteeing same-ID retries. The service wrapper owns this admission gate for callers sharing one service instance. Separate wrappers or raw Database mutations are outside that gate.</p>
+<p><code>get</code> returns an owned copy. <code>list</code> appends buffers owned by its supplied allocator to the caller&#x27;s list; on failure it frees newly appended buffers and restores the original length, preserving the caller&#x27;s existing entries. Malformed stored rows keep the prior skip behavior, but allocation failure propagates as <code>OutOfMemory</code> rather than silently omitting a row.</p>
+<p>The service wire spelling for an explicit set/unset edit is <code>merge_patch</code>. The obsolete <code>patch</code> alias returns <code>unsupported_operation</code> without publishing a record or receipt. It is never remapped to a canonical request or a new identity. The domain API&#x27;s <code>BatchItem.patch</code> remains the same typed lowering input.</p><nav class="doc-pager" aria-label="Previous and next"><a class="prev" href="/docs/roadmap/"><span>Previous</span>Roadmap</a><a class="next" href="/docs/queries-and-graphs/"><span>Next</span>SQL, typed queries and graph views</a></nav></article><aside class="toc" aria-label="On this page"><h4>On this page</h4><ul></ul></aside></div>
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-10-03">2026-10-03</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/docs.js" defer></script>
+</body>
+</html>

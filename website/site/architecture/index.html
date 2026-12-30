@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · RURAL</title>
+<meta name="description" content="See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-12-30">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/architecture/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Architecture · RURAL">
+<meta property="og:description" content="See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit.">
+<meta property="og:url" content="https://www.rural.internet.technology/architecture/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/architecture-og.gif?v=51b9cea431b55424">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Explicit, all the way down.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/architecture-og.png?v=f28fd81a31ef4a93">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Explicit, all the way down.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/architecture-twitter.png?v=89cb6bd0b77b8be0">
+<meta name="twitter:image:alt" content="RURAL · Explicit, all the way down.">
+<meta name="twitter:title" content="Architecture · RURAL">
+<meta name="twitter:description" content="See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/architecture.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/architecture/#webpage","url":"https://www.rural.internet.technology/architecture/","name":"Architecture \u00b7 RURAL","description":"See how RURAL orders local writes, retains immutable snapshots and verifies recovery. Learn where experimental majority decisions fit.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/architecture/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Architecture","item":"https://www.rural.internet.technology/architecture/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/" aria-current="page">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/" aria-current="page">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+
+<section class="page-hero" aria-labelledby="arch-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span aria-hidden="true">/</span><span>Architecture</span></nav>
+    <h1 id="arch-title">Explicit, all the way <span class="hl">down.</span></h1>
+    <p class="lede">A single writer orders each local store. The prototype uses immutable snapshots and a checksummed journal to publish changes and recover state.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#write-path">Follow a write</a>
+      <a class="btn btn-ghost" href="#fifty-years">Longevity design</a>
+    </div>
+
+    <div class="frame arch-layers reveal">
+      <div class="bar mono"><b>Cross-section of the engine</b><span>Illustrative &middot; prototype layers</span></div>
+      <div class="scroll-x">
+        <svg viewBox="0 0 1000 500" role="img" aria-labelledby="ly-t ly-d" data-motion>
+          <title id="ly-t">Soil layers as engine layers</title>
+          <desc id="ly-d">Five soil layers represent interfaces, authority and schema, the state engine, journal and checkpoints, and storage profiles.</desc>
+          <defs>
+            <linearGradient id="ly-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2ae"/><stop offset="1" stop-color="#fbfaf5"/></linearGradient>
+          </defs>
+          <rect width="1000" height="500" fill="url(#ly-sky)"/>
+          <circle cx="880" cy="46" r="26" fill="#e8b54d"/><circle cx="880" cy="46" r="40" fill="#e8b54d" opacity=".18" class="breathe"/>
+          <!-- layers -->
+          <path d="M0 70 C150 54 300 84 460 68 S800 56 1000 74 V150 H0Z" fill="#d4ed8a"/>
+          <path d="M0 150 C180 140 340 160 520 148 S820 138 1000 152 V232 H0Z" fill="#a9c39b"/>
+          <path d="M0 232 C200 224 360 242 540 230 S840 224 1000 236 V314 H0Z" fill="#7da274"/>
+          <path d="M0 314 C170 306 360 322 560 312 S850 306 1000 318 V398 H0Z" fill="#4a7160"/>
+          <path d="M0 398 C220 390 400 406 600 396 S860 392 1000 402 V500 H0Z" fill="#15392f"/>
+          <!-- roots -->
+          <g fill="none" stroke="#15392f" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round">
+            <path d="M120 72 C112 120 132 170 118 230 S100 330 124 398 S112 460 118 500"/>
+            <path d="M118 230 C80 250 60 280 52 316"/><path d="M124 398 C160 420 176 450 182 490"/>
+            <path d="M880 74 C892 130 870 180 884 236 S900 330 880 400 S890 460 884 500"/>
+            <path d="M884 236 C920 260 940 290 950 316"/><path d="M880 400 C846 424 832 456 826 492"/>
+          </g>
+          <g fill="#e8b54d"><circle cx="118" cy="230" r="5"/><circle cx="124" cy="398" r="5"/><circle cx="884" cy="236" r="5"/><circle cx="880" cy="400" r="5"/></g>
+          <!-- labels -->
+          <g font-family="Manrope, sans-serif">
+            <text x="200" y="104" font-size="22" font-weight="700" fill="#15392f">Interfaces</text>
+            <text x="200" y="132" font-size="15" fill="#15392f">SQL &middot; documents &middot; graph &middot; MCP &middot; embedded API</text>
+            <text x="200" y="186" font-size="22" font-weight="700" fill="#15392f">Authority &amp; schema</text>
+            <text x="200" y="214" font-size="15" fill="#15392f">permission at delivery and at commit &middot; typed schemas</text>
+            <text x="200" y="268" font-size="22" font-weight="700" fill="#0f2a23">State engine</text>
+            <text x="200" y="296" font-size="15" fill="#0f2a23">persistent immutable AVL map &middot; structural sharing &middot; branch heads</text>
+            <text x="200" y="350" font-size="22" font-weight="700" fill="#fbfaf5">Journal &amp; checkpoints</text>
+            <text x="200" y="378" font-size="15" fill="#fbfaf5">64-byte frames &middot; SHA-256 &middot; checkpoints &middot; compaction</text>
+            <text x="200" y="436" font-size="22" font-weight="700" fill="#d4ed8a">Storage profiles</text>
+            <text x="200" y="464" font-size="15" fill="#c5d5ca">RAM &middot; native paged (PG3) &middot; WebAssembly</text>
+          </g>
+          <g font-family="Plex Mono, monospace" font-size="11" letter-spacing="1.4" fill="#15392f">
+            <text x="660" y="104">SURFACE</text><text x="660" y="186">GATE</text><text x="660" y="268" fill="#0f2a23">MEMORY</text><text x="660" y="350" fill="#fbfaf5">EVIDENCE</text><text x="660" y="436" fill="#c5d5ca">BYTES</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pair">
+        <div><span class="badge badge-today">Today</span><p>Local source includes the embedded C kernel and the prototype database service. The service has tested document, query and recovery paths.</p></div>
+        <div><span class="badge badge-dev">Experimental</span><p>The Zig source includes private transaction preparation, durable acceptance by a supervised majority and exact receipt recovery.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block mist" id="write-path" aria-labelledby="wp-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">The write path</span>
+        <h2 id="wp-title">A commit earns its acknowledgement.</h2>
+      </div>
+      <p class="lede">The local prototype synchronizes the journal and publishes the change before returning its receipt. A write with uncertain publication returns an unknown outcome.</p>
+    </div>
+
+    <div class="frame story reveal" data-story>
+      <div class="bar mono"><b>Walk through one commit</b><span>Illustrative sequence &middot; autoplays in view</span></div>
+      <div class="story-grid">
+        <ol class="story-steps">
+          <li data-step="0"><button type="button" class="step-btn"><span class="n">1</span><b>Request</b></button><p>The caller sends a change with the branch's <em>expected head</em> and a scoped request identity.</p></li>
+          <li data-step="1"><button type="button" class="step-btn"><span class="n">2</span><b>Validate</b></button><p>The prototype checks schema, limits, authority and expected head before changing visible state.</p></li>
+          <li data-step="2"><button type="button" class="step-btn"><span class="n">3</span><b>Prepare</b></button><p>The owner prepares candidate roots and the receipt before publication. Readers continue to see the selected root.</p></li>
+          <li data-step="3"><button type="button" class="step-btn"><span class="n">4</span><b>Journal + OS sync</b></button><p>The owner appends the exact intent at its expected sequence and synchronizes the journal. An uncertain append or sync stops further use of that journal until recovery.</p></li>
+          <li data-step="4"><button type="button" class="step-btn"><span class="n">5</span><b>Publish</b></button><p>The owner selects the prepared roots and receipt state together. Readers already holding a root keep their view.</p></li>
+          <li data-step="5"><button type="button" class="step-btn"><span class="n">6</span><b>Receipt</b></button><p>The caller receives the committed receipt. While the receipt is retained, an exact retry with the same scoped identity returns it.</p></li>
+        </ol>
+        <div class="story-stage">
+          <div class="scroll-x">
+            <svg viewBox="0 0 900 340" role="img" aria-labelledby="st-t st-d" id="story-svg">
+              <title id="st-t">The write path as six stages</title>
+              <desc id="st-d">A request is validated and prepared before the journal append and sync. Publication advances the visible root before the receipt returns. A dashed branch from the journal stage shows an unknown outcome.</desc>
+              <path d="M75 100 H825" stroke="#d3d8c9" stroke-width="3"/>
+              <path id="story-prog" d="M75 100 H75" stroke="#5e8a63" stroke-width="3" fill="none"/>
+              <g class="nodes" font-family="Manrope, sans-serif" text-anchor="middle">
+                <g class="node" data-i="0"><circle cx="75" cy="100" r="30"/><text x="75" y="106" class="num">1</text><text x="75" y="156" class="lab">Request</text></g>
+                <g class="node" data-i="1"><circle cx="225" cy="100" r="30"/><text x="225" y="106" class="num">2</text><text x="225" y="156" class="lab">Validate</text></g>
+                <g class="node" data-i="2"><circle cx="375" cy="100" r="30"/><text x="375" y="106" class="num">3</text><text x="375" y="156" class="lab">Prepare</text></g>
+                <g class="node" data-i="3"><circle cx="525" cy="100" r="30"/><text x="525" y="106" class="num">4</text><text x="525" y="156" class="lab">Journal + sync</text></g>
+                <g class="node" data-i="4"><circle cx="675" cy="100" r="30"/><text x="675" y="106" class="num">5</text><text x="675" y="156" class="lab">Publish</text></g>
+                <g class="node" data-i="5"><circle cx="825" cy="100" r="30"/><text x="825" y="106" class="num">6</text><text x="825" y="156" class="lab">Receipt</text></g>
+              </g>
+              <!-- journal strip -->
+              <g font-family="Plex Mono, monospace" font-size="14" letter-spacing="1.2" fill="#44594f">
+                <text x="330" y="214">JOURNAL</text>
+                <text x="600" y="214">VISIBLE ROOT</text>
+              </g>
+              <g class="jr"><rect x="330" y="226" width="50" height="34" rx="6"/><rect x="386" y="226" width="50" height="34" rx="6"/><rect x="442" y="226" width="50" height="34" rx="6"/>
+                <rect id="jr-new" x="498" y="226" width="50" height="34" rx="6"/></g>
+              <g class="root">
+                <rect id="root-old" x="600" y="226" width="86" height="34" rx="8"/>
+                <text id="root-old-t" x="643" y="248" text-anchor="middle" font-family="Plex Mono, monospace" font-size="14">head 41</text>
+                <rect id="root-new" x="700" y="226" width="86" height="34" rx="8"/>
+                <text id="root-new-t" x="743" y="248" text-anchor="middle" font-family="Plex Mono, monospace" font-size="14">head 42</text>
+              </g>
+              <!-- unknown outcome -->
+              <path d="M525 134 V190 H300" fill="none" stroke="#b8603e" stroke-width="2" stroke-dasharray="5 5" id="unk-path"/>
+              <g id="unk-lab" font-family="Manrope, sans-serif"><text x="296" y="186" text-anchor="end" font-size="16" fill="#954324" font-weight="700">Unknown outcome reported</text></g>
+              <g id="receipt-card"><rect x="760" y="284" width="130" height="38" rx="8" fill="#fbfaf5" stroke="#5e8a63"/><text x="825" y="308" text-anchor="middle" font-family="Plex Mono, monospace" font-size="14" fill="#15392f">receipt #42</text></g>
+            </svg>
+          </div>
+          <div class="story-controls" role="group" aria-label="Walkthrough controls">
+            <button type="button" class="btn btn-ghost btn-small" data-act="prev">Previous</button>
+            <button type="button" class="btn btn-primary btn-small" data-act="toggle" aria-pressed="true">Pause</button>
+            <button type="button" class="btn btn-ghost btn-small" data-act="next">Next</button>
+            <span class="mono muted story-count" aria-live="polite">Step 1 of 6</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">This diagram follows the local prototype’s journal path. The experimental transaction store uses immutable objects and alternating publication slots. Off-host recovery requires independently retained data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="snapshots" aria-labelledby="sn-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Snapshots &amp; branches</span>
+        <h2 id="sn-title">Readers get a stable world.</h2>
+      </div>
+      <p class="lede">The prototype stores records in an immutable balanced map. Updates copy the changed paths and share untouched nodes.</p>
+    </div>
+    <div class="grid-2 snap-grid">
+      <div class="frame reveal">
+        <div class="bar mono"><b>Two roots, one shared tree</b><span>Illustrative</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 320" role="img" aria-labelledby="pm-t pm-d">
+            <title id="pm-t">Structural sharing between two versions of a tree</title>
+            <desc id="pm-d">An older root with seven nodes. A newer root copies only the root, one child and one leaf on the path to a changed record, and points to the untouched nodes of the older tree.</desc>
+            <g stroke="#5e8a63" stroke-width="2" fill="none">
+              <path d="M200 50 L110 130M200 50 L290 130M110 130 L65 210M110 130 L155 210M290 130 L245 210M290 130 L335 210"/>
+            </g>
+            <g stroke="#b8603e" stroke-width="2.4" fill="none">
+              <path d="M560 50 L600 130M600 130 L565 210"/>
+            </g>
+            <g stroke="#5e8a63" stroke-width="2" stroke-dasharray="5 5" fill="none">
+              <path d="M560 50 C470 60 200 70 110 130"/><path d="M600 130 C520 150 400 170 335 210"/>
+            </g>
+            <g fill="#dfe8d6" stroke="#5e8a63" stroke-width="2">
+              <circle cx="200" cy="50" r="18"/><circle cx="110" cy="130" r="18"/><circle cx="290" cy="130" r="18"/><circle cx="65" cy="210" r="18"/><circle cx="155" cy="210" r="18"/><circle cx="245" cy="210" r="18"/><circle cx="335" cy="210" r="18"/>
+            </g>
+            <g fill="#f8ebe4" stroke="#b8603e" stroke-width="2.4"><circle cx="560" cy="50" r="18"/><circle cx="600" cy="130" r="18"/><circle cx="565" cy="210" r="18"/></g>
+            <g font-family="Plex Mono, monospace" font-size="15" letter-spacing="1">
+              <text x="200" y="20" text-anchor="middle" fill="#44594f">ROOT v1 &middot; READER</text>
+              <text x="590" y="20" text-anchor="middle" fill="#954324">ROOT v2 &middot; NEW</text>
+              <text x="40" y="300" fill="#3e6a49">SHARED</text><text x="150" y="300" fill="#954324">COPIED PATH</text>
+            </g>
+            <path d="M120 294 H138" stroke="#5e8a63" stroke-width="3"/><path d="M290 294 H308" stroke="#b8603e" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="reveal snap-copy">
+        <ul class="ticks">
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3.5"/></svg><div><b>Retaining a root is constant work</b><span>Cloning a map keeps its root. Retaining a snapshot keeps a reference to the existing records.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><path d="M6 3v16M6 8c0 4 10 3 10 8"/><circle cx="16" cy="5" r="2"/></svg><div><b>Fork, evolve, merge</b><span>A fork starts at an explicit source head. Branches evolve independently. A bounded three-way document merge checks the target head before reconciling changes.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="3" y="3" width="16" height="16" rx="3"/><path d="m7 11 3 3 5-6"/></svg><div><b>Tested against a model</b><span>Tests check AVL invariants through 1,024 ascending inserts and alternating deletions. A second fixture compares 2,400 randomized operations across 12 snapshots with a reference model.</span></div></li>
+        </ul>
+        <p class="note">Retained history consumes memory. Releasing the last owner of a large snapshot can take linear time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block mist-flat" id="recovery" aria-labelledby="rc-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Journal &amp; recovery</span>
+        <h2 id="rc-title">A damaged tail stops recovery.</h2>
+      </div>
+      <p class="lede">The prototype preserves an unreadable journal tail and reports the first uncertain boundary. Recovery refuses the affected journal until the owner reconciles it.</p>
+    </div>
+
+    <div class="frame reveal">
+      <div class="bar mono"><b>Anatomy of a frame, and of a stop</b><span>Illustrative &middot; journal fields and recovery boundary</span></div>
+      <div class="scroll-x">
+        <svg viewBox="0 0 1000 300" role="img" aria-labelledby="fr-t fr-d">
+          <title id="fr-t">Journal frame header and a recovery stop</title>
+          <desc id="fr-d">A 64-byte frame header containing magic, version, kind, reserved bytes, sequence, length and a SHA-256 digest, followed by a payload. Below it, a row of journal frames where intact frames are replayed and a damaged frame halts recovery with its bytes preserved.</desc>
+          <g font-family="Plex Mono, monospace" font-size="12" text-anchor="middle">
+            <g fill="#fbfaf5" stroke="#15392f" stroke-width="1.6">
+              <rect x="30" y="40" width="90" height="52" rx="4"/><rect x="120" y="40" width="90" height="52" rx="4"/><rect x="210" y="40" width="80" height="52" rx="4"/><rect x="290" y="40" width="100" height="52" rx="4"/><rect x="390" y="40" width="100" height="52" rx="4"/><rect x="490" y="40" width="90" height="52" rx="4"/>
+            </g>
+            <rect x="580" y="40" width="190" height="52" rx="4" fill="#d4ed8a" stroke="#15392f" stroke-width="1.6"/>
+            <rect x="770" y="40" width="200" height="52" rx="4" fill="#dfe8d6" stroke="#15392f" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <g fill="#15392f"><text x="75" y="71">magic</text><text x="165" y="71">version</text><text x="250" y="71">kind</text><text x="340" y="71">reserved</text><text x="440" y="71">sequence</text><text x="535" y="71">length</text><text x="675" y="71">SHA-256</text><text x="870" y="71">payload (bounded)</text></g>
+            <path d="M30 112 H770" stroke="#15392f" stroke-width="1.6"/><path d="M30 106 V118M770 106 V118" stroke="#15392f" stroke-width="1.6"/>
+            <text x="400" y="138" fill="#44594f" letter-spacing="1.2">64-BYTE HEADER &middot; LITTLE-ENDIAN</text>
+          </g>
+          <!-- frames row -->
+          <g font-family="Plex Mono, monospace" font-size="12" text-anchor="middle">
+            <g fill="#eaf3e6" stroke="#5e8a63" stroke-width="2"><rect x="30" y="196" width="120" height="48" rx="6"/><rect x="160" y="196" width="120" height="48" rx="6"/><rect x="290" y="196" width="120" height="48" rx="6"/><rect x="420" y="196" width="120" height="48" rx="6"/></g>
+            <rect x="550" y="196" width="120" height="48" rx="6" fill="#f8ebe4" stroke="#b8603e" stroke-width="2.4"/>
+            <rect x="680" y="196" width="120" height="48" rx="6" fill="none" stroke="#b8603e" stroke-width="1.6" stroke-dasharray="4 5"/>
+            <g fill="#15392f"><text x="90" y="225">seq 38</text><text x="220" y="225">seq 39</text><text x="350" y="225">seq 40</text><text x="480" y="225">seq 41</text><text x="610" y="225" fill="#8f4528">digest mismatch</text><text x="740" y="225" fill="#8f4528">unread suffix</text></g>
+            <path d="M550 180 V262" stroke="#b8603e" stroke-width="3"/>
+            <text x="540" y="268" text-anchor="end" fill="#3e6a49" letter-spacing="1.2">VALID PREFIX</text>
+            <text x="562" y="268" text-anchor="start" fill="#8f4528" letter-spacing="1.2">STOP &middot; BYTES PRESERVED &middot; RECOVERY REQUIRED</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-3 rc-cards reveal">
+      <article class="card"><h3>Preserve an uncertain tail</h3><p>Recovery records the verified prefix and preserves damaged bytes for diagnosis. Serving requires a safely selected state.</p></article>
+      <article class="card"><h3>Checkpoints and compaction</h3><p>A checkpoint-dependent store opens from its selected checkpoint and replays its journal suffix. Offline <code>rural compact</code> writes a verified store into a new directory and preserves the source.</p></article>
+      <article class="card"><h3>Restore into private staging</h3><p>Version 3 backups of compacted stores include the selected checkpoint and frozen journal. The prototype verifies the restore in private staging and publishes into an absent destination. Its standard restore creates a fresh store identity.</p></article>
+    </div>
+
+    <div class="frame honest reveal">
+      <div class="bar mono"><b>Durability and recovery scope</b><span class="badge badge-dev">In development</span></div>
+      <ul class="plain">
+        <li>The prototype journal uses ordinary operating-system sync. The separate transaction-slot path also requests <code>F_FULLFSYNC</code> on macOS.</li>
+        <li>Fault injection and process-kill tests cover named recovery boundaries. Physical power-loss qualification is pending.</li>
+        <li>Recovery after losing the only host or disk requires an independently retained copy.</li>
+        <li>Checksums detect accidental corruption. Encryption and writer authentication need separate controls.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="authority" aria-labelledby="au-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Authority</span>
+        <h2 id="au-title">Data cannot grant itself authority.</h2>
+      </div>
+      <p class="lede">Imported text, analytics payloads and model output are records. Authority comes from the authenticated caller’s current grant.</p>
+    </div>
+    <div class="grid-2 au-grid">
+      <div class="frame reveal">
+        <div class="bar mono"><b>Delivery and commit checks</b><span>Illustrative</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 640 220" role="img" aria-labelledby="gt-t gt-d">
+            <title id="gt-t">Permission is checked at delivery and again at commit</title>
+            <desc id="gt-d">A request travels left to right through a delivery gate, preparation, and a commit gate before it changes state. A revoked permission is stopped at either gate.</desc>
+            <path d="M30 110 H 610" stroke="#d3d8c9" stroke-width="3"/>
+            <g font-family="Manrope, sans-serif" font-size="14" text-anchor="middle" fill="#15392f">
+              <circle cx="50" cy="110" r="14" fill="#15392f"/><text x="50" y="150" fill="#44594f">request</text>
+              <rect x="150" y="62" width="14" height="96" rx="5" fill="#e8b54d"/><text x="157" y="48" font-weight="700">check 1</text><text x="157" y="184" fill="#44594f">delivery</text>
+              <rect x="300" y="82" width="110" height="56" rx="12" fill="#dfe8d6" stroke="#5e8a63"/><text x="355" y="115">prepare</text>
+              <rect x="470" y="62" width="14" height="96" rx="5" fill="#e8b54d"/><text x="477" y="48" font-weight="700">check 2</text><text x="477" y="184" fill="#44594f">commit</text>
+              <circle cx="590" cy="110" r="14" fill="#5e8a63"/><text x="590" y="150" fill="#44594f">state</text>
+            </g>
+            <g stroke="#b8603e" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M157 24 V4M477 24 V4"/></g>
+            <text x="320" y="16" text-anchor="middle" font-family="Plex Mono, monospace" font-size="11" letter-spacing="1.2" fill="#954324">REVOKED &middot; STOPPED AT EITHER GATE</text>
+          </svg>
+        </div>
+        <p class="note">The TLA+ authority model checks permission at delivery and commit. The application owner authenticates the caller and binds the live grant.</p>
+      </div>
+      <div class="reveal">
+        <ul class="ticks">
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="4" y="9" width="14" height="10" rx="2"/><path d="M7 9V7a4 4 0 0 1 8 0v2"/></svg><div><b>Mandates name one exact action</b><span>A mandate names an exact action and expires at a set time. The local example exercises synthetic test credit.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><path d="M4 11a7 7 0 1 0 2-5"/><path d="M4 3v4h4"/></svg><div><b>History requires current permission</b><span>Opening an old branch still requires current credentials. A child branch stays within its authorized scope.</span></div></li>
+          <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="8"/><path d="M5.5 5.5l11 11"/></svg><div><b>Copied records retain their data scope</b><span>Starting jobs or submitting transactions requires a fresh authorized action.</span></div></li>
+        </ul>
+        <div class="pair" style="margin-top:20px">
+          <div><span class="badge badge-today">Today</span><p>Local code checks bounded requests and the authority attached to them.</p></div>
+          <div><span class="badge badge-dev">Experimental</span><p>The supervisor rechecks the application grant during transfer and at each voter publication. Production peer transport requires separate qualification.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark fifty" id="fifty-years" aria-labelledby="fy-title">
+  <div class="wrap">
+    <div class="fifty-grid">
+      <div class="fifty-art reveal">
+        <svg viewBox="0 0 560 580" role="img" aria-labelledby="gr-t gr-d" data-motion>
+          <title id="gr-t">Growth rings from 2026 toward 2077</title>
+          <desc id="gr-d">Concentric growth rings. The centre is 2026. Inner rings are solid, standing for design properties that exist today. The outermost ring is dashed and marked 2077, a continuity target and an aim.</desc>
+          <defs><radialGradient id="gr-core"><stop offset="0" stop-color="#e8b54d"/><stop offset="1" stop-color="#d4ed8a"/></radialGradient></defs>
+          <g fill="none" stroke="#d4ed8a">
+            <circle cx="280" cy="280" r="66" stroke-opacity=".9" stroke-width="2.5"/>
+            <circle cx="280" cy="280" r="98" stroke-opacity=".75" stroke-width="2.2"/>
+            <circle cx="280" cy="280" r="130" stroke-opacity=".6" stroke-width="2"/>
+            <circle cx="280" cy="280" r="160" stroke-opacity=".48" stroke-width="2"/>
+            <circle cx="280" cy="280" r="190" stroke-opacity=".36" stroke-width="1.8"/>
+            <circle cx="280" cy="280" r="218" stroke-opacity=".26" stroke-width="1.6"/>
+            <circle cx="280" cy="280" r="250" stroke="#e8b54d" stroke-opacity=".9" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" class="flow"/>
+          </g>
+          <circle cx="280" cy="280" r="34" fill="url(#gr-core)"/><circle cx="280" cy="280" r="9" fill="#15392f"/>
+          <g stroke="#d4ed8a" stroke-opacity=".35" stroke-width="1"><path d="M280 280 L280 28M280 280 L497 155"/></g>
+          <g fill="#15392f">
+            <rect x="293" y="210" width="64" height="16"/><rect x="293" y="178" width="149" height="16"/>
+            <rect x="293" y="146" width="72" height="16"/><rect x="293" y="114" width="64" height="16"/>
+            <rect x="293" y="82" width="72" height="16"/>
+          </g>
+          <g font-family="Plex Mono, monospace" font-size="11" letter-spacing="1.3" fill="#c5d5ca">
+            <text x="296" y="222">FORMATS</text><text x="296" y="190">NO FOREIGN ENGINE</text><text x="296" y="158">RECEIPTS</text><text x="296" y="126">BOUNDED</text><text x="296" y="94">MODELLED</text>
+          </g>
+          <text x="280" y="566" text-anchor="middle" font-family="Plex Mono, monospace" font-size="12" letter-spacing="1.6" fill="#e8b54d">2077 &middot; CONTINUITY TARGET &middot; AN AIM</text>
+          <text x="280" y="336" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing="1.6" fill="#d4ed8a">2026</text>
+          <text x="280" y="22" text-anchor="middle" font-family="Plex Mono, monospace" font-size="10" letter-spacing="1.4" fill="#c5d5ca" opacity=".8">ILLUSTRATIVE</text>
+        </svg>
+      </div>
+      <div class="fifty-copy reveal">
+        <span class="eyebrow">Longevity design</span>
+        <h2 id="fy-title">A fifty-year design horizon.</h2>
+        <p class="lede" style="margin-top:22px">The design targets continuity through 2077. Versioned formats, explicit migrations and tested recovery guide that work.</p>
+      </div>
+    </div>
+
+    <div class="facts light-facts-none reveal" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="fact"><div class="big">1</div><h3>Writer per local store</h3><p>An owner lock serializes publication. Readers can retain immutable views.</p></div>
+      <div class="fact"><div class="big">2</div><h3>Publication slots</h3><p>The experimental transaction store alternates slots after covering the new immutable objects.</p></div>
+      <div class="fact"><div class="big">3</div><h3>Formal checks</h3><p>TLA+ explores bounded histories, Lean checks invariants and Bend supplies predictions for native regressions.</p></div>
+      <div class="fact"><div class="big">2077</div><h3>Continuity target</h3><p>A design target for readable formats and authorized recovery.</p></div>
+    </div>
+
+    <ul class="ticks fifty-list reveal">
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><path d="M11 20V10M11 10c0-4 3-6 7-6 0 4-3 6-7 6ZM11 13c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg><div><b>First-party storage engine <span class="badge badge-today">Today</span></b><span>RURAL implements its storage kernel and prototype engine in Zig. Each surface has its own dependency contract.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16M8 4v14"/></svg><div><b>Versioned, portable formats <span class="badge badge-today">Today</span></b><span>Formats declare field widths and byte order. Portability depends on compatible versions and qualified platform artifacts.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="8"/><path d="M7 11h8M11 7v8"/></svg><div><b>Obsolete formats are refused <span class="badge badge-today">Today</span></b><span>Readers check format versions at admission. Unsupported versions require explicit migration or a compatible reader.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="4"/></svg><div><b>Immutable history and receipts <span class="badge badge-today">Today</span></b><span>The local journal records accepted changes in order. Exact retries replay retained receipts under the store’s retention rules.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><path d="M4 18h14M6 18V8M11 18V4M16 18v-7"/></svg><div><b>Bounded resources <span class="badge badge-today">Today</span></b><span>Interfaces apply their declared input and work limits. Process-wide budget integration remains development work.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><path d="M5 17 11 4l6 13M7.5 12h7"/></svg><div><b>Formal TLA+ models <span class="badge badge-today">Today</span></b><span>The bounded models check durable acknowledgement, exact receipt identity, branch isolation and permission boundaries under their stated assumptions.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><rect x="4" y="9" width="14" height="10" rx="2"/><path d="M7 9V7a4 4 0 0 1 8 0v2"/></svg><div><b>Destructive maintenance off by default <span class="badge badge-today">Today</span></b><span>Checkpoint reclamation is opt-in. The supported offline compaction and restore paths publish into new directories and preserve the source.</span></div></li>
+      <li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="22" height="22" focusable="false"><circle cx="11" cy="11" r="3"/><path d="M11 2v3M11 17v3M2 11h3M17 11h3"/></svg><div><b>Continuity to 2077 <span class="badge badge-aim">Aim</span></b><span>Succession, cryptographic agility and key custody remain design work. The continuity target guides those choices.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="cl-title">
+  <div class="wrap reveal">
+    <span class="eyebrow">Check the claims</span>
+    <h2 id="cl-title">Read the evidence, then the design.</h2>
+    <p class="lede">The evidence page records the tested profiles. The architecture documentation describes the formats and recovery rules in detail.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/evidence/">See the evidence <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      <a class="btn btn-ghost" href="/docs/architecture/">Architecture docs</a>
+    </div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C240 50 480 40 720 70 S1200 110 1440 70 V160 H0Z" fill="#dfe8d6"/>
+    <path d="M0 120 C260 92 520 96 760 112 S1220 132 1440 108 V160 H0Z" fill="#a9c39b"/>
+    <path d="M0 146 C300 128 600 132 880 142 S1280 152 1440 140 V160 H0Z" fill="#15392f"/>
+  </svg>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-12-30">2026-12-30</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/architecture.js" defer></script>
+</body>
+</html>

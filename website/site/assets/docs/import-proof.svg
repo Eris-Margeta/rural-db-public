@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 650" role="img" aria-labelledby="title desc">
+  <title id="title">Verified local import path</title>
+  <desc id="desc">A read-only source copy becomes deterministic RURAL documents and graph edges. After restart, exact readback verifies 687 records and 1,227 links.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif}.kicker{font-size:14px;letter-spacing:2px;font-weight:700;fill:#b9ceb8}.big{font-size:74px;font-weight:800;fill:#e5f6b1}.unit{font-size:18px;fill:#d9e8d3}.stage{font-size:22px;font-weight:700;fill:#f5f5ea}.detail{font-size:15px;fill:#b7cfbb}.connector{stroke:#cce69b;stroke-width:3;stroke-dasharray:7 10;animation:move 2.8s linear 1}@keyframes move{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.connector{animation:none}}
+  </style>
+  <rect width="640" height="650" rx="26" fill="#15382f"/>
+  <text x="38" y="47" class="kicker">VERIFIED EXERCISE / 03</text>
+  <text x="38" y="83" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#f5f5ea">From projection to proof.</text>
+  <path d="M38 105H602" stroke="#57775e"/>
+  <text x="40" y="189" class="big">687</text><text x="40" y="222" class="unit">records reconstructed</text>
+  <text x="329" y="189" class="big">1,227</text><text x="329" y="222" class="unit">links checked</text>
+  <path d="M310 127V228" stroke="#57775e"/>
+  <path d="M72 279V528" stroke="#6d9973" stroke-width="3"/>
+  <path d="M72 279V528" fill="none" class="connector"/>
+  <g>
+    <circle cx="72" cy="289" r="20" fill="#d6ef98"/><text x="72" y="296" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#17382f">1</text>
+    <text x="112" y="285" class="stage">Read-only source copy</text><text x="112" y="310" class="detail">The original stays authoritative.</text>
+  </g>
+  <g>
+    <circle cx="72" cy="379" r="20" fill="#d6ef98"/><text x="72" y="386" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#17382f">2</text>
+    <text x="112" y="375" class="stage">Deterministic identity map</text><text x="112" y="400" class="detail">Records + edges receive stable IDs.</text>
+  </g>
+  <g>
+    <circle cx="72" cy="469" r="20" fill="#d6ef98"/><text x="72" y="476" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#17382f">3</text>
+    <text x="112" y="465" class="stage">Durable RURAL import</text><text x="112" y="490" class="detail">2,872 committed actions.</text>
+  </g>
+  <g>
+    <circle cx="72" cy="559" r="20" fill="#d6ef98"/><text x="72" y="566" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" fill="#17382f">4</text>
+    <text x="112" y="555" class="stage">Restart + exact readback</text><text x="112" y="580" class="detail">Every source value and link verified.</text>
+  </g>
+  <path d="M39 620H601" stroke="#57775e"/>
+  <path d="M48 636l7 7 13-16" fill="none" stroke="#d6ef98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="642" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#d9e8d3">Local, one-way evidence. No live migration claim.</text>
+</svg>

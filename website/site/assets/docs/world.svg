@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 650" role="img" aria-labelledby="title desc">
+  <title id="title">One committed world, several views</title>
+  <desc id="desc">Island records, main-floor operations, and sky observations converge on one durable branch state. Atlas and Oracle read projections of that state without becoming data authorities.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif}.kicker{font-size:14px;font-weight:700;letter-spacing:2px;fill:#547164}.heading{font-size:28px;font-weight:700;fill:#183a30}.label{font-size:21px;font-weight:700;fill:#183a30}.caption{font-size:15px;fill:#526e5d}.dark-label{font-size:25px;font-weight:700;fill:#f8f7ef}.dark-caption{font-size:17px;fill:#bdcfbe}.current{stroke:#96bd65;stroke-dasharray:7 12;stroke-width:3;animation:travel 3s linear 1}@keyframes travel{to{stroke-dashoffset:-38}}@media(prefers-reduced-motion:reduce){.current{animation:none}}
+  </style>
+  <rect width="640" height="650" rx="26" fill="#f2f2e8"/>
+  <path d="M36 102H604" stroke="#cbd9c7"/>
+  <text x="38" y="48" class="kicker">THE WORLD MODEL / 02</text>
+  <text x="38" y="82" class="heading">One history. Several lenses.</text>
+  <g fill="none" stroke="#9ab591" stroke-width="2.5">
+    <path d="M114 255C114 289 236 293 262 323"/>
+    <path d="M320 255V316"/>
+    <path d="M526 255C526 289 404 293 378 323"/>
+    <path d="M320 428C320 473 182 473 182 498"/>
+    <path d="M320 428C320 473 458 473 458 498"/>
+  </g>
+  <g fill="none" class="current">
+    <path d="M114 255C114 289 236 293 262 323"/>
+    <path d="M320 255V316"/>
+    <path d="M526 255C526 289 404 293 378 323"/>
+    <path d="M320 428C320 473 182 473 182 498"/>
+    <path d="M320 428C320 473 458 473 458 498"/>
+  </g>
+  <g>
+    <rect x="33" y="139" width="163" height="116" rx="18" fill="#fffef7" stroke="#c3d2be"/>
+    <circle cx="60" cy="169" r="9" fill="#8cae68"/><circle cx="84" cy="169" r="6" fill="#c0d69a"/>
+    <text x="50" y="213" class="label">Islands</text><text x="50" y="237" class="caption">Project records</text>
+  </g>
+  <g>
+    <rect x="239" y="139" width="163" height="116" rx="18" fill="#fffef7" stroke="#c3d2be"/>
+    <path d="M266 161h27v21h-27zM273 168h13" fill="none" stroke="#8cae68" stroke-width="3"/>
+    <text x="256" y="213" class="label">Main floor</text><text x="256" y="237" class="caption">Decisions + work</text>
+  </g>
+  <g>
+    <rect x="445" y="139" width="163" height="116" rx="18" fill="#fffef7" stroke="#c3d2be"/>
+    <path d="M471 181v-19m14 19v-31m14 31v-13" fill="none" stroke="#8cae68" stroke-width="5" stroke-linecap="round"/>
+    <text x="462" y="213" class="label">Sky</text><text x="462" y="237" class="caption">Observations</text>
+  </g>
+  <g>
+    <rect x="122" y="319" width="396" height="109" rx="23" fill="#183a30"/>
+    <circle cx="167" cy="373" r="26" fill="#d6ef98"/><circle cx="167" cy="373" r="8" fill="#183a30"/>
+    <text x="208" y="365" class="dark-label">Committed branch state</text>
+    <text x="208" y="392" class="dark-caption">Identity · snapshot · receipt</text>
+  </g>
+  <g>
+    <rect x="39" y="498" width="278" height="105" rx="19" fill="#e0edd1" stroke="#9fbe8b"/>
+    <path d="M66 531h22v17H66zM72 555h22v17H72z" fill="none" stroke="#49674f" stroke-width="3"/>
+    <text x="106" y="543" class="label">Atlas</text><text x="106" y="567" class="caption">Visual projection</text>
+  </g>
+  <g>
+    <rect x="323" y="498" width="278" height="105" rx="19" fill="#e0edd1" stroke="#9fbe8b"/>
+    <circle cx="353" cy="545" r="18" fill="none" stroke="#49674f" stroke-width="3"/><path d="M365 558l13 13" stroke="#49674f" stroke-width="3"/>
+    <text x="390" y="543" class="label">Oracle</text><text x="390" y="567" class="caption">Bounded evidence</text>
+  </g>
+  <text x="40" y="635" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#526e5d">Lenses interpret the world; they do not own its writes.</text>
+</svg>

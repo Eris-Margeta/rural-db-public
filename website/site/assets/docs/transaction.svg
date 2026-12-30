@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 744" role="img" aria-labelledby="title desc">
+  <title id="title">One durable RURAL transaction</title>
+  <desc id="desc">Five stages from authentication to acknowledgement. Journal synchronization precedes publication. An earlier reader keeps its immutable snapshot throughout.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif} .eyebrow{font-size:14px;letter-spacing:3px;font-weight:700;fill:#bcd0bf}.stage{font-size:25px;font-weight:700;fill:#f8f7ef}.detail{font-size:15px;fill:#a8bfb0}.number{font-size:19px;font-weight:800;fill:#183a30;text-anchor:middle;dominant-baseline:middle}.number-dark{fill:#d6ef98}.flow{stroke:#d6ef98;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 9;animation:move 2.7s linear 1}.pulse{animation:breathe 2.9s ease-in-out 1}@keyframes move{to{stroke-dashoffset:-32}}@keyframes breathe{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+  </style>
+  <rect width="640" height="744" rx="26" fill="#15382f"/>
+  <path d="M1 105H639" stroke="#476456" stroke-opacity=".7"/>
+  <circle cx="562" cy="55" r="33" fill="none" stroke="#819d79" opacity=".55"/>
+  <circle cx="562" cy="55" r="18" fill="#d6ef98" class="pulse"/>
+  <text x="38" y="48" class="eyebrow">COMMIT PROTOCOL / 01</text>
+  <text x="38" y="80" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#f8f7ef">The moment data becomes true.</text>
+  <g fill="none" stroke="#6d9074" stroke-width="3"><path d="M87 204V225M87 320V341M87 436V457M87 552V573"/></g>
+  <g fill="none" class="flow"><path d="M87 204V225M87 320V341M87 436V457M87 552V573"/></g>
+  <g>
+    <rect x="37" y="121" width="566" height="83" rx="17" fill="#21473a" stroke="#53745a"/>
+    <circle cx="87" cy="162" r="25" fill="#d6ef98"/><text x="87" y="163" class="number">01</text>
+    <text x="133" y="154" class="stage">Authenticate</text><text x="133" y="180" class="detail">Current authority is checked first.</text>
+  </g>
+  <g>
+    <rect x="37" y="237" width="566" height="83" rx="17" fill="#21473a" stroke="#53745a"/>
+    <circle cx="87" cy="278" r="25" fill="none" stroke="#c4df96" stroke-width="2"/><text x="87" y="279" class="number number-dark">02</text>
+    <text x="133" y="270" class="stage">Prepare</text><text x="133" y="296" class="detail">A new root exists, still invisible.</text>
+  </g>
+  <g>
+    <rect x="37" y="353" width="566" height="83" rx="17" fill="#d6ef98"/>
+    <circle cx="87" cy="394" r="25" fill="#15382f"/><text x="87" y="395" class="number number-dark">03</text>
+    <text x="133" y="386" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" fill="#15382f">Append + sync</text>
+    <text x="133" y="412" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#315144">Exact intent reaches the local journal.</text>
+  </g>
+  <g>
+    <rect x="37" y="469" width="566" height="83" rx="17" fill="#21473a" stroke="#53745a"/>
+    <circle cx="87" cy="510" r="25" fill="none" stroke="#c4df96" stroke-width="2"/><text x="87" y="511" class="number number-dark">04</text>
+    <text x="133" y="502" class="stage">Publish</text><text x="133" y="528" class="detail">The root and receipt become visible.</text>
+  </g>
+  <g>
+    <rect x="37" y="585" width="566" height="83" rx="17" fill="#21473a" stroke="#53745a"/>
+    <circle cx="87" cy="626" r="25" fill="none" stroke="#c4df96" stroke-width="2"/><text x="87" y="627" class="number number-dark">05</text>
+    <text x="133" y="618" class="stage">Acknowledge</text><text x="133" y="644" class="detail">Lost reply? Replay the same request ID.</text>
+  </g>
+  <path d="M38 705H602" stroke="#6d9074"/>
+  <circle cx="49" cy="714" r="5" fill="#d6ef98"/>
+  <text x="66" y="719" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#bbcfbe">Retained readers finish on their earlier immutable root.</text>
+</svg>

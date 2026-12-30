@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent map · RURAL</title>
+<meta name="description" content="How immutable AVL roots share nodes and values across snapshots without parent-chain reads.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-09-21">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/docs/persistent-map/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Persistent map · RURAL">
+<meta property="og:description" content="How immutable AVL roots share nodes and values across snapshots without parent-chain reads.">
+<meta property="og:url" content="https://www.rural.internet.technology/docs/persistent-map/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.gif?v=64c908023ed3d9a6">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.png?v=670ae66a779be094">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/docs-twitter.png?v=0537886ac5e296f4">
+<meta name="twitter:image:alt" content="RURAL · Documentation">
+<meta name="twitter:title" content="Persistent map · RURAL">
+<meta name="twitter:description" content="How immutable AVL roots share nodes and values across snapshots without parent-chain reads.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/docs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/docs/persistent-map/#webpage","url":"https://www.rural.internet.technology/docs/persistent-map/","name":"Persistent map \u00b7 RURAL","description":"How immutable AVL roots share nodes and values across snapshots without parent-chain reads.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/docs/persistent-map/#breadcrumb"},"dateModified":"2026-09-21"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/docs/persistent-map/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://www.rural.internet.technology/docs/"},{"@type":"ListItem","position":3,"name":"Persistent map","item":"https://www.rural.internet.technology/docs/persistent-map/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+<!-- Generated from docs/architecture/persistent-map.md; sha256=27d9af1c5fb5d8bccb994239e15980cc53aeb9f7545ff4ccb2f55c7a2ab574da. Do not edit. -->
+<div class="wrap docs"><nav class="docs-side" aria-label="Documentation"><ul><li><a href="/docs/">All documentation</a></li></ul><h4>Start here</h4><ul><li><a href="/docs/current-build/">Current build and release status</a></li><li><a href="/docs/introduction/">Introduction</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/docs/development-setup/">Development setup</a></li><li><a href="/docs/project-status/">Project status and limits</a></li><li><a href="/docs/roadmap/">Roadmap</a></li></ul><h4>Data and workspaces</h4><ul><li><a href="/docs/documents-and-crud/">Documents, models and CRUD</a></li><li><a href="/docs/queries-and-graphs/">SQL, typed queries and graph views</a></li><li><a href="/docs/numeric-and-ram/">Numeric values and RAM</a></li><li><a href="/docs/embedding-and-workflows/">Embedding and application workflows</a></li><li><a href="/docs/worlds-and-branches/">Snapshots and branches</a></li><li><a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><a href="/docs/oracle-and-mcp/">Oracle and MCP</a></li></ul><h4>Operations</h4><ul><li><a href="/docs/durability-and-recovery/">Durability and recovery</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/backup-and-portability/">Backup and portability</a></li></ul><h4>Internals</h4><ul><li><a href="/docs/architecture/">Architecture overview</a></li><li><a href="/docs/persistent-map/" aria-current="page">Persistent map</a></li><li><a href="/docs/state-engine/">Prepared state engine</a></li><li><a href="/docs/journal-and-framing/">Journal and framing</a></li></ul><h4>Reference</h4><ul><li><a href="/docs/local-development-protocol/">Local development protocol</a></li><li><a href="/docs/dependency-contract/">Dependency contract</a></li><li><a href="/docs/kernel-api-2-1/">Root 2.1 kernel API</a></li><li><a href="/docs/changelog/">Changelog</a></li></ul><h4>Research and evidence</h4><ul><li><a href="/docs/holy-trinity/">Holy Trinity testing</a></li><li><a href="/docs/mathematical-foundations/">Mathematical foundations</a></li><li><a href="/docs/prototype-import-evidence/">Real-project import exercise</a></li></ul><h4>Whitepaper</h4><ul><li><a href="/docs/whitepaper-storage/">Storage, execution and distribution for a visible world</a></li><li><a href="/docs/whitepaper-privacy/">Privacy, identity and the loom</a></li><li><a href="/docs/whitepaper/">The visible world: crystals, computation and earned value</a></li><li><a href="/docs/whitepaper-continuity/">RURAL that keeps running</a></li><li><a href="/docs/whitepaper-wallets/">Agent wallets and accountable settlement</a></li></ul></nav><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Internals</span></nav><div class="doc-status"><span class="badge badge-foundation">Foundation</span></div><h1>Persistent map</h1><p class="lede">How immutable AVL roots share nodes and values across snapshots without parent-chain reads.</p>
+<p>Status: implemented in <code>src/storage/persistent_map.zig</code>, tested with Zig 0.16.0. This is the in-memory structural-sharing foundation for F01. Store-wide root publication, durable snapshots, branch catalogs, transaction isolation, retention policy and on-disk garbage collection remain separate work.</p>
+<p>The map owns arbitrary byte-string keys and values. Keys use unsigned byte lexicographic ordering; empty keys, empty values and embedded zero bytes are valid. It does not interpret JSON, text normalization, schemas, document identifiers or graph relations.</p>
+<h2 id="api-and-ownership">API and ownership<a class="anchor" href="#api-and-ownership" aria-label="Link to API and ownership">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Operation</th><th>Result and ownership</th></tr></thead><tbody><tr><td><code>Map.init(allocator)</code></td><td>Empty owning handle; no allocation.</td></tr><tr><td><code>map.clone()</code></td><td>Another owning handle to the same immutable root; no allocation.</td></tr><tr><td><code>map.get(key)</code></td><td>Optional borrowed value slice from this snapshot.</td></tr><tr><td><code>map.put(key, value)</code></td><td>New owning map; input bytes are copied; source remains unchanged.</td></tr><tr><td><code>map.remove(key)</code></td><td>New owning map; source remains unchanged.</td></tr><tr><td><code>map.count()</code></td><td>Number of entries in this snapshot.</td></tr><tr><td><code>map.iterator()</code></td><td>Owning iterator retaining the current root.</td></tr><tr><td><code>iterator.next()</code></td><td>Next optional <code>Map.Entry</code> with borrowed <code>key</code> and <code>value</code> slices.</td></tr><tr><td><code>map.deinit()</code> / <code>iterator.deinit()</code></td><td>Release that handle&#x27;s ownership.</td></tr></tbody></table></div>
+<p>Each successful <code>put</code>, <code>remove</code> or <code>clone</code> returns a separately owned map that must be released. A plain Zig assignment does not retain ownership. Transfer a handle only when the old variable will no longer be used as an owner; use <code>clone()</code> when both variables need independent lifetimes. The allocator and its backing state must outlive all maps and iterators using it.</p>
+<p>A value returned by <code>get</code> stays valid while its source handle remains alive. Keep that handle rather than assuming another branch still contains the same allocation. An iterator retains its own snapshot, so its entries stay valid until the iterator is released, including across calls to <code>next</code> and after the original map has been released. An exhausted iterator still needs <code>deinit</code>.</p>
+<p><code>deinit</code> empties the handle. Calling it again on that same emptied variable is harmless; calling it on an unretained copy of an owning handle is invalid.</p>
+<p>Putting the same bytes under an existing key and removing a missing key return allocation-free clones. Allocation failure returns <code>error.OutOfMemory</code>, releases temporary allocations and leaves the source snapshot unchanged. Excessively large combined key/value lengths are rejected with the same error before allocating.</p>
+<h2 id="structure-and-costs">Structure and costs<a class="anchor" href="#structure-and-costs" aria-label="Link to Structure and costs">#</a></h2>
+<p>Each root points directly into an immutable AVL tree. Nodes cache height and subtree entry count. An update creates nodes along the changed search path; rotations create new nodes and retain untouched subtrees. There is no parent-snapshot chain to search. A branch of a branch therefore has the same lookup structure as any other root.</p>
+<p>Node references and key/value payload references have separate atomic counters. Path-copying an ancestor reuses its payload rather than copying its potentially large value. New payload bytes use one owned buffer containing the key followed by the value. Callers cannot change stored data by editing their input buffers afterward.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Operation</th><th>Structural cost</th></tr></thead><tbody><tr><td>Initialize, clone, count</td><td>Constant work; no data copy. Reference-count contention can still delay concurrent calls.</td></tr><tr><td>Lookup</td><td><code>O(log n)</code> key comparisons. Byte comparison cost depends on key lengths.</td></tr><tr><td>Put/remove</td><td><code>O(log n)</code> path work and node allocations; a changed put also copies the new key/value bytes.</td></tr><tr><td>Iterator creation</td><td>Retains one root and walks its leftmost path: <code>O(log n)</code>, no allocation.</td></tr><tr><td>Complete iteration</td><td><code>O(n)</code> traversal with a fixed bounded stack.</td></tr><tr><td>Release</td><td>Visits nodes whose last reference disappears; releasing the final complete tree can take <code>O(n)</code>.</td></tr></tbody></table></div>
+<p>The iterator&#x27;s stack has twice the bit width of <code>usize</code> slots. An AVL tree with a node count representable in <code>usize</code> has a smaller height. Tree mutation and destruction recurse only through this balanced tree.</p>
+<p>Snapshot depth does not add lookup work. Snapshot count and mutation volume still affect retained memory. This module has no admission quota, scheduler or background reclamation; higher layers must budget memory and the work involved in releasing large final snapshots. The allocator determines when freed memory is returned to the operating system.</p>
+<h2 id="concurrency-boundary">Concurrency boundary<a class="anchor" href="#concurrency-boundary" aria-label="Link to Concurrency boundary">#</a></h2>
+<p>Separately retained handles may be queried, cloned, updated into new maps and released concurrently when their shared allocator supports concurrent allocation/free. Node and payload fields remain immutable; only their atomic reference counts change. Releasing a last reference uses acquire/release ordering, and retaining a reference refuses counter overflow even in release builds.</p>
+<p>A caller must hold a live source handle throughout <code>get</code>, <code>clone</code>, <code>put</code>, <code>remove</code> or iterator creation. Atomic node counts do not make racing <code>deinit</code> or assignment on that same handle safe. Sharing an immutable handle for concurrent reads is valid only when its lifetime is externally guaranteed. An iterator&#x27;s mutable traversal state requires a single owner.</p>
+<p>Publishing a new current root to other threads requires a separate synchronization protocol that protects acquisition of ownership. Loading a raw root pointer and incrementing its counter while another thread may free it is unsafe. This module does not provide that publication mechanism and does not substitute for the engine&#x27;s transaction writer or retained-root catalog.</p>
+<h2 id="verification">Verification<a class="anchor" href="#verification" aria-label="Link to Verification">#</a></h2>
+<p>Run the module directly with the pinned compiler:</p>
+<pre><code class="language-sh">zig test src/storage/persistent_map.zig
+</code></pre>
+<p>The inline tests cover:</p>
+<ul><li><p>Child and grandchild updates/deletes, empty and arbitrary byte keys, copied input ownership, and survival after source handles are released.</p></li><li><p>Ordered iteration retaining its own snapshot after maps are released.</p></li><li><p>Allocation-free forks/no-op mutations, shared subtree and payload identities, bounded path allocation, and complete release accounting.</p></li><li><p>AVL ordering/height/count invariants through 1,024 ascending inserts and alternating deletions while an older snapshot remains readable.</p></li><li><p>2,400 deterministic randomized operations across 12 independently evolving snapshots, compared with a separate reference model.</p></li><li><p>Every allocation-failure position in a mixed mutation workload, plus unchanged source contents and live-byte accounting at failed insertion/deletion path copies.</p></li><li><p>Four threads repeatedly reading, iterating, cloning, updating and releasing independent retained handles after the spawning handle is released. This uses the thread-safe page allocator; the sequential and failure-injection tests use the leak-checking testing allocator.</p></li></ul>
+<p>These tests establish the bounded module behavior. They do not establish disk durability, safe engine root publication, performance against another database, or complete UNIVERSE integration.</p><nav class="doc-pager" aria-label="Previous and next"><a class="prev" href="/docs/architecture/"><span>Previous</span>Architecture overview</a><a class="next" href="/docs/state-engine/"><span>Next</span>Prepared state engine</a></nav></article><aside class="toc" aria-label="On this page"><h4>On this page</h4><ul><li><a href="#api-and-ownership">API and ownership</a></li><li><a href="#structure-and-costs">Structure and costs</a></li><li><a href="#concurrency-boundary">Concurrency boundary</a></li><li><a href="#verification">Verification</a></li></ul></aside></div>
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-09-21">2026-09-21</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/docs.js" defer></script>
+</body>
+</html>

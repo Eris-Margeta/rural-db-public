@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The world · BEMBE wiki</title><meta name="description" content="An observed island, its crossings, resources and changing sky introduce a larger proposed geography, with precise evidence separating this small beginning from continents, disasters and deeper natural laws."><link rel="stylesheet" href="/bembe/wiki/assets/wiki.css"><script defer src="/bembe/wiki/assets/wiki.js"></script></head>
+<body class="wiki-page"><a class="wiki-skip" href="#content">Skip to content</a><header class="wiki-header"><a class="wiki-brand" href="/bembe/wiki/">BEMBE</a><nav aria-label="Wiki sections"><a href="/bembe/wiki/">Home</a>
+<a href="/bembe/wiki/world/" aria-current="page">The world</a>
+<a href="/bembe/wiki/bembe/">The bembe</a>
+<a href="/bembe/wiki/peoples/">Peoples</a>
+<a href="/bembe/wiki/god/">God</a>
+<a href="/bembe/wiki/realities/">Realities</a>
+<a href="/bembe/wiki/nodes/">Nodes</a>
+<a href="/bembe/wiki/chronicle/">The chronicle</a>
+<a href="/bembe/wiki/laws/">The laws</a>
+<a href="/bembe/wiki/makers/">The makers</a></nav></header>
+<main id="content" class="wiki-layout"><article class="wiki-content"><span class="wiki-status">Status: mixed</span><h1 id="the-world">The world</h1>
+<h2 id="lore">Lore</h2>
+<h3 id="a-small-beginning">A small beginning</h3>
+<p>The chronicle opens:</p>
+<blockquote><p>An egg stirred in the grass. Then another.</p></blockquote>
+<p>[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 4&quot;]</p>
+<p>This is narrator text.
+The seed <code>wiki-world</code> begins at (25,34), west of two fords.
+Its map holds meadow, grove, high ground and crystal tiles.
+[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p>Proposal: imagine the crossing as a world&#39;s first invitation:
+a narrow place between the familiar bank and everything beyond it.
+This is editorial imagery for P4, not an observed belief of bembe.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="A small beginning"><button type="button" class="wiki-copy" aria-label="Copy prompt for A small beginning" aria-controls="world-prompt-1">Copy prompt</button><details><summary>Preview prompt for A small beginning</summary><pre id="world-prompt-1" data-prompt-text tabindex="0">Write the world section overview for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;world&quot;), order (1), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/world-overview.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h2 id="mechanism">Mechanism</h2>
+<h3 id="islands-and-continents">Islands and continents</h3>
+<p>The base map measures 96×64 tiles.
+“Walkable” and “fertile” are recorded predicates.
+[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Terrain</th><th scope="col" class="wiki-align-right">Tiles</th><th scope="col" class="wiki-align-left">Walkable</th><th scope="col" class="wiki-align-left">Fertile</th></tr></thead><tbody><tr><td class="wiki-align-left">Deep water</td><td class="wiki-align-right">2,488</td><td class="wiki-align-left">No</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Shallow water</td><td class="wiki-align-right">277</td><td class="wiki-align-left">No</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Beach</td><td class="wiki-align-right">306</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Meadow</td><td class="wiki-align-right">1,611</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">Yes</td></tr><tr><td class="wiki-align-left">Grove</td><td class="wiki-align-right">637</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">Yes</td></tr><tr><td class="wiki-align-left">Hill</td><td class="wiki-align-right">361</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Rock</td><td class="wiki-align-right">376</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Crystal</td><td class="wiki-align-right">15</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">River</td><td class="wiki-align-right">71</td><td class="wiki-align-left">No</td><td class="wiki-align-left">No</td></tr><tr><td class="wiki-align-left">Ford</td><td class="wiki-align-right">2</td><td class="wiki-align-left">Yes</td><td class="wiki-align-left">No</td></tr></tbody></table>
+<p>Table evidence: [run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p>Proposal: P4 expands this intimate scale into islets and continents,
+with multiple landmasses, chunked coordinates and live terrain state.
+World topology remains proposed.
+Planned sub-page: <code>world/islands-and-continents.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Islands and continents"><button type="button" class="wiki-copy" aria-label="Copy prompt for Islands and continents" aria-controls="world-prompt-2">Copy prompt</button><details><summary>Preview prompt for Islands and continents</summary><pre id="world-prompt-2" data-prompt-text tabindex="0">Cover coasts, rivers, landmass sizes and chunked geography. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;world&quot;), order (10), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/world-islands-and-continents.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="the-river">The river</h3>
+<p>Two recorded fords sit at (48,24) and (46,42).
+Journeys remain unobserved.
+[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 1&quot;]</p>
+<p>Proposal: compare actual crossings with generation rules in
+<code>demos/bembe/web/world/terrain.mjs</code>: north/south river walks,
+spaced ford candidates and removal of unreachable walkable land.
+P4 supplies the river ambition; these details need journey evidence.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="The river"><button type="button" class="wiki-copy" aria-label="Copy prompt for The river" aria-controls="world-prompt-3">Copy prompt</button><details><summary>Preview prompt for The river</summary><pre id="world-prompt-3" data-prompt-text tabindex="0">Write an evidence-led account of the river and actual ford crossings for the BEMBE wiki; distinguish walkability predicates from journeys.
+Read docs/bembe/WIKI/README.md and
+docs/bembe/WIKI/CONTRIBUTING.md; consult
+docs/bembe/WIKI/world.md, docs/bembe/SPEC/00-SEED-EXPANDED.md
+P4, P15, P19 and P24, demos/bembe/web/world/terrain.mjs,
+demos/bembe/web/minds/world.mjs and demos/bembe/web/minds/economy.mjs.
+Return exactly one UTF-8 Markdown document,
+no enclosing code fence or commentary.
+Begin with --- delimited front matter in this exact order:
+title (nonempty quoted string),
+section (&quot;world&quot;),
+order (40),
+status (real|proposed|mixed),
+sources (nonempty JSON array of existing repository-relative spec paths),
+runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,
+&quot;log&quot;:repository-relative path}; [] without verified observations),
+summary (quoted 20–40 word string).
+Then # &lt;title&gt;, followed by
+## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps,
+in that order. Write 400–700 body words excluding
+front matter, headings, citations and comments.
+Every behavioural lore claim must cite
+[run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;;
+locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:.
+Never invent a run, quote or receipt;
+separate specification intent, code and observation.
+Record commands, revision, parameters and interventions.
+Include a verbatim observed chronicle quote when verified,
+otherwise state Proposal: chronicle evidence pending.
+Use a bemba for one, bembe for many, BEMBE for the game.
+Include one continuation prompt and a prompt per remaining gap,
+each repeating this exact output contract with a concrete task
+and contribution path. Submit docs/bembe/WIKI/contrib/world-river-crossings.md
+for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="resources-and-ecology">Resources and ecology</h3>
+<p>At genesis, resource nodes include the following kinds.
+These are deposits.
+Grouping follows <code>demos/bembe/web/minds/data.mjs</code>, <code>NODE_DEF</code>.
+[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 2&quot;]</p>
+<table><thead><tr><th scope="col" class="wiki-align-left">Surface kinds</th><th scope="col" class="wiki-align-left">Underground kinds</th><th scope="col" class="wiki-align-left">Ocean kinds</th></tr></thead><tbody><tr><td class="wiki-align-left">68 bushes; 70 trees</td><td class="wiki-align-left">30 ore nodes</td><td class="wiki-align-left">32 fish nodes</td></tr><tr><td class="wiki-align-left">40 rocks; 13 crystals</td><td class="wiki-align-left">18 veins</td><td class="wiki-align-left">16 salt nodes</td></tr><tr><td class="wiki-align-left">3 springs</td><td class="wiki-align-left">—</td><td class="wiki-align-left">—</td></tr></tbody></table>
+<p>Table evidence: [run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 2&quot;]</p>
+<p>Bush <code>n0</code> holds five units at tick 0 and six at tick 200.
+This measures net change.
+[run: seed=&quot;wiki-world&quot;; tick=0; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 2&quot;] [run: seed=&quot;wiki-world&quot;; tick=200; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 9&quot;]</p>
+<p>Proposal: P19 seeks discoverable underground ore, crystal and water,
+and fish, salt and pearls reached by boats.
+Current <code>demos/bembe/web/minds/economy.mjs</code> distinguishes depth and medium;
+verify access, depletion and regrowth before narrating them.
+Pearls remain a specification subject here.
+Planned sub-page: <code>world/resources-and-ecology.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Resources and ecology"><button type="button" class="wiki-copy" aria-label="Copy prompt for Resources and ecology" aria-controls="world-prompt-4">Copy prompt</button><details><summary>Preview prompt for Resources and ecology</summary><pre id="world-prompt-4" data-prompt-text tabindex="0">Cover food, wood, stone, crystal, underground and ocean resources, depletion and regrowth. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;world&quot;), order (30), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/world-resources-and-ecology.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Resources and ecology"><button type="button" class="wiki-copy" aria-label="Copy prompt for Resources and ecology" aria-controls="world-prompt-5">Copy prompt</button><details><summary>Preview prompt for Resources and ecology</summary><pre id="world-prompt-5" data-prompt-text tabindex="0">Write the missing resource-access evidence for the BEMBE wiki: underground depth, boat or net access, extraction, depletion and regrowth; distinguish deposits from harvested stock and proposed pearls.
+Read docs/bembe/WIKI/README.md and
+docs/bembe/WIKI/CONTRIBUTING.md; consult
+docs/bembe/WIKI/world.md, docs/bembe/SPEC/00-SEED-EXPANDED.md
+P4, P15, P19 and P24, demos/bembe/web/world/terrain.mjs,
+demos/bembe/web/minds/world.mjs and demos/bembe/web/minds/economy.mjs.
+Return exactly one UTF-8 Markdown document,
+no enclosing code fence or commentary.
+Begin with --- delimited front matter in this exact order:
+title (nonempty quoted string),
+section (&quot;world&quot;),
+order (50),
+status (real|proposed|mixed),
+sources (nonempty JSON array of existing repository-relative spec paths),
+runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,
+&quot;log&quot;:repository-relative path}; [] without verified observations),
+summary (quoted 20–40 word string).
+Then # &lt;title&gt;, followed by
+## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps,
+in that order. Write 400–700 body words excluding
+front matter, headings, citations and comments.
+Every behavioural lore claim must cite
+[run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;;
+locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:.
+Never invent a run, quote or receipt;
+separate specification intent, code and observation.
+Record commands, revision, parameters and interventions.
+Include a verbatim observed chronicle quote when verified,
+otherwise state Proposal: chronicle evidence pending.
+Use a bemba for one, bembe for many, BEMBE for the game.
+Include one continuation prompt and a prompt per remaining gap,
+each repeating this exact output contract with a concrete task
+and contribution path. Submit docs/bembe/WIKI/contrib/world-resource-access.md
+for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="weather-and-disasters">Weather and disasters</h3>
+<p>Rain is recorded at tick 60; clear weather at tick 181.
+[run: seed=&quot;wiki-world&quot;; tick=60; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 7&quot;] [run: seed=&quot;wiki-world&quot;; tick=181; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 8&quot;]</p>
+<p>A storm is recorded at tick 240; clear weather at tick 301.
+[run: seed=&quot;wiki-world&quot;; tick=240; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 11&quot;] [run: seed=&quot;wiki-world&quot;; tick=301; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 12&quot;]</p>
+<p>Proposal: P15 asks weather to affect yields and moods.
+P19 asks disasters to leave footprints: investigate flood losses on low ground,
+drought and regrowth, quake damage and exposed deposits, blight and bushes.
+<code>demos/bembe/web/minds/world.mjs</code> contains physical effects already;
+these topics still need event evidence here.
+Visible inundation needs separate rendering evidence.
+Planned sub-page: <code>world/weather-and-disasters.md</code>.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Weather and disasters"><button type="button" class="wiki-copy" aria-label="Copy prompt for Weather and disasters" aria-controls="world-prompt-6">Copy prompt</button><details><summary>Preview prompt for Weather and disasters</summary><pre id="world-prompt-6" data-prompt-text tabindex="0">Cover seasons, weather, floods, drought, quakes and blight; distinguish physical effects from visual atmosphere. for the BEMBE wiki. Read docs/bembe/WIKI/README.md and docs/bembe/WIKI/CONTRIBUTING.md; consult docs/bembe/SPEC/00-SEED-EXPANDED.md, docs/bembe/CIVILIZATION-SPACE.md, docs/bembe/V1-NODES.md, demos/bembe/SPEC.md and the target outline. Return exactly one UTF-8 Markdown document, no enclosing code fence or commentary. Begin with --- delimited front matter in this exact order: title (nonempty quoted string), section (&quot;world&quot;), order (20), status (real|proposed|mixed), sources (nonempty JSON array of existing repository-relative spec paths), runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,&quot;log&quot;:repository-relative path}; [] without verified observations), summary (quoted 20–40 word string). Then # &lt;title&gt;, followed by ## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps, in that order. Write 400–700 body words excluding front matter, headings, citations and comments. Every behavioural lore claim must cite [run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;; locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:. Never invent a run, quote or receipt; separate specification intent, code and observation. Include a verbatim observed chronicle quote when verified, otherwise state Proposal: chronicle evidence pending. Use a bemba for one, bembe for many, BEMBE for the game. Include one continuation prompt and a prompt per remaining gap, each repeating this exact output contract with a concrete task and contribution path. Submit docs/bembe/WIKI/contrib/world-weather-and-disasters.md for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Weather and disasters"><button type="button" class="wiki-copy" aria-label="Copy prompt for Weather and disasters" aria-controls="world-prompt-7">Copy prompt</button><details><summary>Preview prompt for Weather and disasters</summary><pre id="world-prompt-7" data-prompt-text tabindex="0">Write the missing flood and disaster evidence for the BEMBE wiki: capture an event with seed and tick, affected coordinates and before/after resources or structures; distinguish physical damage from rendered inundation.
+Read docs/bembe/WIKI/README.md and
+docs/bembe/WIKI/CONTRIBUTING.md; consult
+docs/bembe/WIKI/world.md, docs/bembe/SPEC/00-SEED-EXPANDED.md
+P4, P15, P19 and P24, demos/bembe/web/world/terrain.mjs,
+demos/bembe/web/minds/world.mjs and demos/bembe/web/minds/economy.mjs.
+Return exactly one UTF-8 Markdown document,
+no enclosing code fence or commentary.
+Begin with --- delimited front matter in this exact order:
+title (nonempty quoted string),
+section (&quot;world&quot;),
+order (60),
+status (real|proposed|mixed),
+sources (nonempty JSON array of existing repository-relative spec paths),
+runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,
+&quot;log&quot;:repository-relative path}; [] without verified observations),
+summary (quoted 20–40 word string).
+Then # &lt;title&gt;, followed by
+## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps,
+in that order. Write 400–700 body words excluding
+front matter, headings, citations and comments.
+Every behavioural lore claim must cite
+[run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;;
+locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:.
+Never invent a run, quote or receipt;
+separate specification intent, code and observation.
+Record commands, revision, parameters and interventions.
+Include a verbatim observed chronicle quote when verified,
+otherwise state Proposal: chronicle evidence pending.
+Use a bemba for one, bembe for many, BEMBE for the game.
+Include one continuation prompt and a prompt per remaining gap,
+each repeating this exact output contract with a concrete task
+and contribution path. Submit docs/bembe/WIKI/contrib/world-disaster-footprints.md
+for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h3 id="fractal-coasts">Fractal coasts</h3>
+<p>Proposal: P24 asks Mandelbrot and Julia boundaries for coasts and veins,
+fractional Brownian motion for relief, and noisy coupled weather oscillators.
+<code>demos/bembe/web/world/terrain.mjs</code> uses layered value noise and an oval mask;
+<code>fbm</code> does not establish P24 acceptance.
+Coastline dimension and continent-scale performance await measurements.</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Fractal coasts"><button type="button" class="wiki-copy" aria-label="Copy prompt for Fractal coasts" aria-controls="world-prompt-8">Copy prompt</button><details><summary>Preview prompt for Fractal coasts</summary><pre id="world-prompt-8" data-prompt-text tabindex="0">Write the fractal-coast continuation for the BEMBE wiki; compare present value-noise terrain with proposed P24 Mandelbrot/Julia generators, and require measured coastline statistics before claiming acceptance.
+Read docs/bembe/WIKI/README.md and
+docs/bembe/WIKI/CONTRIBUTING.md; consult
+docs/bembe/WIKI/world.md, docs/bembe/SPEC/00-SEED-EXPANDED.md
+P4, P15, P19 and P24, demos/bembe/web/world/terrain.mjs,
+demos/bembe/web/minds/world.mjs and demos/bembe/web/minds/economy.mjs.
+Return exactly one UTF-8 Markdown document,
+no enclosing code fence or commentary.
+Begin with --- delimited front matter in this exact order:
+title (nonempty quoted string),
+section (&quot;world&quot;),
+order (70),
+status (real|proposed|mixed),
+sources (nonempty JSON array of existing repository-relative spec paths),
+runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,
+&quot;log&quot;:repository-relative path}; [] without verified observations),
+summary (quoted 20–40 word string).
+Then # &lt;title&gt;, followed by
+## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps,
+in that order. Write 400–700 body words excluding
+front matter, headings, citations and comments.
+Every behavioural lore claim must cite
+[run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;;
+locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:.
+Never invent a run, quote or receipt;
+separate specification intent, code and observation.
+Record commands, revision, parameters and interventions.
+Include a verbatim observed chronicle quote when verified,
+otherwise state Proposal: chronicle evidence pending.
+Use a bemba for one, bembe for many, BEMBE for the game.
+Include one continuation prompt and a prompt per remaining gap,
+each repeating this exact output contract with a concrete task
+and contribution path. Submit docs/bembe/WIKI/contrib/world-fractal-coasts.md
+for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h2 id="evidence">Evidence</h2>
+<h3 id="reproduction">Reproduction</h3>
+<p>Revision: <code>54f1d6d1a704228a1e55552e70c48a358e281582</code>.
+Pre-existing headless edits were present.
+Both traces: branch 1, no peers, no god interventions.
+The detail trace exports engine records.
+Its last snapshot is line 25, tick 1200.
+[run: seed=&quot;wiki-world&quot;; tick=1200; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;line 25&quot;]</p>
+<pre><code class="language-sh">node demos/bembe/headless/run.mjs --seed wiki-world --ticks 1200 --tick-ms 0 --log .zig-cache/wiki/world-wiki-world.jsonl</code></pre>
+<p>Exact log line 1200:</p>
+<blockquote><p>{&quot;U&quot;:0.786,&quot;tick&quot;:1200,&quot;head&quot;:1215,&quot;alive&quot;:39,&quot;words&quot;:19,&quot;petitions&quot;:0,&quot;era&quot;:2}</p></blockquote>
+<p>[run: seed=&quot;wiki-world&quot;; tick=1200; log=&quot;.zig-cache/wiki/world-wiki-world.jsonl&quot;; locator=&quot;line 1200&quot;]</p>
+<p>Replay from the repository root:</p>
+<pre><code class="language-sh">node --input-type=module &lt;&lt;&#39;JS&#39;
+import{open}from&#39;node:fs/promises&#39;;
+import{createDb,seedToU64}from&#39;./demos/bembe/web/db.mjs&#39;;
+import{engineTransport}from&#39;./demos/bembe/headless/engine-node.mjs&#39;;
+import*as minds from&#39;./demos/bembe/web/minds/index.mjs&#39;;
+import*as god from&#39;./demos/bembe/web/god.mjs&#39;;
+const seed=&#39;wiki-world&#39;,ticks=1200;
+const log=await open(&#39;.zig-cache/wiki/world-wiki-world-detail.jsonl&#39;,&#39;w&#39;);
+const db=createDb({transport:await engineTransport(),idSeed:seed});
+const write=async r=&gt;log.write(JSON.stringify(r)+&#39;\n&#39;);
+try{
+await db.open({seed:seedToU64(seed)});
+let view=await db.view({branch:1});
+await db.commit({branch:1,expected_head:view.head,request_id:db.nextId(),actor:&#39;genesis&#39;,items:minds.genesis(seed).items});
+for(const power of[&#39;feed&#39;,&#39;rain&#39;,&#39;sun&#39;,&#39;bless&#39;,&#39;smite&#39;,&#39;gift&#39;,&#39;name&#39;,&#39;dream&#39;,&#39;answer&#39;,&#39;grant&#39;])await db.grant({holder:&#39;god&#39;,power,expires_tick:1000000,request_id:db.nextId()});
+view=await db.view({branch:1});
+const T=minds.terrain(seed);
+await write({tick:0,kind:&#39;terrain&#39;,w:T.w,h:T.h,start:T.start,fords:T.fords,river:T.river,counts:Object.fromEntries(T.kinds.map((k,i)=&gt;[k,T.lists[i].length])),walkable:Object.fromEntries(T.kinds.map((k,i)=&gt;[k,T.lists[i].every(([x,y])=&gt;T.walkable(x,y))])),fertile:Object.fromEntries(T.kinds.map((k,i)=&gt;[k,T.lists[i].every(([x,y])=&gt;T.fertile(x,y))]))});
+await write({tick:0,kind:&#39;snapshot&#39;,view});
+const seen=new Set();let weather;
+for(let tick=0;tick&lt;=ticks;tick++){
+if(tick){
+const out=minds.think(view,[],24);
+const items=out.items.concat(god.expiryItems(view).filter(x=&gt;!out.items.some(y=&gt;y.col===&#39;petitions&#39;&amp;&amp;y.id===x.id)));
+await db.commit({branch:1,expected_head:view.head,request_id:db.nextId(),actor:&#39;minds&#39;,items});
+view=await db.view({branch:1});
+}
+if(view.docs.world.now.weather!==weather){weather=view.docs.world.now.weather;await write({tick,kind:&#39;weather&#39;,now:view.docs.world.now});}
+for(const[key,event]of Object.entries(view.docs.chronicle||{}))if(!seen.has(key)){seen.add(key);await write({tick:event.tick,kind:&#39;chronicle&#39;,key,event});}
+if(tick&amp;&amp;tick%200===0)await write({tick,kind:&#39;snapshot&#39;,view});
+}
+console.log(JSON.stringify({seed,ticks:view.docs.world.now.tick,head:view.head,chronicleRecords:seen.size}));
+}finally{db.dispose();await log.close();}
+JS</code></pre>
+<h3 id="limits-of-this-shore">Limits of this shore</h3>
+<p>No disaster chronicle record appears in detail lines 1–25.
+This absence does not establish immunity.
+[run: seed=&quot;wiki-world&quot;; tick=1200; log=&quot;.zig-cache/wiki/world-wiki-world-detail.jsonl&quot;; locator=&quot;lines 1–25&quot;]</p>
+<p>Proposal: chronicle evidence pending for disasters and extraction (P19).</p>
+<p>Proposal: package public evidence before publication;
+these cache paths are local review artifacts, not download links (P34).</p>
+<div class="wiki-prompt copy-prompt" data-wiki-prompt data-prompt-label="Limits of this shore"><button type="button" class="wiki-copy" aria-label="Copy prompt for Limits of this shore" aria-controls="world-prompt-9">Copy prompt</button><details><summary>Preview prompt for Limits of this shore</summary><pre id="world-prompt-9" data-prompt-text tabindex="0">Write a public-evidence handoff for the BEMBE wiki world section; verify local record locators and propose an authorized retrievable evidence package without publishing cache contents implicitly.
+Read docs/bembe/WIKI/README.md and
+docs/bembe/WIKI/CONTRIBUTING.md; consult
+docs/bembe/WIKI/world.md, docs/bembe/SPEC/00-SEED-EXPANDED.md
+P4, P15, P19 and P24, demos/bembe/web/world/terrain.mjs,
+demos/bembe/web/minds/world.mjs and demos/bembe/web/minds/economy.mjs.
+Return exactly one UTF-8 Markdown document,
+no enclosing code fence or commentary.
+Begin with --- delimited front matter in this exact order:
+title (nonempty quoted string),
+section (&quot;world&quot;),
+order (80),
+status (real|proposed|mixed),
+sources (nonempty JSON array of existing repository-relative spec paths),
+runs (JSON array of {&quot;seed&quot;:string,&quot;ticks&quot;:nonnegative integer,
+&quot;log&quot;:repository-relative path}; [] without verified observations),
+summary (quoted 20–40 word string).
+Then # &lt;title&gt;, followed by
+## Lore, ## Mechanism, ## Evidence, ## Proposals and gaps,
+in that order. Write 400–700 body words excluding
+front matter, headings, citations and comments.
+Every behavioural lore claim must cite
+[run: seed=&quot;&lt;seed&gt;&quot;; tick=&lt;event tick&gt;; log=&quot;&lt;path&gt;&quot;;
+locator=&quot;&lt;line or record key&gt;&quot;] matching runs or begin Proposal:.
+Never invent a run, quote or receipt;
+separate specification intent, code and observation.
+Record commands, revision, parameters and interventions.
+Include a verbatim observed chronicle quote when verified,
+otherwise state Proposal: chronicle evidence pending.
+Use a bemba for one, bembe for many, BEMBE for the game.
+Include one continuation prompt and a prompt per remaining gap,
+each repeating this exact output contract with a concrete task
+and contribution path. Submit docs/bembe/WIKI/contrib/world-evidence-handoff.md
+for your own local copy. Emit each continuation or gap prompt as a standalone HTML comment: concatenate &quot;&lt;&quot; with &quot;!-- prompt: &quot; to open, then the full prompt text, then concatenate &quot;--&quot; with &quot;&gt;&quot; to close. Do not fence these comments. Use exactly the seven front matter fields; JSON strings use double quotes and status is one bare enum value. Never copy placeholder values into the final document.</pre></details></div>
+<h2 id="proposals-and-gaps">Proposals and gaps</h2>
+<p>Proposal: continue through the planned sub-pages (P4/P15/P19).</p>
+<p>Proposal: the river needs journeys; deeper resources need access receipts;
+disasters need before/after footprints; fractal coasts need statistics.
+Their adjacent prompts define those gaps (P4/P19/P24).</p>
+<p>Related entries: <a href="/bembe/wiki/bembe/">The bembe</a>, <a href="/bembe/wiki/peoples/">Peoples</a>,
+<a href="/bembe/wiki/chronicle/">The chronicle</a> and <a href="/bembe/wiki/laws/">The laws</a>.</p></article><nav class="wiki-toc" aria-label="On this page"><a href="#lore">Lore</a><a href="#mechanism">Mechanism</a><a href="#evidence">Evidence</a><a href="#proposals-and-gaps">Proposals and gaps</a></nav></main>
+<footer class="wiki-footer"><h2>Sources and runs</h2><p>Repository source paths:</p><ul><li><code>docs/bembe/SPEC/00-SEED-EXPANDED.md</code></li><li><code>docs/bembe/CIVILIZATION-SPACE.md</code></li><li><code>docs/bembe/V1-NODES.md</code></li><li><code>demos/bembe/SPEC.md</code></li></ul><ul><li>Seed <code>wiki-world</code> · last recorded tick 1200 · log <code>.zig-cache/wiki/world-wiki-world.jsonl</code></li><li>Seed <code>wiki-world</code> · last recorded tick 1200 · log <code>.zig-cache/wiki/world-wiki-world-detail.jsonl</code></li></ul><p>Local log paths are evidence references; their contents are not published by this renderer.</p><nav aria-label="Adjacent pages"><a href="/bembe/wiki/">BEMBE — a shore of possible worlds</a> · <a href="/bembe/wiki/bembe/">The bembe</a></nav></footer></body></html>

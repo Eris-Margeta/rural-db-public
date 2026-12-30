@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development setup · RURAL</title>
+<meta name="description" content="The repository developer workflow, compiler, guarded build and verification commands.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-09-28">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/docs/development-setup/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Development setup · RURAL">
+<meta property="og:description" content="The repository developer workflow, compiler, guarded build and verification commands.">
+<meta property="og:url" content="https://www.rural.internet.technology/docs/development-setup/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.gif?v=64c908023ed3d9a6">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/docs-og.png?v=670ae66a779be094">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Documentation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/docs-twitter.png?v=0537886ac5e296f4">
+<meta name="twitter:image:alt" content="RURAL · Documentation">
+<meta name="twitter:title" content="Development setup · RURAL">
+<meta name="twitter:description" content="The repository developer workflow, compiler, guarded build and verification commands.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/docs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/docs/development-setup/#webpage","url":"https://www.rural.internet.technology/docs/development-setup/","name":"Development setup \u00b7 RURAL","description":"The repository developer workflow, compiler, guarded build and verification commands.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/docs/development-setup/#breadcrumb"},"dateModified":"2026-09-28"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/docs/development-setup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://www.rural.internet.technology/docs/"},{"@type":"ListItem","position":3,"name":"Development setup","item":"https://www.rural.internet.technology/docs/development-setup/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+<!-- Generated from docs/prototype/DEVELOPMENT.md; sha256=736ac7bc84802276bed3863ac103508f0ec5eb6503c93fa727713c58e2f38df7. Do not edit. -->
+<div class="wrap docs"><nav class="docs-side" aria-label="Documentation"><ul><li><a href="/docs/">All documentation</a></li></ul><h4>Start here</h4><ul><li><a href="/docs/current-build/">Current build and release status</a></li><li><a href="/docs/introduction/">Introduction</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/docs/development-setup/" aria-current="page">Development setup</a></li><li><a href="/docs/project-status/">Project status and limits</a></li><li><a href="/docs/roadmap/">Roadmap</a></li></ul><h4>Data and workspaces</h4><ul><li><a href="/docs/documents-and-crud/">Documents, models and CRUD</a></li><li><a href="/docs/queries-and-graphs/">SQL, typed queries and graph views</a></li><li><a href="/docs/numeric-and-ram/">Numeric values and RAM</a></li><li><a href="/docs/embedding-and-workflows/">Embedding and application workflows</a></li><li><a href="/docs/worlds-and-branches/">Snapshots and branches</a></li><li><a href="/docs/analytics-and-warehouse/">Analytics and warehouse</a></li><li><a href="/docs/oracle-and-mcp/">Oracle and MCP</a></li></ul><h4>Operations</h4><ul><li><a href="/docs/durability-and-recovery/">Durability and recovery</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/backup-and-portability/">Backup and portability</a></li></ul><h4>Internals</h4><ul><li><a href="/docs/architecture/">Architecture overview</a></li><li><a href="/docs/persistent-map/">Persistent map</a></li><li><a href="/docs/state-engine/">Prepared state engine</a></li><li><a href="/docs/journal-and-framing/">Journal and framing</a></li></ul><h4>Reference</h4><ul><li><a href="/docs/local-development-protocol/">Local development protocol</a></li><li><a href="/docs/dependency-contract/">Dependency contract</a></li><li><a href="/docs/kernel-api-2-1/">Root 2.1 kernel API</a></li><li><a href="/docs/changelog/">Changelog</a></li></ul><h4>Research and evidence</h4><ul><li><a href="/docs/holy-trinity/">Holy Trinity testing</a></li><li><a href="/docs/mathematical-foundations/">Mathematical foundations</a></li><li><a href="/docs/prototype-import-evidence/">Real-project import exercise</a></li></ul><h4>Whitepaper</h4><ul><li><a href="/docs/whitepaper-storage/">Storage, execution and distribution for a visible world</a></li><li><a href="/docs/whitepaper-privacy/">Privacy, identity and the loom</a></li><li><a href="/docs/whitepaper/">The visible world: crystals, computation and earned value</a></li><li><a href="/docs/whitepaper-continuity/">RURAL that keeps running</a></li><li><a href="/docs/whitepaper-wallets/">Agent wallets and accountable settlement</a></li></ul></nav><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Start here</span></nav><div class="doc-status"><span class="badge badge-dev">In development</span></div><h1>Development setup</h1><p class="lede">The repository developer workflow, compiler, guarded build and verification commands.</p>
+<p>Status: <strong>documentation preparation</strong> under ADR-010 W15. Local prototype only. Shell is <code>zsh</code>. Node tooling, when used, is <code>pnpm</code>.</p>
+<h2 id="owned-layout">Owned layout<a class="anchor" href="#owned-layout" aria-label="Link to Owned layout">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Path</th><th>Role</th></tr></thead><tbody><tr><td><code>src/</code></td><td>First-party prototype (Zig 0.16.0)</td></tr><tr><td><code>tests/prototype/</code></td><td>Domain/service tests</td></tr><tr><td><code>scripts/</code></td><td>Probes, <code>build_guard.py</code>, <code>verify.py</code></td></tr><tr><td><code>docs/prototype/</code></td><td>Operator/developer documentation</td></tr><tr><td><code>website/</code></td><td>Public site sources (separate Go module)</td></tr><tr><td><code>[private evidence omitted]</code></td><td>Disposable evidence; never publish</td></tr></tbody></table></div>
+<p>Do not export <code>[private evidence omitted]</code>, credentials, profiles or <code>NEXT-GEN.md</code> into public docs or the website catalog.</p>
+<h2 id="compiler-and-dependencies">Compiler and dependencies<a class="anchor" href="#compiler-and-dependencies" aria-label="Link to Compiler and dependencies">#</a></h2>
+<ul><li><p>Pin: Zig <strong>0.16.0</strong> via <code>scripts/zig.sh</code>.</p></li><li><p>Compiler/stdlib upgrade requires explicit Eris authorization ([ZIG-UPGRADES](../../[private evidence omitted])).</p></li><li><p>Pins and licenses: <a href="/docs/dependency-contract/">DEPENDENCIES.md</a>. Offline rebuild needs a populated dependency cache; that is distinct from offline runtime.</p></li></ul>
+<h2 id="build-g12">Build (G12)<a class="anchor" href="#build-g12" aria-label="Link to Build (G12)">#</a></h2>
+<p>One guarded build across worktrees; Zig <code>-j1</code>; ≤2 GiB sampled RSS; ≥25% headroom:</p>
+<pre><code class="language-sh">python3 scripts/build_guard.py -- zsh scripts/zig.sh build -j1 -Doptimize=ReleaseSafe
+</code></pre>
+<p>Package (destination must not exist):</p>
+<pre><code class="language-sh">python3 scripts/build_guard.py -- zsh scripts/zig.sh build package-prototype -j1 -Doptimize=ReleaseSafe -Dpackage-output=/absolute/path/to/new-rural-bundle
+</code></pre>
+<h2 id="verification">Verification<a class="anchor" href="#verification" aria-label="Link to Verification">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Command</th><th>Scope</th></tr></thead><tbody><tr><td><code>just validate</code></td><td>Registry/plan/ownership contracts</td></tr><tr><td><code>just verify policy</code></td><td>Metadata/policy without full runtime</td></tr><tr><td><code>just verify</code></td><td>Full integration (includes runners policy allows)</td></tr><tr><td><code>python3 scripts/verify.py --profile functional</code></td><td>functional profile: no performance runners</td></tr></tbody></table></div>
+<p>Functional lane retains correctness, recovery and security checks. Do not run benchmark/load/soak/adoption suites in that lane.</p>
+<p>Useful probes (disposable profiles; no token stdout):</p>
+<pre><code class="language-sh">python3 scripts/check_local_service.py
+python3 scripts/check_mcp_service.py --binary zig-out/bin/rural
+python3 scripts/check_cli_cookbook.py --binary zig-out/bin/rural
+python3 scripts/check_cli_cookbook.py --package-bundle /absolute/path/to/bundle
+</code></pre>
+<h2 id="cancellation-and-ownership">Cancellation and ownership<a class="anchor" href="#cancellation-and-ownership" aria-label="Link to Cancellation and ownership">#</a></h2>
+<ul><li><p>Explicit owners for allocations/locks; release on all paths ([memory safety](../../[private evidence omitted])).</p></li><li><p>Service SIGTERM cancels and joins workers before close.</p></li><li><p>Launcher reaps owned children; do not kill by port/name heuristics in docs examples.</p></li></ul>
+<h2 id="contribution--review">Contribution / review<a class="anchor" href="#contribution--review" aria-label="Link to Contribution / review">#</a></h2>
+<ul><li><p>File ownership: one owner per file; registry is authoritative.</p></li><li><p>Independent review before merge; G7 change evidence with pre-edit baseline.</p></li><li><p>Git: Eris-Margeta author/committer; <code>feat/</code>/<code>fix/</code>/<code>chore/</code>/<code>docs/</code> branches; no AI attribution; no force-push ([DELIVERY](../../[private evidence omitted])).</p></li></ul>
+<h2 id="recovery-troubleshooting">Recovery troubleshooting<a class="anchor" href="#recovery-troubleshooting" aria-label="Link to Recovery troubleshooting">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Symptom</th><th>Direction</th></tr></thead><tbody><tr><td><code>stale_session</code> / unauthorized after restart</td><td>Fresh <code>serve</code>; old token invalid</td></tr><tr><td><code>conflict</code> on mutation</td><td>Refresh <code>expected_head</code> / revision; do not invent new request id for unknown outcome</td></tr><tr><td><code>idempotency_conflict</code></td><td>Same id, different body — keep original identity or new id deliberately</td></tr><tr><td><code>checkpoint_dependent_backup_unsupported</code></td><td>Compacted store; journal-only backup refused (W05)</td></tr><tr><td>MCP fails after service restart</td><td>Restart <code>rural mcp</code>; plans are process-local</td></tr><tr><td>Unknown outcome after timeout</td><td>Retry <strong>exact</strong> request identity; inspect receipt</td></tr></tbody></table></div>
+<p>Operator recipes: service-cli.md, RUNBOOK.md. Capabilities map: <a href="/docs/project-status/">CAPABILITIES.md</a>.</p><nav class="doc-pager" aria-label="Previous and next"><a class="prev" href="/docs/why-rural/"><span>Previous</span>Why RURAL</a><a class="next" href="/docs/project-status/"><span>Next</span>Project status and limits</a></nav></article><aside class="toc" aria-label="On this page"><h4>On this page</h4><ul><li><a href="#owned-layout">Owned layout</a></li><li><a href="#compiler-and-dependencies">Compiler and dependencies</a></li><li><a href="#build-g12">Build (G12)</a></li><li><a href="#verification">Verification</a></li><li><a href="#cancellation-and-ownership">Cancellation and ownership</a></li><li><a href="#contribution--review">Contribution / review</a></li><li><a href="#recovery-troubleshooting">Recovery troubleshooting</a></li></ul></aside></div>
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-09-28">2026-09-28</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/docs.js" defer></script>
+</body>
+</html>

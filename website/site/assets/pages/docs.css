@@ -1,0 +1,59 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.docs > * { min-width: 0; }
+.crumbs { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
+.crumbs a { color: var(--positive); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.doc-status { margin-top: 18px; }
+.prose { overflow-wrap: anywhere; }
+.prose .lede { margin-bottom: 1.6em; }
+.prose table { min-width: 100%; }
+.prose th, .prose td { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .prose th, .prose td { min-width: 9.5rem; padding: 12px; }
+  .prose .table-wrap { overscroll-behavior-inline: contain; }
+}
+.prose .table-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.prose code { overflow-wrap: anywhere; }
+.prose pre code { overflow-wrap: normal; }
+.prose ul ul, .prose ol ol, .prose ul ol, .prose ol ul { margin: .4em 0 .4em; }
+.doc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 3.5em; padding-top: 24px; border-top: 1px solid var(--line); }
+.doc-pager a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-bright); text-decoration: none; color: var(--ink); font-weight: 600; transition: border-color var(--duration-fast), transform var(--duration-fast); }
+.doc-pager a:hover { border-color: var(--positive); transform: translateY(-1px); }
+.doc-pager a span { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.doc-pager .next { text-align: right; grid-column: 2; }
+.doc-pager .prev { grid-column: 1; }
+.toc a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* hub */
+.docs-hero-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; }
+.docs-hero h1 { max-width: none; }
+.docs-art { width: 100%; height: auto; max-width: 520px; justify-self: end; }
+.docs-search { position: relative; margin-top: 28px; max-width: 520px; }
+.docs-search svg { position: absolute; left: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.docs-search input { width: 100%; min-height: 52px; padding: 12px 20px 12px 46px; border-radius: 99px; border: 1px solid var(--ink); background: var(--paper-bright); color: var(--ink); font: 500 1rem var(--font-body); }
+.docs-search input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.docs-live { margin: 10px 4px 0; font-size: .85rem; }
+.docs-hub { padding-bottom: 96px; }
+.docs-group { margin-top: 48px; }
+.docs-group-title { font-size: 1.4rem; letter-spacing: -.02em; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.docs-count { font-family: var(--font-mono); font-size: .72rem; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+.doc-card { text-decoration: none; color: inherit; transition: border-color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast); }
+.doc-card:hover { border-color: var(--positive); transform: translateY(-2px); box-shadow: 0 14px 30px -20px rgba(21,57,47,.5); }
+.doc-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.doc-card div { display: flex; }
+.docs-empty { text-align: center; padding: 72px 0 24px; }
+.docs-empty p { color: var(--muted); margin: 8px 0 22px; }
+.docs-empty[hidden], [data-doc][hidden], [data-group][hidden] { display: none; }
+@media (max-width: 900px) {
+  .docs-hero-inner { grid-template-columns: 1fr; }
+  .docs-art { justify-self: start; max-width: 360px; }
+}
+@media (max-width: 560px) {
+  .doc-pager { grid-template-columns: 1fr; }
+  .doc-pager .next, .doc-pager .prev { grid-column: auto; text-align: left; }
+  .doc-pager span:empty { display: none; }
+}
+@media (max-width: 760px) {
+  .docs .prose { order: 1; }
+  .docs .docs-side { order: 2; }
+}

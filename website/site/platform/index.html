@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform: every shape of data, one living engine · RURAL</title>
+<meta name="description" content="Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta name="dcterms.modified" content="2026-12-30">
+<meta name="robots" content="index,follow">
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
+<link rel="canonical" href="https://www.rural.internet.technology/platform/">
+<meta name="theme-color" content="#f4f3ed">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Platform: every shape of data, one living engine · RURAL">
+<meta property="og:description" content="Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals.">
+<meta property="og:url" content="https://www.rural.internet.technology/platform/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/platform-og.gif?v=bf8a99079f18edb2">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Every shape of data. One living engine.">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/platform-og.png?v=6fcbc635bdcd518f">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · Every shape of data. One living engine.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/platform-twitter.png?v=43357da335dd1207">
+<meta name="twitter:image:alt" content="RURAL · Every shape of data. One living engine.">
+<meta name="twitter:title" content="Platform: every shape of data, one living engine · RURAL">
+<meta name="twitter:description" content="Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/rural.css">
+<link rel="stylesheet" href="/assets/pages/platform.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/platform/#webpage","url":"https://www.rural.internet.technology/platform/","name":"Platform: every shape of data, one living engine \u00b7 RURAL","description":"Explore the local RURAL prototype for documents, queries, graphs, exact integers and branches. See its experimental profiles and design goals.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/platform/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/platform/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://www.rural.internet.technology/platform/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RURAL home"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+    <nav aria-label="Primary"><ul class="nav-links"><li><a href="/platform/" aria-current="page">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="nav-right">
+      <a class="chip" href="/docs/current-build/"><span class="dot" aria-hidden="true"></span>Distributed · Signed locally</a>
+      <a class="btn btn-primary btn-small" href="/docs/">Read the docs</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="20" height="20" focusable="false"><path d="M3 6h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile"><ul class=""><li><a href="/platform/" aria-current="page">Platform</a></li><li><a href="/ledger/">Ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/architecture/">Architecture</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/docs/">Docs</a></li><li><a href="/playground/">Playground</a></li></ul></nav>
+    <div class="ctas"><a class="btn btn-primary" href="/docs/">Read the docs</a><a class="btn btn-ghost" href="/evidence/">Project status</a></div>
+  </div>
+</header>
+<main id="main">
+
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RURAL</a><span aria-hidden="true">/</span><span>Platform</span></nav>
+    <span class="eyebrow" style="margin-top:20px">What is RURAL</span>
+    <h1>Every shape of data. <span class="hl">One living engine.</span></h1>
+    <p class="lede">RURAL brings several kinds of data into one local prototype. Documents, typed queries, relations and numeric values can share a snapshot and an ordered commit path.</p>
+    <p class="lede" style="margin-top:14px">The current source also includes a separate embedded C kernel. Each profile has its own interfaces and guarantees.</p>
+    <div class="ctas"><a class="btn btn-primary" href="#shapes">See the nine shapes</a><a class="btn btn-ghost" href="/playground/">Try the playground <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+  </div>
+</section>
+
+<section class="block-tight hero-art" aria-label="Illustration">
+  <div class="wrap reveal">
+    <figure class="frame" style="margin:0">
+      <div class="bar mono"><b>One root system, eight plants</b><span>Illustrative</span></div>
+      <div class="scroll-x" tabindex="0" role="group" aria-label="Illustration, scrolls sideways on small screens"><svg viewBox="0 0 1000 540" role="img" aria-labelledby="hero-t hero-d" data-motion style="min-width:780px"><title id="hero-t">One root system feeding eight different plants</title><desc id="hero-d">An illustration of one engine as a shared root system. Eight plants grow from it, representing relational data, documents, graphs, exact numbers, in-memory state, branches, analytics and agent access.</desc><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2ae" stop-opacity=".55"/><stop offset="1" stop-color="#f4f3ed" stop-opacity="0"/></linearGradient><linearGradient id="pl-soil-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8d6"/><stop offset="1" stop-color="#c9d8bd"/></linearGradient></defs><rect width="1000" height="300" fill="url(#sky)"/><circle cx="978" cy="26" r="16" fill="#e8b54d" opacity=".9"/><circle cx="978" cy="26" r="24" fill="none" stroke="#e8b54d" stroke-width="1.2" stroke-dasharray="2 6" class="spin" style="transform-origin:978px 26px"/><rect y="300" width="1000" height="240" fill="url(#pl-soil-g)"/><path d="M0 300H1000" stroke="#15392f" stroke-width="2"/><g><rect x="36" y="268" width="68" height="24" rx="4" fill="#a9c39b" stroke="#15392f" stroke-width="1.4"/><path d="M46 280h48" stroke="#15392f" stroke-width="1" opacity=".35"/><rect x="40" y="238" width="60" height="24" rx="4" fill="#9bb98c" stroke="#15392f" stroke-width="1.4"/><path d="M50 250h40" stroke="#15392f" stroke-width="1" opacity=".35"/><rect x="44" y="208" width="52" height="24" rx="4" fill="#8cae7d" stroke="#15392f" stroke-width="1.4"/><path d="M54 220h32" stroke="#15392f" stroke-width="1" opacity=".35"/><rect x="48" y="178" width="44" height="24" rx="4" fill="#7ea26f" stroke="#15392f" stroke-width="1.4"/><path d="M58 190h24" stroke="#15392f" stroke-width="1" opacity=".35"/></g><g><path d="M193 300V190" stroke="#15392f" stroke-width="2.4" fill="none"/><rect x="159" y="120" width="68" height="84" rx="10" fill="#fbfaf5" stroke="#15392f" stroke-width="1.6"/><path d="M169 142h30M169 158h44M169 174h24" stroke="#5e8a63" stroke-width="3" stroke-linecap="round"/><path d="M209 128c14 0 20 8 20 18" stroke="#15392f" fill="none" stroke-width="1.4"/></g><g><path d="M316 300V258" stroke="#15392f" stroke-width="2.4"/><path d="M316 150L282 205" stroke="#15392f" stroke-width="1.4"/><path d="M316 150L348 200" stroke="#15392f" stroke-width="1.4"/><path d="M282 205L304 258" stroke="#15392f" stroke-width="1.4"/><path d="M348 200L346 252" stroke="#15392f" stroke-width="1.4"/><path d="M304 258L346 252" stroke="#15392f" stroke-width="1.4"/><path d="M282 205L348 200" stroke="#15392f" stroke-width="1.4"/><circle cx="316" cy="150" r="9" fill="#d4ed8a" stroke="#15392f" stroke-width="1.5"/><circle cx="282" cy="205" r="9" fill="#f6e2ae" stroke="#15392f" stroke-width="1.5"/><circle cx="348" cy="200" r="9" fill="#d4ed8a" stroke="#15392f" stroke-width="1.5"/><circle cx="304" cy="258" r="9" fill="#f6e2ae" stroke="#15392f" stroke-width="1.5"/><circle cx="346" cy="252" r="9" fill="#d4ed8a" stroke="#15392f" stroke-width="1.5"/></g><g><path d="M439 300V240" stroke="#15392f" stroke-width="2.4"/><circle cx="439" cy="190" r="50" fill="#fbfaf5" stroke="#15392f" stroke-width="1.6"/><circle cx="439" cy="190" r="34" fill="#f6e2ae" stroke="#15392f" stroke-width="1.4"/><circle cx="439" cy="190" r="17" fill="#e8b54d" stroke="#15392f" stroke-width="1.4"/><circle cx="439" cy="190" r="50" fill="none" stroke="#15392f" stroke-width="1.2" stroke-dasharray="2 5" class="spin" style="transform-origin:439px 190px"/></g><g><path d="M562 300V230" stroke="#15392f" stroke-width="2.4"/><path d="M568 118 536 200h26l-8 54 40-82h-28z" fill="#d4ed8a" stroke="#15392f" stroke-width="1.6" stroke-linejoin="round" class="breathe"/></g><g><path d="M685 300V200M685 232C685 205 655 200 649 160M685 214C685 190 713 190 719 150M685 200V140" stroke="#15392f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="649" cy="156" r="9" fill="#a9c39b" stroke="#15392f" stroke-width="1.5"/><circle cx="719" cy="146" r="9" fill="#a9c39b" stroke="#15392f" stroke-width="1.5"/><circle cx="685" cy="134" r="9" fill="#a9c39b" stroke="#15392f" stroke-width="1.5"/><circle cx="677" cy="246" r="9" fill="#a9c39b" stroke="#15392f" stroke-width="1.5"/><circle cx="719" cy="146" r="9" fill="#e8b54d" stroke="#15392f" stroke-width="1.5"/></g><g><path d="M772 300V240" stroke="#15392f" stroke-width="2"/><ellipse cx="772" cy="232" rx="6" ry="12" fill="#d4ed8a" stroke="#15392f" stroke-width="1.4"/><path d="M790 300V190" stroke="#15392f" stroke-width="2"/><ellipse cx="790" cy="182" rx="6" ry="12" fill="#e8b54d" stroke="#15392f" stroke-width="1.4"/><path d="M808 300V220" stroke="#15392f" stroke-width="2"/><ellipse cx="808" cy="212" rx="6" ry="12" fill="#d4ed8a" stroke="#15392f" stroke-width="1.4"/><path d="M826 300V160" stroke="#15392f" stroke-width="2"/><ellipse cx="826" cy="152" rx="6" ry="12" fill="#e8b54d" stroke="#15392f" stroke-width="1.4"/><path d="M844 300V200" stroke="#15392f" stroke-width="2"/><ellipse cx="844" cy="192" rx="6" ry="12" fill="#d4ed8a" stroke="#15392f" stroke-width="1.4"/></g><g><path d="M931 300V200" stroke="#15392f" stroke-width="2.4"/><circle cx="931" cy="180" r="22" fill="#fbfaf5" stroke="#15392f" stroke-width="1.6"/><circle cx="931" cy="180" r="7" fill="#5e8a63"/><circle cx="931" cy="180" r="38" fill="none" stroke="#5e8a63" stroke-width="1.4" stroke-dasharray="3 6" class="flow"/><path d="M923 248c-18-6-24-20-24-30 14 2 24 12 24 30ZM939 236c16-6 22-18 22-28-14 2-22 10-22 28Z" fill="#a9c39b" stroke="#15392f" stroke-width="1.4"/></g><text x="70" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Relational</text><path d="M70 78V96" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="193" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Document</text><path d="M193 78V100" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="316" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Graph</text><path d="M316 78V96" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="439" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Exact</text><text x="439" y="69" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">numeric</text><path d="M439 78V100" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="562" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">In-memory</text><path d="M562 78V96" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="685" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">History /</text><text x="685" y="69" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">branches</text><path d="M685 78V100" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="808" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Intake /</text><text x="808" y="69" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">analytics</text><path d="M808 78V96" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><text x="931" y="52" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">Agent</text><text x="931" y="69" text-anchor="middle" font-family="Plex Mono, monospace" font-size="13" letter-spacing=".5" fill="#15392f">access</text><path d="M931 78V100" stroke="#15392f" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><g fill="none" stroke="#15392f" stroke-linecap="round"><path d="M500 410C457.0 350 70 370 70 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C457.0 350 70 370 70 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C469.3 350 193 370 193 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C469.3 350 193 370 193 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C481.6 350 316 370 316 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C481.6 350 316 370 316 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C493.9 350 439 370 439 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C493.9 350 439 370 439 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C506.2 350 562 370 562 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C506.2 350 562 370 562 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C518.5 350 685 370 685 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C518.5 350 685 370 685 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C530.8 350 808 370 808 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C530.8 350 808 370 808 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/><path d="M500 410C543.1 350 931 370 931 300" stroke-width="2.4" opacity=".8"/><path d="M500 410C543.1 350 931 370 931 300" stroke="#d4ed8a" stroke-width="2" stroke-dasharray="3 9" class="flow" opacity=".95"/></g><circle r="4" fill="#e8b54d" class="mover"><animateMotion dur="5s" repeatCount="indefinite" begin="0.0s" path="M500 410C457.0 350 70 370 70 300"/></circle><circle r="4" fill="#e8b54d" class="mover"><animateMotion dur="6s" repeatCount="indefinite" begin="0.6s" path="M500 410C481.6 350 316 370 316 300"/></circle><circle r="4" fill="#e8b54d" class="mover"><animateMotion dur="7s" repeatCount="indefinite" begin="1.2s" path="M500 410C506.2 350 562 370 562 300"/></circle><circle r="4" fill="#e8b54d" class="mover"><animateMotion dur="8s" repeatCount="indefinite" begin="1.7999999999999998s" path="M500 410C530.8 350 808 370 808 300"/></circle><ellipse cx="500" cy="440" rx="150" ry="52" fill="#15392f"/><ellipse cx="500" cy="440" rx="150" ry="52" fill="none" stroke="#d4ed8a" stroke-width="1.2" stroke-dasharray="2 6"/><text x="500" y="436" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#d4ed8a">ONE ENGINE</text><text x="500" y="458" text-anchor="middle" font-family="Plex Mono, monospace" font-size="11.5" letter-spacing="1" fill="#c5d5ca">transactions · journal · authority</text><text x="18" y="524" font-family="Plex Mono, monospace" font-size="11" letter-spacing="1.2" fill="#44594f">ILLUSTRATION OF SHARED STORAGE</text></svg></div>
+      <figcaption class="note">The plants represent data capabilities that share the prototype engine.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block mist" id="soil">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">One soil</span><h2>What the prototype shares</h2></div>
+      <p class="lede">The prototype uses the same local transaction and read views for its supported document, graph and numeric operations.</p>
+    </div>
+    <div class="grid-4 reveal"><div class="card"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M5 8h16M5 13h16M5 18h16"/><path d="m9 11 2 2 4-4" /></svg></span><h3>One transaction model</h3><p>The local prototype prepares a write, syncs its journal and publishes the change before returning a receipt.</p></div><div class="card"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="13" cy="13" r="9"/><path d="M13 7v6l4 3"/></svg></span><h3>One history</h3><p>The prototype stores supported records in shared immutable roots. A retained root gives a consistent view of those records.</p></div><div class="card"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M13 3 5 6v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V6z"/></svg></span><h3>Explicit authority</h3><p>The owner verifies the caller. Local admission and commit checks enforce the authorized scope for each operation.</p></div><div class="card"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="7" cy="13" r="3.5"/><circle cx="19" cy="13" r="3.5"/><path d="M10.5 13h5"/></svg></span><h3>First-party storage</h3><p>The prototype uses its own storage engine for the supported operations on these pages.</p></div></div>
+    <p class="note reveal">The profile table below gives the operating scope for each implementation.</p>
+  </div>
+</section>
+
+<section class="block" id="shapes">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">The shapes</span><h2>Nine shapes, one engine</h2></div>
+      <p class="lede">Explore the local interfaces, their limits and the planned work for each capability.</p>
+    </div>
+    <nav class="shape-nav reveal" aria-label="Jump to a shape"><a href="#relational">Relational</a><a href="#embedded">Embedded</a><a href="#document">Document</a><a href="#graph">Graph</a><a href="#numeric">Exact numeric</a><a href="#ram">In-memory</a><a href="#branches">History and branches</a><a href="#analytics">Intake and analytics</a><a href="#agents">Agent access</a></nav>
+    <div class="shapes">
+    <article class="shape reveal" id="relational" aria-labelledby="h-relational">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><rect x="3.5" y="5" width="19" height="16" rx="2.5"/><path d="M3.5 10.5h19M3.5 15.5h19M10 10.5V21"/></svg></span><span class="mono shape-n">01</span></div>
+        <h3 id="h-relational">Relational</h3>
+        <p class="shape-ref">Design reference · PostgreSQL</p>
+        <p class="shape-lede">Typed schemas, a constrained SQL front end and exact aggregates over the prototype’s snapshots.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/queries-and-graphs/">Queries and graphs docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Typed, nested schemas with semantic roles. Unknown critical semantics block mutation.</li><li>Constrained SELECT with WHERE, projection, ORDER and LIMIT. Filtered COUNT, exact signed 64-bit SUM, one-key grouped COUNT.</li><li>Owner-only typed inner equality join on one snapshot. Maintained unique-equality index.</li><li>The <a href="/evidence/">evidence page</a> records historical query timings and budget refusals for the specific workload and build.</li></ul>
+          <p class="shape-limits">SQL is limited to the supported subset. Typed joins use a separate interface. Query reads audit the pinned root within their configured budget.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">Planned relational work includes ordered and range indexes, prepared plans and query explanations.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">-- illustrative: the bounded subset, not a full dialect</span>
+<span class="k">SELECT</span> id, title
+<span class="k">FROM</span>   tasks
+<span class="k">WHERE</span>  status = <span class="s">'open'</span>
+<span class="k">ORDER BY</span> id <span class="k">LIMIT</span> 20;</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="embedded" aria-labelledby="h-embedded">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><rect x="6" y="6" width="14" height="14" rx="2.5"/><rect x="10" y="10" width="6" height="6" rx="1"/><path d="M10 3v3M16 3v3M10 20v3M16 20v3M3 10h3M3 16h3M20 10h3M20 16h3"/></svg></span><span class="mono shape-n">02</span></div>
+        <h3 id="h-embedded">Embedded</h3>
+        <p class="shape-ref">Design reference · SQLite</p>
+        <p class="shape-lede">Link to the storage or prototype interface and run it inside your own process.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/embedding-and-workflows/">Embedding and workflows docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>The trusted-local Zig API opens, reads, writes and backs up stores. The caller owns the directory and allocator.</li><li>The prototype uses a directory store with an owner lock, journal and checkpoints. It includes offline compaction and checkpoint-based backup.</li><li>The local embedded C kernel exposes content-addressed objects, persistent maps, receipt logs and compare-and-swap operations.</li><li>The prototype also exposes a loopback HTTP service for local clients.</li></ul>
+          <p class="shape-limits">The supported scope of the existing embedded kernel is local. The durability contract covers process crashes. Physical power-loss qualification is pending.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">A single-file edition and a phone engine target remain development goals.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative: embedded use, Zig-flavoured pseudocode</span>
+<span class="k">const</span> db = <span class="k">try</span> rural.open(dir, allocator);
+<span class="k">const</span> snap = db.snapshot();
+<span class="k">try</span> db.transact(.{ .expected_head = snap.head, ... });</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="document" aria-labelledby="h-document">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M7 3.5h8l5 5V22H7z"/><path d="M15 3.5v5h5M10 13h7M10 17h5"/></svg></span><span class="mono shape-n">03</span></div>
+        <h3 id="h-document">Document</h3>
+        <p class="shape-ref">Design references · MongoDB and SurrealDB</p>
+        <p class="shape-lede">Versioned documents with typed fields, atomic batches and retry-safe receipts.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/documents-and-crud/">Documents and CRUD docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Create, read, replace, upsert, delete and merge-patch, schema-checked, with expected head and revision preconditions.</li><li>Atomic batches. A durable retry receipt is bound to the payload hash, so a replay returns the original result.</li><li>Versioned envelope with a 64 KiB encoded cap. Nested typed schemas, ephemeral document sessions.</li><li>Bounded three-way document merge with branch lineage.</li></ul>
+          <p class="shape-limits">Path updates operate on supported fields under existing ancestors. Array updates, full-text search and approximate vector indexing remain outside this interface.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">Planned document work includes incremental schema changes and explicit migrations.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative request shape</span>
+{ <span class="k">"op"</span>: <span class="s">"merge_patch"</span>,
+  <span class="k">"key"</span>: <span class="s">"tasks/42"</span>,
+  <span class="k">"expected_revision"</span>: 7,
+  <span class="k">"patch"</span>: { <span class="k">"status"</span>: <span class="s">"done"</span> } }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="graph" aria-labelledby="h-graph">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="6" cy="7" r="2.5"/><circle cx="20" cy="7" r="2.5"/><circle cx="13" cy="20" r="2.5"/><path d="M8.5 7h9M7.3 9.2l4.5 8.6M18.7 9.2l-4.5 8.6"/></svg></span><span class="mono shape-n">04</span></div>
+        <h3 id="h-graph">Graph</h3>
+        <p class="shape-ref">Design reference · Neo4j</p>
+        <p class="shape-lede">Relationships are first-class records, checked on write and traversed under a budget.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/queries-and-graphs/">Queries and graphs docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Typed directed relations with properties. Endpoints, cardinality and uniqueness are validated at commit and at merge.</li><li>Traversal in the local Application reads one retained view. It caps each traversal at 4 hops, 200 nodes and 1,000 edges. Repeated nodes are deduplicated.</li><li>The <a href="/evidence/">evidence page</a> records historical graph timings for individual workload sizes.</li></ul>
+          <p class="shape-limits">The current interface exposes bounded relation queries. A graph language, distributed traversal and graph analytics are design work.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">Planned work includes deeper indexed traversal and separate approximate search operators.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative traversal request</span>
+{ <span class="k">"from"</span>: <span class="s">"people/eris"</span>,
+  <span class="k">"follow"</span>: <span class="s">"member_of"</span>,
+  <span class="k">"max_hops"</span>: 4, <span class="k">"max_nodes"</span>: 200 }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="numeric" aria-labelledby="h-numeric">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="5.5"/><circle cx="13" cy="13" r="2"/></svg></span><span class="mono shape-n">05</span></div>
+        <h3 id="h-numeric">Exact numeric</h3>
+        <p class="shape-ref">Design reference · TigerBeetle</p>
+        <p class="shape-lede">Exact integer encodings and checked arithmetic with explicit overflow refusal.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/numeric-and-ram/">Numeric and RAM docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a><a class="textlink" href="/ledger/">The ledger page <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>The numeric profile supports exact signed and unsigned 64-bit values, checked add and compare-and-set. The transfer path updates both values atomically, within its declared limits.</li><li>An exact retry within the receipt retention rules returns the original receipt.</li><li>The local <code>TEST_CREDIT</code> wallet stores simulated postings and reservations.</li></ul>
+          <p class="shape-limits">Financial ledger qualification is a separate goal. The current numeric interface uses 64-bit amounts and the wallet examples use simulated credit.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">Planned ledger work includes an independently qualified double-entry profile.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative: checked transfer, refuses on overflow</span>
+{ <span class="k">"op"</span>: <span class="s">"transfer"</span>,
+  <span class="k">"from"</span>: <span class="s">"acct/a"</span>, <span class="k">"to"</span>: <span class="s">"acct/b"</span>,
+  <span class="k">"amount"</span>: <span class="s">"9007199254740993"</span> }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="ram" aria-labelledby="h-ram">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M14.5 3 6 14h6l-1 9 9-12h-6z"/></svg></span><span class="mono shape-n">06</span></div>
+        <h3 id="h-ram">In-memory</h3>
+        <p class="shape-ref">Design reference · Redis</p>
+        <p class="shape-lede">A RAM profile with the same typed semantics, for state that is hot or throwaway.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/numeric-and-ram/">Numeric and RAM docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Numeric compare-and-set with retry, RAM-only expiring values, and logical-image transfer between native and RAM stores.</li><li>Typed maintenance and branch custody on RAM, checked by small fixtures.</li><li>In the browser, the RAM numeric workflow is ephemeral by design.</li></ul>
+          <p class="shape-limits">Expiry is scoped to the owner-local RAM profile. Browser persistence requires separate qualification.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">The design distinguishes scratch state, reconstructible caches and durable acknowledgements.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative: RAM-only expiring counter</span>
+{ <span class="k">"op"</span>: <span class="s">"cas"</span>, <span class="k">"key"</span>: <span class="s">"rate/ip/9"</span>,
+  <span class="k">"expect"</span>: 4, <span class="k">"set"</span>: 5,
+  <span class="k">"ttl_ms"</span>: 60000 }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="branches" aria-labelledby="h-branches">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M8 4v18M8 10c0 4.5 10 3 10 8.5"/><circle cx="18" cy="7" r="2.5"/><path d="M18 9.5V12"/></svg></span><span class="mono shape-n">07</span></div>
+        <h3 id="h-branches">History and branches</h3>
+        <p class="shape-ref">Design reference · Git</p>
+        <p class="shape-lede">A retained root describes one state. Forks can share immutable data with their parent.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/worlds-and-branches/">Worlds and branches docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Retaining an immutable map root takes constant work. Updates copy the changed paths.</li><li>Fork at an expected head. Parent, child and grandchild stay isolated, and dropping a parent keeps its descendants valid.</li><li>Bounded three-way document merge checks the target head before publication. A separate map test compares 2,400 operations across 12 snapshots with a reference model.</li><li>Receipts and a journal record what happened and in what order.</li></ul>
+          <p class="shape-limits">Git and database commits have separate boundaries. Reading branch history requires current permission.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">We aim for worlds that bundle a Git ref, a data branch and a runtime, so a whole project can be forked, tried and merged.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative: fork, write, merge</span>
+{ <span class="k">"op"</span>: <span class="s">"fork"</span>, <span class="k">"from"</span>: <span class="s">"main"</span>,
+  <span class="k">"expected_head"</span>: 41, <span class="k">"name"</span>: <span class="s">"experiment"</span> }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="analytics" aria-labelledby="h-analytics">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><path d="M4 22V16M10 22V9M16 22V13M22 22V4"/></svg></span><span class="mono shape-n">08</span></div>
+        <h3 id="h-analytics">Intake and analytics</h3>
+        <p class="shape-ref">Design reference · ClickHouse</p>
+        <p class="shape-lede">Local intake deduplicates events by stable identity and tracks receipt, query and warehouse positions separately.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/analytics-and-warehouse/">Analytics and warehouse docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li>Registered-source intake with stable-identity de-duplication, and acknowledgement only after local durability.</li><li>Receipt, query-visible and warehouse positions are kept separate, so late data and corrections stay honest.</li><li>The <a href="/evidence/">evidence page</a> records a historical local intake run offered up to 2,048 events per second in short trials.</li></ul>
+          <p class="shape-limits">Columnar scans, disk-scale retention and hosted intake remain roadmap work.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">The design proposes analytics over immutable segments and maintained projections fed by durable intake.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative: one event, retry-safe</span>
+{ <span class="k">"source"</span>: <span class="s">"site"</span>, <span class="k">"event_id"</span>: <span class="s">"e-0041"</span>,
+  <span class="k">"type"</span>: <span class="s">"signup"</span>, <span class="k">"tag"</span>: <span class="s">"r17"</span> }</code></pre></div>
+      </div>
+    </article>
+    <article class="shape reveal" id="agents" aria-labelledby="h-agents">
+      <div class="shape-lead">
+        <div class="shape-top"><span class="ico"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="26" height="26" focusable="false" style="color:#15392f"><circle cx="13" cy="13" r="4"/><path d="M13 3v3M13 20v3M3 13h3M20 13h3M5.9 5.9l2.1 2.1M18 18l2.1 2.1M5.9 20.1 8 18M18 8l2.1-2.1"/></svg></span><span class="mono shape-n">09</span></div>
+        <h3 id="h-agents">Agent access</h3>
+        <p class="shape-ref">Interface · Model Context Protocol</p>
+        <p class="shape-lede">A narrow, read-only door for models. The model stays outside the database.</p>
+        <div class="shape-links"><a class="textlink" href="/docs/oracle-and-mcp/">Oracle and MCP docs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+      </div>
+      <div class="shape-body">
+        <div class="shape-block"><span class="badge badge-today">Today</span>
+          <ul class="shape-list"><li><code>rural mcp</code> exposes the read-only <code>catalog</code>, <code>query</code>, <code>context</code>, <code>expand</code> and <code>changes</code> tools. Context returns bounded facts with evidence handles. Expanding a handle checks current authority. Golden and real-process tests cover them.</li><li>The local service scopes access and refuses invalid cursors or oversized requests.</li><li>Tool requests are scoped to the caller’s authority. Reading stored data grants no write permission.</li><li>A local projection fixture returned 4,663 bytes for 20 records. The full response was 15,269 bytes. The measurement covered response bytes only.</li></ul>
+          <p class="shape-limits">Evidence handles are process-local. Agent write actions and broader scalar queries remain development work.</p></div>
+        <div class="shape-block"><span class="badge badge-aim">Aim</span>
+          <p class="shape-aim">We aim for agents that can read, propose and act within mandates you set, with every step on the record.</p></div>
+        <div class="shape-code"><span class="mono">Illustrative request</span><pre class="code" tabindex="0"><code><span class="c">// illustrative tool call</span>
+{ <span class="k">"tool"</span>: <span class="s">"query"</span>,
+  <span class="k">"collection"</span>: <span class="s">"signups"</span>,
+  <span class="k">"where"</span>: { <span class="k">"tag"</span>: <span class="s">"r17"</span> }, <span class="k">"limit"</span>: 100 }</code></pre></div>
+      </div>
+    </article></div>
+  </div>
+</section>
+
+<section class="block dark" id="profiles">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Profiles</span><h2>Operating profiles</h2></div>
+      <p class="lede">The same engine is meant to run from a throwaway RAM scratchpad to a replicated cluster. Each profile states its own guarantees (ADR-017, ADR-024). Honest status below.</p>
+    </div>
+    <div class="table-wrap reveal"><table class="prof">
+      <thead><tr><th scope="col">Profile</th><th scope="col">What it is</th><th scope="col">Status</th><th scope="col">Where it stands</th></tr></thead>
+      <tbody><tr><th scope="row" class="prof-n">Transient RAM</th><td>Scratch and hot state in memory.</td><td><span class="badge badge-today">Today</span></td><td>Bounded RAM profile with typed semantics. Ephemeral by design.</td></tr><tr><th scope="row" class="prof-n">Embedded durable local</th><td>The engine linked into a program, with a journal on disk.</td><td><span class="badge badge-today">Today</span></td><td>Trusted-local Zig API and a loopback service. Directory store, backup, offline compaction.</td></tr><tr><th scope="row" class="prof-n">Browser and WASM</th><td>A constrained profile in a worker.</td><td><span class="badge badge-dev">In development</span></td><td>The Bembe demo runs the real engine as WebAssembly. Browser persistence and phones are unqualified.</td></tr><tr><th scope="row" class="prof-n">Dedicated server node</th><td>An owner process serving local clients.</td><td><span class="badge badge-today">Local prototype</span></td><td>The prototype serves loopback HTTP. Hosted deployments require separate qualification.</td></tr><tr><th scope="row" class="prof-n">Disconnected mergeable peer</th><td>A cell that works offline and merges later.</td><td><span class="badge badge-design">Design</span></td><td>Portable cells are exploratory. Bounded models cover parts of identity and transfer.</td></tr><tr><th scope="row" class="prof-n">Supervised fixed-roster recovery</th><td>A fixed roster prepares and recovers a transaction under a verified majority.</td><td><span class="badge badge-dev">Experimental</span></td><td>The Zig source includes supervised durable voting and recovery of the original receipt. Production majority recovery remains disabled.</td></tr></tbody>
+    </table></div>
+    <p class="note reveal">The signed <code>root-2.4</code> release covers the local C kernel at ABI 1.7. The signed <code>root-2.5</code> release was withdrawn. The owner signed <a href="/docs/current-build/"><code>root-2.6</code> at ABI 1.9</a> locally on 30 December. The supervised majority experiment is development source and leaves the public C ABI unchanged.</p>
+  </div>
+</section>
+
+<section class="closing mist">
+  <div class="wrap">
+    <span class="eyebrow">Next</span>
+    <h2>See it move, then see how it holds up.</h2>
+    <p class="lede">The browser playground illustrates local workflows. The architecture page describes the implemented commit and recovery paths.</p>
+    <div class="ctas"><a class="btn btn-primary" href="/playground/">Open the playground <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="12" height="12" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg></a><a class="btn btn-ghost" href="/architecture/">Read the architecture</a></div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 60 420 150 720 100S1200 50 1440 100V160H0Z" fill="#dfe8d6"/><path d="M0 135C300 100 520 160 800 130S1250 100 1440 135V160H0Z" fill="#a9c39b" opacity=".6"/></svg>
+</section>
+
+<aside class="wrap mono publication-date" aria-label="Page history">Updated <time datetime="2026-12-30">2026-12-30</time></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/rural-mark.svg" alt="" width="28" height="28">RURAL</a>
+        <p style="margin-top:16px;max-width:36ch">An experimental storage engine in Zig. Explore the local service, recovery tests and remaining release work.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/platform/">Platform</a></li><li><a href="/ledger/">Exact ledger</a></li><li><a href="/network/">Network</a></li><li><a href="/playground/">Playground</a></li></ul></div>
+      <div><h4>Engineering</h4><ul><li><a href="/architecture/">Architecture</a></li><li><a href="/architecture/#fifty-years">Long-term design</a></li><li><a href="/evidence/#formal">Formal models</a></li><li><a href="/evidence/#benchmarks">Benchmarks</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/why-rural/">Why RURAL</a></li><li><a href="/evidence/#roadmap">Roadmap</a></li><li><a href="/bembe/">Bembe</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="/evidence/">Status &amp; limits</a></li><li><a href="/evidence/#changelog">Changelog</a></li><li><a href="/docs/security/">Security</a></li><li><a href="/#creator">Creator</a></li></ul></div>
+    </div>
+    <div class="base mono"><span>RURAL v0.0.44 · Development channel · Apache-2.0</span><span>www.rural.internet.technology</span></div>
+    <div class="publisher"><a href="https://tejl.com/"><img src="/assets/img/tejl-logo-light.svg" alt="TEJL" width="82" height="42"></a><span><span id="creator">Creator: Eris Margeta Kurdali</span><br>Published by <a href="https://tejl.com/">TEJL.com</a> · <a href="https://tejl.hr/">TEJL.hr</a><br>© 2026 TEJL - tvornica elektroničkih jedinica i logike</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/platform.js" defer></script>
+</body>
+</html>

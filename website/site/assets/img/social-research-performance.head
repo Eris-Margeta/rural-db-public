@@ -1,0 +1,28 @@
+
+<link rel="canonical" href="https://www.rural.internet.technology/research/performance/">
+<meta name="description" content="Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory.">
+<meta name="author" content="Eris Margeta Kurdali">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RURAL">
+<meta property="og:title" content="RURAL Performance Observatory">
+<meta property="og:description" content="Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory.">
+<meta property="og:url" content="https://www.rural.internet.technology/research/performance/">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/research-performance-og.gif?v=7c7dee5ffe14c528">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · What can this database really do?">
+<meta property="og:image" content="https://www.rural.internet.technology/assets/img/research-performance-og.png?v=91bde331eff8e811">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RURAL · What can this database really do?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.rural.internet.technology/assets/img/research-performance-twitter.png?v=31a0e09ffb24a2e5">
+<meta name="twitter:image:alt" content="RURAL · What can this database really do?">
+<meta name="twitter:title" content="RURAL Performance Observatory">
+<meta name="twitter:description" content="Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory.">
+<meta name="dcterms.modified" content="2026-12-30">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.rural.internet.technology/#creator","name":"Eris Margeta Kurdali","url":"https://www.rural.internet.technology/#creator"},{"@type":"Organization","@id":"https://www.rural.internet.technology/#publisher","name":"TEJL","alternateName":"TEJL - tvornica elektroni\u010dkih jedinica i logike","url":"https://tejl.com/","sameAs":["https://tejl.hr/"],"logo":"https://www.rural.internet.technology/assets/img/tejl-logo-light.svg"},{"@type":"SoftwareApplication","@id":"https://www.rural.internet.technology/#software","name":"RURAL","url":"https://www.rural.internet.technology/","description":"RURAL is an experimental Zig storage engine with a local database service. Independent distributed operation remains in development.","applicationCategory":"DeveloperApplication","softwareVersion":"0.0.44","creativeWorkStatus":"Development","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://www.rural.internet.technology/#creator"},"creator":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"}},{"@type":"WebSite","@id":"https://www.rural.internet.technology/#website","url":"https://www.rural.internet.technology/","name":"RURAL","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"about":{"@id":"https://www.rural.internet.technology/#software"}},{"@type":"WebPage","@id":"https://www.rural.internet.technology/research/performance/#webpage","url":"https://www.rural.internet.technology/research/performance/","name":"RURAL Performance Observatory","description":"Measured local database behavior, explicit limits, and engineering decisions from the synthetic RURAL Performance Observatory.","inLanguage":"en","author":{"@id":"https://www.rural.internet.technology/#creator"},"publisher":{"@id":"https://www.rural.internet.technology/#publisher"},"isPartOf":{"@id":"https://www.rural.internet.technology/#website"},"about":{"@id":"https://www.rural.internet.technology/#software"},"breadcrumb":{"@id":"https://www.rural.internet.technology/research/performance/#breadcrumb"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://www.rural.internet.technology/research/performance/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"RURAL","item":"https://www.rural.internet.technology/"},{"@type":"ListItem","position":2,"name":"Synthetic performance report","item":"https://www.rural.internet.technology/research/performance/"}]}]}</script>
+<meta name="rural-build" content="b20f92b731aad25aacb65a82f133ca863d9e0bfd49b83d25ceca089812d78d0e">
+<meta name="rural-revision" content="b20f92b731aa">
